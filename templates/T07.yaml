@@ -7,7 +7,7 @@ segnaposto:
 domande:
   - In quali legislature è stato alla Camera [[deputato.testo]]?
   - Da quante legislature siede alla Camera [[deputato.testo]]?
-  - Quali sono le legislature di [[deputato.testo]] come deputato?
+  - Quali sono le legislature [[deputato.di]] come deputato?
 # Niente filtro sulla legislatura: lo stesso politico ha un URI per ogni legislatura (F6)
 sparql: |
   SELECT * WHERE {

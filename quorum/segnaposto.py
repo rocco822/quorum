@@ -205,7 +205,8 @@ def deputato(rng, oggi=None, solo_nome_completo=False, senza_apostrofo=False):
     testo, filtro = rng.choice(forme)
     # "GIANASSI FEDERICO": come compare il firmatario nelle descrizioni degli emendamenti (F23)
     firma = f'{dep["cognome"]} {dep["nome"]}'.upper()
-    return dict(testo=testo, filtro=filtro, uri=dep["uri"], nome=nome, cognome=cognome, firma=firma)
+    # forme con preposizioni: "dell'onorevole Rossi", "di Mario Rossi" (come per i gruppi)
+    return dict(**forme_con_preposizioni(testo), filtro=filtro, uri=dep["uri"], nome=nome, cognome=cognome, firma=firma)
 
 
 def oggi_valori(oggi):

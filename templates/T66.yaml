@@ -7,7 +7,7 @@ segnaposto:
   deputato: {tipo: deputato, senza_apostrofo: true}
 domande:
   - Su quali provvedimenti ha presentato emendamenti [[deputato.testo]]?
-  - Quanti emendamenti di [[deputato.testo]] sono stati votati in Aula, e su quali leggi?
+  - Quanti emendamenti [[deputato.di]] sono stati votati in Aula, e su quali leggi?
   - Quali emendamenti ha firmato [[deputato.testo]]?
 # Il firmatario dell'emendamento è solo nel testo della descrizione, come "COGNOME NOME (GRUPPO)"
 # (F23). Si cerca quel testo tra le votazioni di emendamenti entro "oggi".

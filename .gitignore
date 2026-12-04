@@ -15,3 +15,7 @@ __pycache__/
 
 # cache dei risultati SPARQL (si rigenera)
 cache/
+
+# registro locale delle spese API
+data/spese.jsonl
+data/prezzi.yaml

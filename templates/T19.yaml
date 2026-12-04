@@ -9,7 +9,7 @@ segnaposto:
 domande:
   - Come ha votato [[deputato.testo]] [[provv.su]]?
   - "[[deputato.testo]] ha votato a favore o contro [[provv.testo]]?"
-  - Qual è stato il voto di [[deputato.testo]] sul voto finale [[provv.di]]?
+  - Qual è stato il voto [[deputato.di]] sul voto finale [[provv.di]]?
 sparql: |
   SELECT DISTINCT (STR(?dv) AS ?data) (STR(?t) AS ?voto) WHERE {
     ?dep a ocd:deputato ;

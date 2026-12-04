@@ -7,7 +7,7 @@ segnaposto:
 domande:
   - Che lavoro fa [[deputato.testo]]?
   - Che studi ha fatto [[deputato.testo]]?
-  - Qual è la professione di [[deputato.testo]]?
+  - Qual è la professione [[deputato.di]]?
 # dc:description è testo libero con titolo di studio e professione insieme (F11)
 sparql: |
   SELECT DISTINCT (STR(?desc) AS ?studi_e_professione) WHERE {
