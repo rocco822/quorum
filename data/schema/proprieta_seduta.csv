@@ -1,0 +1,12 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/seduta
+http://purl.org/dc/elements/1.1/relation,600,http://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=bollettini&tipoDoc=pdf&idLegislatura=17&anno=2015&mese=02&giorno=03&file=leg.17.bol0380.data20150203
+http://dati.camera.it/ocd/rif_organo,322,http://dati.camera.it/ocd/organo.rdf/o17_2081
+http://lod.xdams.org/ontologies/ods/modified,300,2015-04-01 11:24:22
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_17
+http://www.w3.org/2000/01/rdf-schema#label,300,Seduta di martedì 3 febbraio 2015
+http://purl.org/dc/elements/1.1/date,300,20150203
+http://purl.org/dc/elements/1.1/title,300,Seduta di martedì 3 febbraio 2015
+http://dati.camera.it/ocd/rif_bollettino,284,http://dati.camera.it/ocd/bollettino.rdf/B_17_20150203
+http://purl.org/dc/elements/1.1/identifier,16,372
+http://dati.camera.it/ocd/rif_assemblea,16,http://dati.camera.it/ocd/assemblea.rdf/a17

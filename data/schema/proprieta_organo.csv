@@ -1,0 +1,13 @@
+p,n,esempio
+http://dati.camera.it/ocd/haMembro,11254,nodeID://b217870280
+http://dati.camera.it/ocd/rif_ufficioParlamentare,1976,http://dati.camera.it/ocd/ufficioParlamentare.rdf/up18_305525_2854_25_20180411_20180613
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,1162,http://dati.camera.it/ocd/organo
+http://lod.xdams.org/ontologies/ods/modified,856,2026-10-17 14:19:05
+http://dati.camera.it/ocd/startDate,306,20180410
+http://dati.camera.it/ocd/rif_leg,306,http://dati.camera.it/ocd/legislatura.rdf/repubblica_18
+http://www.w3.org/2000/01/rdf-schema#label,306,COMMISSIONE SPECIALE PER L'ESAME DI ATTI  DEL GOVERNO
+http://purl.org/dc/elements/1.1/date,306,20180410-20180621
+http://purl.org/dc/elements/1.1/title,306,COMMISSIONE SPECIALE PER L'ESAME DI ATTI  DEL GOVERNO
+http://purl.org/dc/elements/1.1/type,306,COMMISSIONE SPECIALE
+http://dati.camera.it/ocd/endDate,289,20180621
+http://purl.org/dc/terms/isPartOf,26,http://dati.camera.it/ocd/organo.rdf/o19_3621

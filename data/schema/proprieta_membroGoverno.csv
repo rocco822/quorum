@@ -1,0 +1,19 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/membroGoverno
+http://dati.camera.it/ocd/rif_organoGoverno,300,http://dati.camera.it/ocd/organoGoverno.rdf/og182_52
+http://lod.xdams.org/ontologies/ods/modified,300,2021-04-27 13:03:09
+http://dati.camera.it/ocd/rif_governo,300,http://dati.camera.it/ocd/governo.rdf/g182
+http://dati.camera.it/ocd/interim,300,0
+http://dati.camera.it/ocd/rif_persona,300,http://dati.camera.it/ocd/persona.rdf/p305525
+http://xmlns.com/foaf/0.1/firstName,300,LAURA
+http://dati.camera.it/ocd/startDate,300,20210426
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_18
+http://www.w3.org/2000/01/rdf-schema#label,300,Vice Ministro dell'Economia e delle finanze (26.04.2021)
+http://xmlns.com/foaf/0.1/surname,300,CASTELLI
+http://purl.org/dc/elements/1.1/date,300,20210426
+http://purl.org/dc/elements/1.1/title,300,Vice Ministro dell'Economia e delle finanze (26.04.2021)
+http://dati.camera.it/ocd/membroGoverno,300,VICE MINISTRO
+http://dati.camera.it/ocd/endDate,248,20260326
+http://dati.camera.it/ocd/motivoTermine,248,Dimissioni
+http://purl.org/dc/elements/1.1/description,38,con funzione di Segretario del Consiglio dei ministri (23.10.2022)
+http://xmlns.com/foaf/0.1/nickname,32,nodeID://b59973254067081279

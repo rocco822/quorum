@@ -1,0 +1,7 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/statoIter
+http://lod.xdams.org/ontologies/ods/modified,300,2015-01-23 00:14:21
+http://www.w3.org/2000/01/rdf-schema#label,300,Assegnazione in Commissione
+http://purl.org/dc/elements/1.1/date,300,20141117
+http://purl.org/dc/elements/1.1/title,300,Assegnazione in Commissione
+http://purl.org/dc/elements/1.1/type,300,Assegnazione in Commissione

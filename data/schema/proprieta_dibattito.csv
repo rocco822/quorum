@@ -1,0 +1,13 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/dibattito
+http://dati.camera.it/ocd/rif_discussione,344,http://dati.camera.it/ocd/discussione.rdf/disIdDib58380_17
+http://www.w3.org/2000/01/rdf-schema#label,322,Discussione in Assemblea
+http://purl.org/dc/elements/1.1/title,322,Discussione in Assemblea
+http://lod.xdams.org/ontologies/ods/modified,300,2018-12-19 17:37:22
+http://dati.camera.it/ocd/endDate,300,20130927
+http://dati.camera.it/ocd/startDate,300,20130927
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_17
+http://dati.camera.it/ocd/rif_assemblea,300,http://dati.camera.it/ocd/assemblea.rdf/a17
+http://dati.camera.it/ocd/rif_aic,102,http://dati.camera.it/ocd/aic.rdf/aic2_00219_17
+http://dati.camera.it/ocd/rif_attoCamera,62,http://dati.camera.it/ocd/attocamera.rdf/ac17_1909
+http://purl.org/dc/elements/1.1/date,24,20140507-20150520

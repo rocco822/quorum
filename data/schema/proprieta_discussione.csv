@@ -1,0 +1,11 @@
+p,n,esempio
+http://dati.camera.it/ocd/rif_intervento,1372,http://dati.camera.it/ocd/intervento.rdf/in17_277756
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,372,http://dati.camera.it/ocd/discussione
+http://dati.camera.it/ocd/rif_seduta,300,http://dati.camera.it/ocd/seduta.rdf/BF_17_201405_0514_html_0108
+http://www.w3.org/2000/01/rdf-schema#label,300,"Seguito dell'esame e rinvio - Modifiche all'articolo 17 del codice dei contratti pubblici relativi a lavori, servizi e forniture, di cui al decreto legislativo 12 aprile 2006, n. 163, in materia di contratti segretati o che esigono particolari misure di sicurezza. C. 219"
+http://purl.org/dc/elements/1.1/relation,300,http://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=bollettini&tipoDoc=comunicato&idlegislatura=17&anno=2014&mese=05&giorno=14&idcommissione=0108&pagina=data.20140514.com0108.bollettino.sede00010.tit00010&ancora=data.20140514.com0108.bollettino.sede00010.tit00010#data.20140514.com0108.bollettino.sede00010.tit00010
+http://purl.org/dc/elements/1.1/date,300,20140514
+http://purl.org/dc/elements/1.1/title,300,"Seguito dell'esame e rinvio - Modifiche all'articolo 17 del codice dei contratti pubblici relativi a lavori, servizi e forniture, di cui al decreto legislativo 12 aprile 2006, n. 163, in materia di contratti segretati o che esigono particolari misure di sicurezza. C. 219"
+http://dati.camera.it/ocd/rif_allegatoDiscussione,84,http://dati.camera.it/ocd/allegatoDiscussione.rdf/all17_17621
+http://dati.camera.it/ocd/rif_relatore,78,http://dati.camera.it/ocd/relatore.rdf/rel17_305592_66249
+http://lod.xdams.org/ontologies/ods/modified,72,2015-10-22 12:07:08

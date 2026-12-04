@@ -1,0 +1,8 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,332,http://dati.camera.it/ocd/intervento
+http://www.w3.org/2000/01/rdf-schema#label,300,intervento di Emanuele COZZOLINO
+http://purl.org/dc/elements/1.1/relation,300,http://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=bollettini&tipoDoc=comunicato&idlegislatura=17&anno=2014&mese=05&giorno=14&idcommissione=0108&pagina=data.20140514.com0108.bollettino.sede00010.tit00010.int00060&ancora=data.20140514.com0108.bollettino.sede00010.tit00010.int00060#data.20140514.com0108.bollettino.sede00010.tit00010.int00060
+http://purl.org/dc/elements/1.1/title,300,intervento di Emanuele COZZOLINO
+http://dati.camera.it/ocd/rif_deputato,241,http://dati.camera.it/ocd/deputato.rdf/d305678_17
+http://lod.xdams.org/ontologies/ods/modified,32,2015-10-22 12:07:05
+http://dati.camera.it/ocd/rif_membroGoverno,26,http://dati.camera.it/ocd/membroGoverno.rdf/mg301495_5_102_180_20140228

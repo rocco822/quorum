@@ -1,0 +1,13 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/voto
+http://lod.xdams.org/ontologies/ods/modified,300,2014-05-08 10:20:33
+http://dati.camera.it/ocd/siglaGruppo,300,SCPI
+http://dati.camera.it/ocd/rif_votazione,300,http://dati.camera.it/ocd/votazione.rdf/vs17_019_004
+http://purl.org/dc/elements/1.1/identifier,300,019004_306216
+http://www.w3.org/2000/01/rdf-schema#label,300,Borletti Dell'acqua Ilaria Carla Anna (SCPI)  in missione
+http://purl.org/dc/elements/1.1/title,300,Borletti Dell'acqua Ilaria Carla Anna (SCPI)  in missione
+http://purl.org/dc/elements/1.1/type,300,Non ha votato
+http://dati.camera.it/ocd/rif_deputato,300,http://dati.camera.it/ocd/deputato.rdf/d306216_17
+http://dati.camera.it/ocd/rif_gruppoParlamentare,290,http://dati.camera.it/ocd/gruppoParlamentare.rdf/gr1613
+http://purl.org/dc/elements/1.1/description,84,In missione
+http://dati.camera.it/ocd/rif_componente,10,http://dati.camera.it/ocd/componenteGruppoMisto.rdf/cgm1631

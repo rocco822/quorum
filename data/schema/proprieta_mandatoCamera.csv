@@ -1,0 +1,14 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/mandatoCamera
+http://lod.xdams.org/ontologies/ods/modified,300,2019-01-30 18:48:05
+http://dati.camera.it/ocd/rif_elezione,300,http://dati.camera.it/ocd/elezione.rdf/e17_306723_20140709
+http://dati.camera.it/ocd/startDate,300,20140709
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_17
+http://www.w3.org/2000/01/rdf-schema#label,300,Mandato Camera di FEDERICO MASSA per la Legislatura XVII della Repubblica
+http://purl.org/dc/elements/1.1/date,300,20140709-20180322
+http://purl.org/dc/elements/1.1/title,300,Mandato Camera di FEDERICO MASSA per la Legislatura XVII della Repubblica
+http://dati.camera.it/ocd/endDate,296,20180322
+http://dati.camera.it/ocd/motivoTermine,296,Fine Legislatura
+http://dati.camera.it/ocd/rif_deputato,296,http://dati.camera.it/ocd/deputato.rdf/d306723_17
+http://dati.camera.it/ocd/convalida,290,2015-07-01
+http://dati.camera.it/ocd/tipoProclamazione,4,nodeID://b13214329056290434

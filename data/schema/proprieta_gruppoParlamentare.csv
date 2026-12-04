@@ -1,0 +1,14 @@
+p,n,esempio
+http://dati.camera.it/ocd/siComponeDi,19338,nodeID://b72210852710044048
+http://dati.camera.it/ocd/rif_incarico,3265,http://dati.camera.it/ocd/incarico.rdf/i139_300319_11_20031023
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,587,http://dati.camera.it/ocd/gruppoParlamentare
+http://lod.xdams.org/ontologies/ods/modified,300,2018-02-05 12:58:02
+http://dati.camera.it/ocd/startDate,287,20010604
+http://dati.camera.it/ocd/rif_leg,287,http://dati.camera.it/ocd/legislatura.rdf/repubblica_14
+http://www.w3.org/2000/01/rdf-schema#label,287,ALLEANZA NAZIONALE (AN) (04.06.2001-27.04.2006)
+http://purl.org/dc/terms/alternative,287,AN
+http://purl.org/dc/elements/1.1/date,287,20010604-20060427
+http://purl.org/dc/elements/1.1/title,287,ALLEANZA NAZIONALE (AN) (04.06.2001-27.04.2006)
+http://dati.camera.it/ocd/endDate,269,20060427
+http://dati.camera.it/ocd/denominazione,32,nodeID://b73592639519024186
+http://dati.camera.it/ocd/diventa,16,nodeID://b66962815215804915

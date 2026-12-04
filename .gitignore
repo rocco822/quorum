@@ -1,6 +1,13 @@
+# ambiente e segreti
 .venv/
-adapters/
-*.safetensors
-__pycache__/
 .env
-install.log
+
+# pesi e adapter (troppo grandi per git)
+adapters/*
+!adapters/.gitkeep
+*.safetensors
+
+# file temporanei
+*.log
+__pycache__/
+.DS_Store

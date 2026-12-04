@@ -1,0 +1,31 @@
+p,n,esempio
+http://purl.org/dc/elements/1.1/contributor,3793,MICILLO Salvatore
+http://dati.camera.it/ocd/altro_firmatario,3189,http://dati.camera.it/ocd/deputato.rdf/d305598_17
+http://dati.camera.it/ocd/rif_dibattito,2244,http://dati.camera.it/ocd/dibattito.rdf/dib66208_17
+http://dati.camera.it/ocd/rif_statoIter,783,http://dati.camera.it/ocd/statoIter.rdf/si17_50751
+http://dati.camera.it/ocd/rif_abbinamento,724,http://dati.camera.it/ocd/abbinamento.rdf/ab17_2343
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,527,http://dati.camera.it/ocd/atto
+http://dati.camera.it/ocd/rif_richiestaParere,512,http://dati.camera.it/ocd/richiestaParere.rdf/rp17_73145
+http://purl.org/dc/elements/1.1/relation,389,http://archivio.camera.it/resources/are0210/pdf/CD1100029559.pdf
+http://purl.org/dc/elements/1.1/creator,376,Bianchi Emilio
+http://dati.camera.it/ocd/rif_versioneTestoAtto,373,http://dati.camera.it/ocd/versioneTestoAtto.rdf/vta17_17PDL0050440
+http://dati.camera.it/ocd/primo_firmatario,349,http://dati.camera.it/ocd/persona.rdf/pr1212
+http://purl.org/dc/terms/isReferencedBy,300,https://archivio.camera.it/inventari/scheda/disegni-e-proposte-legge-e-incarti-commissioni-1848-1943/CD1100053292/
+http://dati.camera.it/ocd/iniziativa,300,Parlamentare
+http://purl.org/dc/elements/1.1/identifier,300,25
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/regno_18
+http://www.w3.org/2000/01/rdf-schema#label,300,"""Per istituire una Commissione permanente di codificazione civile"""
+http://purl.org/dc/elements/1.1/title,300,"""Per istituire una Commissione permanente di codificazione civile"""
+http://purl.org/dc/elements/1.1/type,300,Progetto di Legge
+http://purl.org/dc/elements/1.1/date,294,18930203
+http://lod.xdams.org/ontologies/ods/modified,227,2017-12-23 12:35:36
+http://dati.camera.it/ocd/rif_governo,227,http://dati.camera.it/ocd/governo.rdf/g102
+http://dati.camera.it/ocd/rif_natura,227,http://dati.camera.it/ocd/natura.rdf/proposta_legge_ordinaria
+http://dati.camera.it/ocd/rif_relatore,212,http://dati.camera.it/ocd/relatore.rdf/rel17_7554
+http://dati.camera.it/ocd/rif_assegnazione,210,http://dati.camera.it/ocd/assegnazione.rdf/a17_32537
+http://purl.org/dc/elements/1.1/description,101,relazione e testo del proponente. Presa in considerazione il 15 febbraio 1893.
+http://purl.org/dc/terms/isPartOf,73,Legislatura XVIII - Sessione I - Iniziativa parlamentare
+http://purl.org/dc/terms/provenance,73,Archivio storico della Camera dei deputati - Fondo Disegni e proposte di legge e incarti delle commissioni 1848 - 1943
+http://dati.camera.it/ocd/rif_trasmissione,50,http://dati.camera.it/ocd/trasmissione.rdf/tr17_2057
+http://dati.camera.it/ocd/diConcertoCon,8,http://dati.camera.it/ocd/membroGoverno.rdf/mg306641_3_102_52_20140221
+http://purl.org/dc/elements/1.1/coverage,6,18670211-18670226

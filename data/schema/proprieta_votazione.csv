@@ -1,0 +1,27 @@
+p,n,esempio
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/votazione
+http://lod.xdams.org/ontologies/ods/modified,300,2014-06-13 12:48:03
+http://dati.camera.it/ocd/contrari,300,8
+http://dati.camera.it/ocd/maggioranza,300,152
+http://dati.camera.it/ocd/rif_seduta,300,http://dati.camera.it/ocd/seduta.rdf/s17_243
+http://dati.camera.it/ocd/votanti,300,302
+http://dati.camera.it/ocd/richiestaFiducia,300,0
+http://dati.camera.it/ocd/astenuti,300,4
+http://dati.camera.it/ocd/approvato,300,1
+http://dati.camera.it/ocd/presiedutaDa,300,http://dati.camera.it/ocd/deputato.rdf/d305892_17
+http://dati.camera.it/ocd/presenti,300,306
+http://purl.org/dc/elements/1.1/identifier,300,243001
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_17
+http://dati.camera.it/ocd/favorevoli,300,294
+http://www.w3.org/2000/01/rdf-schema#label,300,Votazione Emendamento DDL n.1864
+http://dati.camera.it/ocd/votazioneSegreta,300,0
+http://purl.org/dc/elements/1.1/description,300,"Articolo aggiuntivo 14.0101 (nel testo riformulato) Mongiello Colomba (PD)
+    "
+http://purl.org/dc/elements/1.1/relation,300,http://documenti.camera.it/votazioni/votazionitutte/schedavotazione.asp?Legislatura=XVII&RifVotazione=243_1&tipo=dettaglio
+http://purl.org/dc/elements/1.1/date,300,20140611
+http://purl.org/dc/elements/1.1/title,300,Votazione Emendamento DDL n.1864
+http://dati.camera.it/ocd/votazioneFinale,300,0
+http://purl.org/dc/elements/1.1/type,300,Emendamento
+http://dati.camera.it/ocd/rif_assemblea,300,http://dati.camera.it/ocd/assemblea.rdf/a17
+http://dati.camera.it/ocd/rif_attoCamera,264,http://dati.camera.it/ocd/attocamera.rdf/ac17_1864
+http://dati.camera.it/ocd/rif_aic,36,http://dati.camera.it/ocd/aic.rdf/aic9_01864_B_001_17

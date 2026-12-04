@@ -1,0 +1,14 @@
+p,n,esempio
+http://dati.camera.it/ocd/siComponeDi,2709,http://dati.camera.it/ocd/organo.rdf/ocn01
+http://dati.camera.it/ocd/rif_governo,340,http://dati.camera.it/ocd/governo.rdf/gr73
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,201,http://dati.camera.it/ocd/legislatura
+http://dati.camera.it/ocd/nomina,155,http://dati.camera.it/ocd/assemblea.rdf/aconsulta_nazionale
+http://purl.org/dc/elements/1.1/date,101,19450925-19460624
+http://purl.org/dc/elements/1.1/title,101,Consulta nazionale (25.09.1945 - 24.06.1946)
+http://lod.xdams.org/ontologies/ods/modified,100,2014-05-05 16:08:00
+http://dati.camera.it/ocd/rif_sistemaElettorale,99,http://dati.camera.it/ocd/sistemaElettorale.rdf/se8
+http://www.w3.org/2000/01/rdf-schema#label,99,Consulta nazionale (25.09.1945 - 24.06.1946)
+http://dati.camera.it/ocd/rif_sistema_elettorale,56,http://dati.camera.it/ocd/sistemaElettorale.rdf/se1
+http://dati.camera.it/ocd/startDate,39,19460625
+http://dati.camera.it/ocd/endDate,38,19480131
+http://www.w3.org/2002/07/owl#sameAs,34,http://dati.acs.beniculturali.it/governi.owl/LeP01

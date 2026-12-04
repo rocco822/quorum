@@ -1,0 +1,18 @@
+p,n,esempio
+http://dati.camera.it/ocd/membro,890,nodeID://b51136653612221667
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type,600,http://dati.camera.it/ocd/deputato
+http://dati.camera.it/ocd/aderisce,374,nodeID://b51136653612231333
+http://xmlns.com/foaf/0.1/nickname,300,nodeID://b51136653612224602
+http://dati.camera.it/ocd/rif_mandatoCamera,300,http://dati.camera.it/ocd/mandatoCamera.rdf/mc17_306921_20150917
+http://lod.xdams.org/ontologies/ods/modified,300,2026-11-18 14:31:40
+http://purl.org/dc/terms/isReferencedBy,300,http://www.camera.it/uri-res/N2Ls?urn:camera-it:parlamento:scheda.personale:camera;17.legislatura;306921
+http://xmlns.com/foaf/0.1/firstName,300,MAURIZIO
+http://dati.camera.it/ocd/rif_leg,300,http://dati.camera.it/ocd/legislatura.rdf/repubblica_17
+http://xmlns.com/foaf/0.1/gender,300,male
+http://www.w3.org/2000/01/rdf-schema#label,300,"MAURIZIO BARADELLO, XVII Legislatura della Repubblica"
+http://xmlns.com/foaf/0.1/surname,300,BARADELLO
+http://purl.org/dc/elements/1.1/description,300,Laurea in ingegneria; Dirigente pubblica amministrazione
+http://purl.org/dc/elements/1.1/title,300,"MAURIZIO BARADELLO, XVII Legislatura della Repubblica"
+http://xmlns.com/foaf/0.1/depiction,300,http://documenti.camera.it/apps/nuovosito/deputato/getFoto.asp?id=306921&legislatura=17
+http://dati.camera.it/ocd/rif_ufficioParlamentare,210,http://dati.camera.it/ocd/ufficioParlamentare.rdf/up17_302040_2081_25_20160714_20180322
+http://dati.camera.it/ocd/rif_incarico,54,http://dati.camera.it/ocd/incarico.rdf/i3051_307105_11_20210204
