@@ -1,0 +1,7 @@
+# Il caso davvero pesante: un GRUPPO in un MESE (~150 votazioni x ~116 deputati).
+# Come ha votato FDI a marzo 2025?
+SELECT (STR(?tipo) AS ?voto) (COUNT(DISTINCT ?x) AS ?n) WHERE {
+  ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d .
+  FILTER(STRSTARTS(STR(?d), "202503"))
+  ?x ocd:rif_votazione ?v ; ocd:siglaGruppo "FDI" ; dc:type ?tipo .
+} GROUP BY ?tipo

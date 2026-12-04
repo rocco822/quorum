@@ -1,0 +1,4 @@
+SELECT DISTINCT (STR(?c) AS ?cognome) (STR(?x) AS ?descrizione) WHERE {
+  ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; foaf:surname ?c ; dc:description ?x .
+  FILTER(!REGEX(LCASE(STR(?x)), "laurea|dottorat|phd|ph\\.d"))
+} LIMIT 40

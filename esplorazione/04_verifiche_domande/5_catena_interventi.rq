@@ -1,0 +1,6 @@
+SELECT (STR(?t) AS ?atto) (COUNT(DISTINCT ?in) AS ?interventi) WHERE {
+  ?dib a ocd:dibattito ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:rif_attoCamera ?a ; ocd:rif_discussione ?dis .
+  ?a dc:title ?t .
+  ?dis ocd:rif_intervento ?in .
+  ?in ocd:rif_deputato ?dep .
+} GROUP BY ?t ORDER BY DESC(?interventi) LIMIT 5

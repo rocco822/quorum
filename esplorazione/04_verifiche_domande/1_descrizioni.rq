@@ -1,0 +1,10 @@
+# Quanti deputati della XIX hanno una descrizione, e quanti la contengono con "laurea"/"ingegneria".
+# Nota: la prima versione di questa query usava OPTIONAL + FILTER + BIND e restituiva 0:
+# un FILTER dentro un OPTIONAL senza pattern non fa quello che sembra. Questa è quella corretta.
+SELECT (COUNT(DISTINCT ?d) AS ?con_descrizione)
+       (COUNT(DISTINCT ?laureato) AS ?con_laurea)
+       (COUNT(DISTINCT ?ing) AS ?laurea_ingegneria) WHERE {
+  ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:description ?x .
+  BIND(IF(CONTAINS(LCASE(STR(?x)), "laurea"), ?d, ?nessuno) AS ?laureato)
+  BIND(IF(CONTAINS(LCASE(STR(?x)), "ingegneria"), ?d, ?nessuno) AS ?ing)
+}

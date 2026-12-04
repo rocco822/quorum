@@ -27,6 +27,9 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 _pausa = 0.3
 
+# colori ANSI per il terminale
+B, D, G, Y, R, X = "\033[1m", "\033[2m", "\033[32m", "\033[33m", "\033[31m", "\033[0m"
+
 
 class ErroreSparql(Exception):
     pass

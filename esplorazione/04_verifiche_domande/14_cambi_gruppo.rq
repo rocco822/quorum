@@ -1,0 +1,6 @@
+# Quanti deputati hanno cambiato gruppo nella XIX?
+SELECT (COUNT(DISTINCT ?d) AS ?cambi) WHERE {
+  ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:aderisce ?a1 , ?a2 .
+  ?a1 ocd:rif_gruppoParlamentare ?g1 . ?a2 ocd:rif_gruppoParlamentare ?g2 .
+  FILTER(?g1 != ?g2)
+}

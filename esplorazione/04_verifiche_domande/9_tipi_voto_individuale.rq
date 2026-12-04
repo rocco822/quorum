@@ -1,0 +1,10 @@
+# Quali valori ha il voto individuale (dc:type) e con quale motivo (dc:description)?
+# Campione: un solo giorno (12/03/2025).
+# LEZIONE: con FILTER(STRSTARTS(STR(?d), "20250312")) la query non finisce nemmeno su un giorno,
+# perché il server scorre tutte le votazioni e poi i 60 milioni di voti. Con l'uguaglianza
+# diretta dc:date "20250312" usa l'indice e risponde subito.
+SELECT (STR(?tipo) AS ?voto) (STR(?motivo) AS ?descrizione) (COUNT(DISTINCT ?x) AS ?n) WHERE {
+  ?v a ocd:votazione ; dc:date "20250312" .
+  ?x ocd:rif_votazione ?v ; dc:type ?tipo .
+  OPTIONAL { ?x dc:description ?motivo }
+} GROUP BY ?tipo ?motivo ORDER BY DESC(?n)

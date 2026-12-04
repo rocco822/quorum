@@ -1,0 +1,4 @@
+# Di che tipo è dc:date di una votazione? (il confronto >= "20250301" restituiva 0 righe)
+SELECT ?d (DATATYPE(?d) AS ?tipo) (LANG(?d) AS ?lingua) (ISLITERAL(?d) AS ?letterale) WHERE {
+  <http://dati.camera.it/ocd/votazione.rdf/vs19_755_017> dc:date ?d .
+}

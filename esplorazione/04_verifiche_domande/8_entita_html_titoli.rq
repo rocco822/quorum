@@ -1,0 +1,7 @@
+# Quanti titoli di atti della XIX contengono entità HTML (&quot; &rsquo; &agrave; ...)?
+SELECT (COUNT(DISTINCT ?a) AS ?atti) (COUNT(DISTINCT ?conEntita) AS ?con_entita_html)
+       (COUNT(DISTINCT ?conAccento) AS ?con_accenti_codificati) WHERE {
+  ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:title ?t .
+  BIND(IF(REGEX(STR(?t), "&[a-z]+;"), ?a, ?nessuno) AS ?conEntita)
+  BIND(IF(REGEX(STR(?t), "&[aeiou](grave|acute);"), ?a, ?nessuno) AS ?conAccento)
+}

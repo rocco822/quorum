@@ -1,0 +1,9 @@
+# IDEA 1 — partire dall'elemento più selettivo: un deputato ha ~20.000 voti, non 60 milioni.
+# Come ha votato Elly Schlein nel 2025?
+SELECT (STR(?tipo) AS ?voto) (COUNT(DISTINCT ?x) AS ?n) WHERE {
+  ?dep a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; foaf:surname ?c .
+  FILTER(LCASE(STR(?c)) = "schlein")
+  ?x ocd:rif_deputato ?dep ; ocd:rif_votazione ?v ; dc:type ?tipo .
+  ?v dc:date ?d .
+  FILTER(STRSTARTS(STR(?d), "2025"))
+} GROUP BY ?tipo

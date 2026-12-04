@@ -1,0 +1,5 @@
+# Controprova con STRSTARTS (deve dare lo stesso numero)
+SELECT (COUNT(DISTINCT ?v) AS ?marzo_2025) WHERE {
+  ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d .
+  FILTER(STRSTARTS(STR(?d), "202503"))
+}

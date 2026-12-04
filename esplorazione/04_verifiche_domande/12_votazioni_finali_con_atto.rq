@@ -1,0 +1,5 @@
+# Le votazioni finali sono collegate all'atto votato?
+SELECT (COUNT(DISTINCT ?v) AS ?finali) (COUNT(DISTINCT ?conAtto) AS ?con_atto) WHERE {
+  ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:votazioneFinale 1 .
+  OPTIONAL { ?v ocd:rif_attoCamera ?a . BIND(?v AS ?conAtto) }
+}

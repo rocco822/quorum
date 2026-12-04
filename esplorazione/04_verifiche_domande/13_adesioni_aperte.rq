@@ -1,0 +1,8 @@
+# Composizione attuale dei gruppi: adesioni senza data di fine (= ancora nel gruppo)
+SELECT (STR(?sigla) AS ?gruppo) (COUNT(DISTINCT ?d) AS ?deputati) WHERE {
+  ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:aderisce ?ad .
+  ?ad ocd:rif_gruppoParlamentare ?g .
+  ?g <http://purl.org/dc/terms/alternative> ?sigla .
+  FILTER NOT EXISTS { ?ad ocd:endDate ?fine }
+  FILTER NOT EXISTS { ?d ocd:rif_mandatoCamera ?m . ?m ocd:endDate ?fm }
+} GROUP BY ?sigla ORDER BY DESC(?deputati)

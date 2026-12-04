@@ -1,0 +1,5 @@
+# Il confronto >= tra stringhe funziona almeno sulle sole votazioni (senza voti individuali)?
+SELECT (COUNT(DISTINCT ?v) AS ?marzo_2025) WHERE {
+  ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d .
+  FILTER(STR(?d) >= "20250301" && STR(?d) < "20250401")
+}

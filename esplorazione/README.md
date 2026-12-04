@@ -8,6 +8,7 @@ funzioni. Non fa parte della pipeline finale, ma resta come documentazione.
 | `01_schema/` | catalogo delle proprietà di 21 classi OCD (`risultati/SCHEMA.md`) | `python esplorazione/01_schema/esplora_schema.py` |
 | `02_tour_xix/` | tour guidato in 8 passi dei dati della XIX legislatura, con le insidie | `python esplorazione/02_tour_xix/tour_xix.py` |
 | `03_prova_lora/` | smoke test del LoRA su Ministral 3 3B con 20 coppie gold | `python esplorazione/03_prova_lora/prova_lora.py` |
+| `04_verifiche_domande/` | query per verificare i dati dietro le domande proposte (titoli di studio, incarichi, interventi) | `python strumenti/sparql.py esplorazione/04_verifiche_domande/<file>.rq` |
 
 I comandi vanno lanciati dalla radice della repo, con l'ambiente attivo
 (`source .venv/bin/activate`).

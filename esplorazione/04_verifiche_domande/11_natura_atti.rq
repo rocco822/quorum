@@ -1,0 +1,4 @@
+# Che tipi di atto ci sono (decreti-legge, disegni di legge...)?
+SELECT (STR(?n) AS ?natura) (COUNT(DISTINCT ?a) AS ?atti) WHERE {
+  ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:rif_natura ?n .
+} GROUP BY ?n ORDER BY DESC(?atti)

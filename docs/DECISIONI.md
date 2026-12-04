@@ -1,0 +1,125 @@
+# Decisioni di progetto
+
+Registro delle scelte fatte, con il motivo. Ogni voce: **cosa** abbiamo deciso,
+**perché**, e cosa abbiamo scartato. Serve a non perdere traccia e diventerà la
+sezione "Metodo" del README.
+
+---
+
+## Modello e training
+
+**D1 — Famiglia di modelli: Ministral 3 (dic. 2025), Instruct, bf16.**
+Apache 2.0, conversione MLX disponibile, architettura supportata da `mlx_lm`.
+Instruct (non Base, non Reasoning): vogliamo una query, non un ragionamento lungo.
+Scartati: Mistral Small 4 (119B MoE, ~60 GB anche in 4 bit, non entra in 48 GB).
+
+**D2 — 3B per le prove, 8B come modello principale, 14B solo come piano B.**
+Il 3B fa girare un esperimento in pochi minuti; l'8B è il compromesso qualità/costo.
+
+**D3 — Training in bf16, non in 4 bit.**
+Con 48 GB non serve comprimere il modello base; il 4 bit (QLoRA) peggiora un po'
+la qualità. Il 4 bit lo useremo eventualmente alla fine, per distribuire la demo,
+misurando quanto si perde.
+
+**D4 — LoRA su tutti gli strati lineari (attenzione + MLP), `scale = 32/r`.**
+Da *LoRA Without Regret* (Thinking Machines, 2025): con dataset piccoli-medi LoRA
+eguaglia il full fine-tuning se applicato a tutte le matrici. `scale` in MLX è α/r:
+con α=160 la loss esplode (verificato nella prova), con α=32 scende liscia.
+
+**D5 — Tokenizer caricato con `fix_mistral_regex=True`.**
+I file del tokenizer di Mistral hanno una regex errata che spezza male il testo.
+
+## Dataset
+
+**D6 — Generazione ibrida: query da template scritti a mano, domande riformulate
+dal modello insegnante (Mistral Small 4 via API).**
+Le query sono corrette per costruzione (le scriviamo noi, riempite con valori veri
+del database); l'insegnante varia solo l'italiano. Scartato per ora: far scrivere le
+query all'insegnante (Self-Instruct puro), perché una query può eseguirsi e dare il
+risultato sbagliato senza che un filtro se ne accorga. Possibile esperimento futuro.
+
+**D7 — Tre livelli di test, misurati separatamente.**
+1. stessi template, valori nuovi;
+2. stessi template, domande riformulate diversamente;
+3. template mai visti in training (generalizzazione vera, stile Spider).
+In più: un test "umano" con le domande scritte da Rocco.
+
+**D8 — Domande relative al tempo: sì, con la data nel prompt.**
+Il prompt di sistema contiene sempre "Data di oggi: AAAA-MM-GG". In training la data
+varia casualmente da esempio a esempio, così il modello impara a leggerla invece di
+memorizzarne una. "L'ultima votazione" non richiede la data (ORDER BY DESC LIMIT 1).
+
+**D9 — Domande impossibili: il modello lo dice, con un formato fisso.**
+`NON_RISPONDIBILE: <motivo>` (es. dati del Senato, informazioni che non esistono).
+Il formato fisso permette di misurare rifiuti giusti e rifiuti sbagliati.
+
+**D10 — Dizionario degli alias** per gruppi e partiti ("PD", "Partito Democratico",
+"dem" → `PD-IDP`), usato dall'insegnante nelle riformulazioni.
+
+**D11 — Ambito iniziale: Camera dei deputati, XIX legislatura.**
+Le votazioni del Senato sono su un altro endpoint (`dati.senato.it`) con un'altra
+ontologia: estensione futura.
+
+## Interpretazione delle domande
+
+**D12 — Identificare un provvedimento: parole chiave ora, RAG dopo.**
+Fase 1: il modello cerca per parole chiave nel titolo (`CONTAINS`).
+Fase 2: un passaggio di ricerca prima del modello trova gli atti candidati e li
+mette nel prompt (retrieval-augmented generation).
+
+**D13 — Titolo di studio: tre categorie.**
+- *laureato*: la descrizione contiene laurea, dottorato, PhD, oppure una professione
+  che richiede la laurea (avvocato, ingegnere, medico, architetto, notaio, professore...);
+- *non laureato*: contiene esplicitamente "diploma di" e nessun segnale di laurea;
+- *non determinabile*: tutto il resto (es. "Imprenditore", "Parlamentare") e i deputati
+  senza descrizione.
+"Ingegnere" = laurea in ingegneria (uso informale, non l'abilitazione all'albo).
+
+**D14 — "Chi ha promosso la votazione X" = chi ha firmato l'atto o l'emendamento votato.**
+Le votazioni non hanno un promotore: ce l'hanno gli atti (`primo_firmatario`,
+`altro_firmatario`) e gli emendamenti (firmatario nella descrizione).
+
+**D15 — "Il gruppo più contrario": percentuale sui voti del gruppo, ma la query
+restituisce sia il numero sia la percentuale**, ordinando per percentuale.
+Così il confronto è equo tra gruppi grandi e piccoli, e chi legge vede entrambi i dati.
+
+**D16 — "Incarico di un deputato" cerca in tre posti:** incarichi nel gruppo
+(`ocd:incarico`), cariche negli organi/commissioni (`ocd:ufficioParlamentare`),
+incarichi di governo (`ocd:membroGoverno`).
+
+## Regole per scrivere le query gold
+
+**D17 — Regola anti-doppioni** (molte triple sono caricate due volte):
+- contare: `COUNT(DISTINCT ?x)`;
+- restituire testi: `SELECT DISTINCT (STR(?x) AS ?y)` (su Virtuoso DISTINCT da solo
+  non basta con i letterali);
+- ordinare: DISTINCT in una sottoquery, `ORDER BY` fuori.
+
+**D18 — Le query si confrontano come insiemi di righe**, eseguendo gold e generata
+nello stesso momento (così i dati che cambiano nel tempo non rompono la valutazione).
+
+**D19 — Sempre filtrare per legislatura**: le query globali vanno in timeout.
+
+**D20 — Ricerca per parole chiave "ingenua" con REGEX sulla lettera accentata**
+(`REGEX(?titolo, "sanit(à|&agrave;)", "i")`), finché non arriva il RAG (D12).
+Scartato `REPLACE` annidato su tutti i codici HTML: query troppo lunghe per il modello.
+Quando arriva il RAG si rifà il training e si confrontano le due versioni.
+
+**D21 — Strategia per le query sui voti individuali (60 milioni di triple):**
+1. partire sempre dall'entità più selettiva (un deputato: 0,8 s; un gruppo: pochi secondi);
+2. per le domande aggregate usare i totali già presenti nella votazione
+   (`ocd:favorevoli`, `ocd:presenti`...) invece di contare i voti individuali;
+3. confrontare le date sempre con `STR()`: `STR(?d) >= "20250301"`;
+4. limite pratico: gruppo × mese sì (7 s), gruppo × anno no (bloccato dal firewall).
+   Le domande "gruppo in un anno" si rispondono con i totali (punto 2) o non si generano.
+
+**D22 — Niente copia locale del database: usiamo l'endpoint pubblico, con garbo.**
+Valutata e scartata una copia locale della XIX in un triple store (Oxigraph):
+aumenta la complessità e sposta il focus del progetto dal modello all'infrastruttura,
+e per la demo il limite dell'endpoint pubblico resterebbe comunque.
+Al suo posto:
+- cache su file dei risultati (ogni query si esegue una volta sola);
+- pausa tra le richieste e generazione in sessioni brevi;
+- i template "gruppo × periodo lungo" si generano solo fino al periodo che il server
+  regge (da misurare con calma: trimestre?); oltre, è un limite dichiarato nel README.
+Conseguenza: la valutazione esegue gold e generata nello stesso momento (D18 resta valida).

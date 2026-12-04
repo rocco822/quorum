@@ -1,0 +1,4 @@
+SELECT (COUNT(DISTINCT ?d) AS ?n) WHERE {
+  ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:description ?x .
+  FILTER(REGEX(LCASE(STR(?x)), "laurea"))
+}

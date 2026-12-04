@@ -1,0 +1,3 @@
+SELECT (STR(?r) AS ?ruolo) (COUNT(DISTINCT ?i) AS ?n) WHERE {
+  ?i a ocd:incarico ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:ruolo ?r .
+} GROUP BY ?r ORDER BY DESC(?n)

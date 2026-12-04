@@ -1,0 +1,8 @@
+# IDEA 2 — molte domande "aggregate" non hanno bisogno dei voti individuali:
+# la votazione ha già i totali (favorevoli, contrari, presenti...). Media dei presenti nel 2025:
+SELECT (AVG(xsd:integer(?p)) AS ?media_presenti) (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+  { SELECT DISTINCT ?v ?p WHERE {
+      ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d ; ocd:presenti ?p .
+      FILTER(STRSTARTS(STR(?d), "2025"))
+  } }
+}

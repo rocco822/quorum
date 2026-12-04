@@ -1,0 +1,5 @@
+# Nelle votazioni segrete ci sono i voti individuali?
+SELECT (COUNT(DISTINCT ?v) AS ?votazioni_segrete) (COUNT(DISTINCT ?x) AS ?voti_individuali) WHERE {
+  ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:votazioneSegreta 1 .
+  OPTIONAL { ?x ocd:rif_votazione ?v ; dc:type ?t . FILTER(STR(?t) IN ("Favorevole", "Contrario")) }
+}
