@@ -1,0 +1,17 @@
+PREFIX ocd: <http://dati.camera.it/ocd/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT * WHERE {
+  { SELECT DISTINCT ?cognome ?nome ?gruppo ?da ?a WHERE {
+      ?d a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:surname ?cognome ; foaf:firstName ?nome ;
+         ocd:aderisce ?ad .
+      ?ad ocd:rif_gruppoParlamentare ?g .
+      ?g rdfs:label ?gruppo .
+      OPTIONAL { ?ad ocd:startDate ?da }
+      OPTIONAL { ?ad ocd:endDate ?a }
+  } }
+} ORDER BY ?cognome ?da LIMIT 40
