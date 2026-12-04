@@ -1,0 +1,18 @@
+id: T74
+livello: 4
+titolo: I deputati che hanno presentato più proposte di legge
+segnaposto:
+  n: {tipo: top_n}
+domande:
+  - Quali sono [[n.testo_m]] deputati che hanno presentato più proposte di legge?
+  - Chi sono [[n.testo_m]] deputati più prolifici come primi firmatari?
+  - Elencami [[n.testo_m]] deputati con più proposte di legge a loro nome.
+# Classifica con spareggio per cognome, così il risultato è deterministico
+sparql: |
+  SELECT ?nome ?cognome ?proposte WHERE {
+    { SELECT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (COUNT(DISTINCT ?a) AS ?proposte) WHERE {
+        ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:primo_firmatario ?dep ; dc:date ?d .
+        FILTER(STR(?d) <= "[[oggi.data]]")
+        ?dep a ocd:deputato ; foaf:firstName ?n ; foaf:surname ?c .
+    } GROUP BY ?n ?c }
+  } ORDER BY DESC(?proposte) ?cognome LIMIT [[n.n]]

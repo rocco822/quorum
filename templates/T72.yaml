@@ -1,0 +1,24 @@
+id: T72
+livello: 4
+titolo: In quale gruppo era un deputato a una certa data
+solo_test: true   # composizione di T26 (adesioni con date) e di un filtro su una data
+vuoto_ammesso: true   # alla data indicata il deputato poteva non essere ancora in carica
+segnaposto:
+  deputato: {tipo: deputato}
+  quando: {tipo: data_passata}
+domande:
+  - In quale gruppo era [[deputato.testo]] [[quando.testo]]?
+  - A che gruppo apparteneva [[deputato.testo]] [[quando.testo]]?
+  - "[[quando.testo]] in che gruppo parlamentare stava [[deputato.testo]]?"
+sparql: |
+  SELECT DISTINCT (STR(?s) AS ?gruppo) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?dep ocd:aderisce ?ad .
+    ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?i .
+    OPTIONAL { ?ad ocd:endDate ?f }
+    FILTER(STR(?i) <= "[[quando.data]]" && (!BOUND(?f) || STR(?f) > "[[quando.data]]"))
+    ?g <http://purl.org/dc/terms/alternative> ?s .
+  }

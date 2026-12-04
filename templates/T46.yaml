@@ -1,0 +1,26 @@
+id: T46
+livello: 2
+titolo: La votazione con più o meno presenti
+segnaposto:
+  estremo: {tipo: estremo}
+  periodo: {tipo: periodo}
+domande:
+  - Qual è stata la votazione con [[estremo.testo]] presenti [[periodo.testo]]?
+  - "[[periodo.testo]] in quale votazione c'erano [[estremo.testo]] deputati presenti?"
+  - Quando ci sono stati [[estremo.testo]] deputati presenti a una votazione [[periodo.testo]]?
+# Invece di ORDER BY ... LIMIT 1 (che a parità di valore sceglierebbe a caso), si calcola
+# il massimo/minimo e si restituiscono TUTTE le votazioni che lo raggiungono.
+sparql: |
+  SELECT DISTINCT ?v (STR(?t) AS ?titolo) (STR(?d) AS ?data) ?presenti WHERE {
+    { SELECT ([[estremo.funzione]](xsd:integer(?p0)) AS ?presenti) WHERE {
+        ?v0 a ocd:votazione ;
+            ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+            ocd:presenti ?p0 ; dc:date ?d0 .
+        [[periodo.filtro_d0]]
+    } }
+    ?v a ocd:votazione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:presenti ?p ; dc:title ?t ; dc:date ?d .
+    FILTER(xsd:integer(?p) = ?presenti)
+    [[periodo.filtro]]
+  }

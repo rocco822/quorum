@@ -1,0 +1,26 @@
+id: T16
+livello: 2
+titolo: Chi ricopre una carica in una commissione
+segnaposto:
+  carica: {tipo: carica_commissione}
+  comm: {tipo: commissione}
+domande:
+  - Chi è [[carica.testo]] [[comm.di]]?
+  - Chi sono [[carica.testo]] [[comm.di]]?
+  - Alla Camera, chi ricopre il ruolo di [[carica.testo]] [[comm.di]]?
+# ocd:ufficioParlamentare → ocd:rif_organo; l'organo si riconosce dall'etichetta ufficiale
+# ("V COMMISSIONE (BILANCIO, TESORO E PROGRAMMAZIONE)"). Cariche in corso a "oggi".
+sparql: |
+  SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
+    ?u a ocd:ufficioParlamentare ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:carica "[[carica.valore]]" ;
+       ocd:rif_organo ?o ;
+       ocd:rif_deputato ?dep ;
+       ocd:startDate ?i .
+    ?o rdfs:label ?l .
+    FILTER(CONTAINS(STR(?l), "[[comm.etichetta]]"))
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+    OPTIONAL { ?u ocd:endDate ?f }
+    FILTER(STR(?i) <= "[[oggi.data]]" && (!BOUND(?f) || STR(?f) > "[[oggi.data]]"))
+  }

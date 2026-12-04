@@ -1,0 +1,25 @@
+id: T39
+livello: 1
+titolo: Deputati eletti in una regione
+segnaposto:
+  regione: {tipo: regione}
+domande:
+  - Quali deputati sono stati eletti [[regione.testo]]?
+  - Chi sono i deputati eletti [[regione.testo]]?
+  - Elencami gli eletti alla Camera [[regione.testo]].
+# dc:coverage della circoscrizione inizia con il nome della regione ("LAZIO 1 - P02"),
+# sia per gli eletti nell'uninominale sia per quelli del proporzionale
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?t) AS ?sistema) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ;
+             foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:rif_elezione ?e ; ocd:startDate ?inizio .
+        ?e dc:coverage ?cov ; ocd:tipoElezione ?t .
+        FILTER(STRSTARTS(STR(?cov), "[[regione.prefisso]]"))
+        FILTER(STR(?inizio) <= "[[oggi.data]]")
+    } }
+  } ORDER BY ?cognome

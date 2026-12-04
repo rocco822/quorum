@@ -1,0 +1,21 @@
+id: T64
+livello: 3
+titolo: Come ha votato un gruppo in un periodo breve
+vuoto_ammesso: true   # es. "questo mese" ad agosto o nei primi giorni del mese: nessuna votazione
+segnaposto:
+  gruppo: {tipo: gruppo}
+  periodo: {tipo: periodo, forme: [mese, relativo_mese]}
+domande:
+  - Come ha votato [[gruppo.il_gruppo]] [[periodo.testo]]?
+  - "[[periodo.testo]] quanti voti favorevoli, contrari e astenuti ha espresso [[gruppo.il_gruppo]]?"
+  - Quali sono stati i voti dei deputati [[gruppo.di]] [[periodo.testo]]?
+# [[gruppo.il_gruppo]] ("il gruppo dei dem") evita l'accordo sbagliato con i nomi plurali ("i dem ha votato").
+# Si parte dal gruppo (sigla sul voto individuale, D21). Solo periodi di un mese: un anno
+# viene bloccato dal firewall (P5, D26).
+sparql: |
+  SELECT ?voto (COUNT(DISTINCT ?x) AS ?n) WHERE {
+    ?x ocd:siglaGruppo "[[gruppo.sigla]]" ; ocd:rif_votazione ?v ; dc:type ?t .
+    ?v ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d .
+    [[periodo.filtro]]
+    BIND(STR(?t) AS ?voto)
+  } GROUP BY ?voto ORDER BY DESC(?n)

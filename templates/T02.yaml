@@ -1,0 +1,19 @@
+id: T02
+livello: 1
+titolo: Quanti voti di un certo tipo in un periodo
+segnaposto:
+  tipo: {tipo: tipo_votazione}
+  periodo: {tipo: periodo}
+domande:
+  - "[[tipo.quanti]] [[tipo.testo]] ha votato la Camera [[periodo.testo]]?"
+  - Quante votazioni su [[tipo.testo]] ci sono state [[periodo.testo]]?
+  - "[[periodo.testo]] quante votazioni hanno riguardato [[tipo.testo]]?"
+# [[tipo.valore]] è il valore esatto di dc:type (Emendamento, Mozione, Finale atto Camera...)
+sparql: |
+  SELECT (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+    ?v a ocd:votazione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:type "[[tipo.valore]]" ;
+       dc:date ?d .
+    [[periodo.filtro]]
+  }

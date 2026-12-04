@@ -1,0 +1,22 @@
+id: T57
+livello: 2
+titolo: Quante interrogazioni ha presentato un deputato
+segnaposto:
+  deputato: {tipo: deputato}
+  periodo: {tipo: periodo}
+domande:
+  - Quante interrogazioni ha presentato [[deputato.testo]] [[periodo.testo]]?
+  - "[[periodo.testo]] quante interrogazioni ha depositato [[deputato.testo]]?"
+  - Quante domande scritte o orali al governo ha fatto [[deputato.testo]] [[periodo.testo]]?
+# ocd:aic contiene interrogazioni, interpellanze, mozioni...: le interrogazioni hanno
+# dc:type che inizia con "INTERROGAZIONE" (a risposta orale, scritta, in commissione...)
+sparql: |
+  SELECT (COUNT(DISTINCT ?aic) AS ?interrogazioni) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?aic a ocd:aic ; ocd:primo_firmatario ?dep ; dc:type ?t ; dc:date ?d .
+    FILTER(STRSTARTS(STR(?t), "INTERROGAZIONE"))
+    [[periodo.filtro]]
+  }

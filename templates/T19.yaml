@@ -1,0 +1,29 @@
+id: T19
+livello: 3
+titolo: Come ha votato un deputato su un provvedimento
+solo_test: true   # composizione di T18 (voti su un provvedimento) e T21 (voti di un deputato)
+vuoto_ammesso: true   # il deputato può non essere stato in carica al momento del voto
+segnaposto:
+  deputato: {tipo: deputato}
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Come ha votato [[deputato.testo]] [[provv.su]]?
+  - "[[deputato.testo]] ha votato a favore o contro [[provv.testo]]?"
+  - Qual è stato il voto di [[deputato.testo]] sul voto finale [[provv.di]]?
+sparql: |
+  SELECT DISTINCT (STR(?dv) AS ?data) (STR(?t) AS ?voto) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ;
+       ocd:rif_attoCamera ?a ;
+       ocd:votazioneFinale 1 ;
+       dc:date ?dv .
+    FILTER(STR(?dv) <= "[[oggi.data]]")
+    ?x ocd:rif_votazione ?v ; ocd:rif_deputato ?dep ; dc:type ?t .
+  }

@@ -1,0 +1,3 @@
+SELECT ?p (SAMPLE(?o) AS ?esempio) WHERE {
+  { SELECT DISTINCT ?f WHERE { ?a a ocd:aic ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:rif_firmaAIC ?f } LIMIT 20 }
+  ?f ?p ?o } GROUP BY ?p

@@ -1,0 +1,16 @@
+id: T40
+livello: 1
+titolo: Quando si è costituito un gruppo
+segnaposto:
+  gruppo: {tipo: gruppo}
+domande:
+  - Quando si è costituito [[gruppo.il_gruppo]]?
+  - Da quando esiste alla Camera [[gruppo.il_gruppo]]?
+  - In che data è nato [[gruppo.il_gruppo]] in questa legislatura?
+sparql: |
+  SELECT DISTINCT (STR(?inizio) AS ?costituzione) WHERE {
+    ?g a ocd:gruppoParlamentare ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       <http://purl.org/dc/terms/alternative> "[[gruppo.sigla]]" ;
+       ocd:startDate ?inizio .
+  }

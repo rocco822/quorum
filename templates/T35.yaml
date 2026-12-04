@@ -1,0 +1,16 @@
+id: T35
+livello: 1
+titolo: Quante votazioni in un giorno
+segnaposto:
+  giorno: {tipo: giorno_seduta}
+domande:
+  - Quante votazioni ci sono state [[giorno.testo]]?
+  - "[[giorno.testo]] quante volte ha votato la Camera?"
+  - Quante votazioni si sono svolte alla Camera [[giorno.testo]]?
+# Un giorno preciso: uguaglianza diretta sulla data, che usa l'indice (D21)
+sparql: |
+  SELECT (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+    ?v a ocd:votazione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:date "[[giorno.data]]" .
+  }

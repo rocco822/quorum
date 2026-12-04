@@ -1,0 +1,26 @@
+id: T59
+livello: 2
+titolo: Deputati con un certo titolo di studio, per gruppo
+segnaposto:
+  titolo: {tipo: titolo_studio}
+domande:
+  - Quanti deputati [[titolo.testo]] ci sono in ogni gruppo?
+  - Come si distribuiscono per gruppo i deputati [[titolo.testo]]?
+  - In quale gruppo ci sono più deputati [[titolo.testo]]?
+# T12 × gruppo di appartenenza a "oggi" (adesione in corso)
+sparql: |
+  SELECT (STR(?sigla) AS ?gruppo) (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         dc:description ?desc ;
+         ocd:aderisce ?ad ;
+         ocd:rif_mandatoCamera ?m .
+    FILTER(REGEX(LCASE(STR(?desc)), "[[titolo.regex]]"))
+    ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?inizio .
+    ?g <http://purl.org/dc/terms/alternative> ?sigla .
+    ?m ocd:startDate ?im .
+    OPTIONAL { ?ad ocd:endDate ?fine }
+    OPTIONAL { ?m ocd:endDate ?fm }
+    FILTER(STR(?inizio) <= "[[oggi.data]]" && (!BOUND(?fine) || STR(?fine) > "[[oggi.data]]"))
+    FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+  } GROUP BY ?sigla ORDER BY DESC(?deputati)

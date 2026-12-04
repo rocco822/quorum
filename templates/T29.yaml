@@ -1,0 +1,24 @@
+id: T29
+livello: 4
+titolo: Deputati in carica che erano già deputati nella legislatura precedente
+solo_test: true   # composizione di T07 (più legislature) e T08 (in carica a oggi)
+domande:
+  - Quali deputati di oggi erano già deputati nella scorsa legislatura?
+  - Quanti deputati sono stati rieletti rispetto alla XVIII legislatura?
+  - Chi, tra i deputati in carica, era già alla Camera nella legislatura precedente?
+# Stesso numero di persona, URI della XVIII = d<numero>_18 (F6): si costruisce l'URI e si
+# controlla che esista, invece di confrontare i nomi.
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+        BIND(IRI(CONCAT("http://dati.camera.it/ocd/deputato.rdf/d", STRBEFORE(STRAFTER(STR(?dep), "deputato.rdf/d"), "_"), "_18")) AS ?prima)
+        ?prima a ocd:deputato .
+    } }
+  } ORDER BY ?cognome

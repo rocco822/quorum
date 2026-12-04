@@ -1,0 +1,21 @@
+id: T15
+livello: 2
+titolo: Eletti con un sistema elettorale, per lista
+segnaposto:
+  sistema: {tipo: sistema_elettorale}
+domande:
+  - Quanti deputati sono stati eletti [[sistema.testo]], e con quali liste?
+  - Per ogni lista, quanti deputati sono stati eletti [[sistema.testo]]?
+  - Come si dividono per lista gli eletti [[sistema.testo]]?
+# Attenzione: (STR(?lista) AS ?lista) non è valido in SPARQL, il nome del risultato
+# deve essere una variabile nuova. Virtuoso non dà errore: restituisce 0 righe.
+# Gli eletti nei collegi uninominali non hanno ocd:lista (F27): per loro una riga sola.
+sparql: |
+  SELECT ?lista (COUNT(DISTINCT ?e) AS ?eletti) WHERE {
+    ?e a ocd:elezione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:tipoElezione ?t .
+    FILTER(STR(?t) = "[[sistema.valore]]")
+    OPTIONAL { ?e ocd:lista ?l }
+    BIND(COALESCE(STR(?l), "nessuna lista (collegi uninominali)") AS ?lista)
+  } GROUP BY ?lista ORDER BY DESC(?eletti)

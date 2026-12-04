@@ -1,0 +1,25 @@
+id: T11
+livello: 2
+titolo: Classifica delle votazioni (più contrari, margine più stretto...)
+segnaposto:
+  n: {tipo: top_n}
+  criterio: {tipo: criterio_votazione}
+  periodo: {tipo: periodo}
+domande:
+  - Quali sono state [[n.testo_f]] votazioni [[criterio.testo]] [[periodo.testo]]?
+  - Elencami [[n.testo_f]] votazioni [[criterio.testo]] [[periodo.testo]].
+  - "[[periodo.testo]] quali sono state [[n.testo_f]] votazioni [[criterio.testo]]?"
+# Numeri come stringhe: xsd:integer (F3). DISTINCT nella sottoquery, ORDER BY fuori (D17).
+# A parità di valore si ordina per URI della votazione, così il risultato è deterministico.
+sparql: |
+  SELECT ?v ?titolo ?data ?favorevoli ?contrari ?astenuti WHERE {
+    { SELECT DISTINCT ?v (STR(?t) AS ?titolo) (STR(?d) AS ?data)
+                      (xsd:integer(?f) AS ?favorevoli) (xsd:integer(?c) AS ?contrari)
+                      (xsd:integer(?a) AS ?astenuti) WHERE {
+        ?v a ocd:votazione ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           dc:title ?t ; dc:date ?d ;
+           ocd:favorevoli ?f ; ocd:contrari ?c ; ocd:astenuti ?a .
+        [[periodo.filtro]]
+    } }
+  } ORDER BY [[criterio.ordine]]([[criterio.espressione]]) ?v LIMIT [[n.n]]

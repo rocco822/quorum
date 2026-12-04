@@ -1,0 +1,29 @@
+id: T21
+livello: 3
+titolo: Come ha votato un deputato in un periodo
+solo_test: false
+# un deputato può non essere stato in carica nel periodo: il risultato vuoto è una risposta valida
+vuoto_ammesso: true
+
+segnaposto:
+  deputato: {tipo: deputato}
+  periodo: {tipo: periodo}
+
+domande:
+  - Come ha votato [[deputato.testo]] [[periodo.testo]]?
+  - Quante volte [[deputato.testo]] ha votato a favore, contro o si è astenuto [[periodo.testo]]?
+  - "[[periodo.testo]] come si è espresso [[deputato.testo]] nelle votazioni?"
+
+# Si parte dal deputato: è l'entità più selettiva (D21), così la query è veloce
+# anche su periodi lunghi.
+sparql: |
+  SELECT (STR(?tipo) AS ?voto) (COUNT(DISTINCT ?x) AS ?n) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ;
+         foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?x ocd:rif_deputato ?dep ; ocd:rif_votazione ?v ; dc:type ?tipo .
+    ?v dc:date ?d .
+    [[periodo.filtro]]
+  } GROUP BY ?tipo ORDER BY DESC(?n)

@@ -1,0 +1,27 @@
+id: T42
+livello: 1
+titolo: A che punto è l'iter di un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento}
+domande:
+  - A che punto è [[provv.testo]]?
+  - Qual è lo stato dell'iter [[provv.di]]?
+  - Che fine ha fatto [[provv.testo]]?
+# Ricerca per parola chiave nel titolo (D12, D20). Lo stato dell'iter è uno storico (F21):
+# quello attuale è il più recente entro "oggi". Prima si trova la data più recente
+# (sottoquery con MAX), poi lo stato con quella data.
+sparql: |
+  SELECT DISTINCT (STR(?stato) AS ?stato) (STR(?data) AS ?dal) WHERE {
+    { SELECT ?a (MAX(STR(?ds)) AS ?data) WHERE {
+        ?a a ocd:atto ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           dc:title ?titolo ;
+           ocd:rif_statoIter ?si .
+        FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+        ?si dc:date ?ds .
+        FILTER(STR(?ds) <= "[[oggi.data]]")
+    } GROUP BY ?a }
+    ?a ocd:rif_statoIter ?si2 .
+    ?si2 dc:date ?d2 ; dc:title ?stato .
+    FILTER(STR(?d2) = ?data)
+  }

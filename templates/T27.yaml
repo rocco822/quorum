@@ -1,0 +1,34 @@
+id: T27
+livello: 4
+titolo: Eletti con una lista e ora in un altro gruppo
+solo_test: true   # composizione di T09/T15 (lista di elezione) e T05 (gruppo attuale)
+vuoto_ammesso: true
+segnaposto:
+  lista: {tipo: lista_elettorale}
+domande:
+  - Quali deputati eletti [[lista.con]] sono ora in un altro gruppo?
+  - Chi è stato eletto [[lista.con]] ma oggi non fa più parte del suo gruppo?
+  - Quali eletti nella lista [[lista.di]] hanno cambiato casacca?
+# Lista di elezione (solo proporzionale: gli eletti nell'uninominale non hanno lista, F27)
+# diversa dal gruppo in cui il deputato si trova a "oggi" (F17).
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?s) AS ?gruppo_attuale) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m ;
+             ocd:aderisce ?ad .
+        ?m ocd:rif_elezione ?e .
+        ?e ocd:lista ?lista .
+        FILTER(STRSTARTS(STR(?lista), "[[lista.prefisso]]"))
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+        ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?ia .
+        OPTIONAL { ?ad ocd:endDate ?fa }
+        FILTER(STR(?ia) <= "[[oggi.data]]" && (!BOUND(?fa) || STR(?fa) > "[[oggi.data]]"))
+        ?g <http://purl.org/dc/terms/alternative> ?s .
+        FILTER(STR(?s) != "[[lista.sigla]]")
+    } }
+  } ORDER BY ?cognome

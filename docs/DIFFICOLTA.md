@@ -6,7 +6,7 @@ Per ciascuna, nel test ci devono essere domande che la mettono alla prova
 (colonna "come la testiamo"), così nell'analisi degli errori possiamo dire
 *quali* difficoltà il fine-tuning ha risolto e quali no.
 
-Stato: ⏳ da verificare · ✅ risolta dal modello · ❌ ancora un problema
+Stato: ⏳ da verificare · ✅ risolta · ❌ ancora un problema
 
 ## Dati
 
@@ -30,6 +30,17 @@ Stato: ⏳ da verificare · ✅ risolta dal modello · ❌ ancora un problema
 | F16 | Il collegio dipende dal sistema elettorale | 148 uninominale, 265 proporzionale, 4 suppletive | collegio di eletti col proporzionale | ⏳ |
 | F17 | Lista di elezione ≠ gruppo attuale | eletto con una lista, ora in un altro gruppo | "eletti con X ora in Y" | ⏳ |
 | F18 | Errori nei dati | carica con inizio 10/06/2025 e fine 24/09/2024 | — (da segnalare nel README) | — |
+| F19 | I membri del governo puntano a una `persona`, non a un deputato | `p300639` ↔ `d300639_19`: si collegano solo tramite il numero | ministri che sono deputati | ⏳ |
+| F20 | `ocd:seduta` mescola Aula e commissioni (2.307 "sedute" nel 2025) | Aula = `ocd:rif_assemblea` | "quante sedute" | ⏳ |
+| F21 | Lo stato dell'iter è uno storico, non un valore unico | ogni atto ha "Da assegnare", poi "Assegnato"... | "a che punto è la legge X" | ⏳ |
+| F22 | Doppia codifica HTML nelle descrizioni | `D&amp;#39;ORSO` = D'ORSO | firmatari con apostrofo | ⏳ |
+| F23 | Firmatari di emendamenti e interrogazioni in testo libero | "GIANASSI FEDERICO (PD)", "BARZOTTI VALENTINA (MOVIMENTO 5 STELLE)" | "chi ha presentato l'emendamento" | ⏳ |
+| F24 | Gli atti del governo non hanno un deputato come primo firmatario | 367 atti | "chi ha presentato il decreto X" | ⏳ |
+| F25 | Due tipi di record per la stessa cosa con proprietà diverse | assegnazioni: `dc:date` (collegate agli atti) vs `ocd:dataAssegnazione` (altre) | "a quale commissione è assegnato X" | ⏳ |
+| F26 | Proprietà presenti in una sola delle due copie dei dati | `dc:type` del relatore: DISTINCT dà una riga piena e una vuota | relatori, serve GROUP BY + MAX | ⏳ |
+| F27 | Gli eletti nei collegi uninominali non hanno la lista (`ocd:lista` solo nel proporzionale) | 148 eletti senza lista | "con quale lista è stato eletto X" | ⏳ |
+| F28 | Errori silenziosi di Virtuoso: una query non valida può restituire 0 righe invece di un errore | `(STR(?lista) AS ?lista)` | il controllo "risultato vuoto" del test li trova | — |
+| F29 | Errori silenziosi di Virtuoso con `FILTER NOT EXISTS` / `UNION` che usano variabili legate fuori: il risultato è sbagliato senza errori | T70 contava 400 deputati "alla prima legislatura" su 400 | test con numeri di controllo (vedi T29: 164 già nella XVIII) | — |
 
 ## Prestazioni (query che vanno in timeout)
 
@@ -46,7 +57,7 @@ Stato: ⏳ da verificare · ✅ risolta dal modello · ❌ ancora un problema
 
 | # | Difficoltà | Come la testiamo | Stato |
 |---|---|---|---|
-| T1 | Identificare il provvedimento dalla descrizione dell'utente ("il decreto flussi") | parole chiave vs RAG (D12) | ⏳ |
+| T1 | Identificare il provvedimento dalla descrizione dell'utente ("il decreto flussi"). Con la ricerca "ingenua" il generatore sceglie parole **uniche** nel titolo, che spesso sono poco naturali («heimlich», «ospitano», «filobus»): una persona userebbe le parole del tema, che però compaiono in molti titoli | parole chiave vs RAG (D12) | ⏳ |
 | T2 | Domande relative al tempo ("quest'anno", "il mese scorso") | date di riferimento diverse nel prompt (D8) | ⏳ |
 | T3 | Domande ambigue con interpretazione di default ("il gruppo più contrario") | D15: numero + percentuale | ⏳ |
 | T4 | Riconoscere le domande a cui non si può rispondere (Senato, voti segreti, dati assenti) | D9 | ⏳ |

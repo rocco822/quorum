@@ -1,0 +1,25 @@
+id: T41
+livello: 1
+titolo: Presidente o tesoriere di un gruppo
+vuoto_ammesso: true   # alcuni incarichi sono stati scoperti per qualche periodo
+segnaposto:
+  ruolo: {tipo: ruolo_gruppo}
+  gruppo: {tipo: gruppo}
+domande:
+  - Chi è [[ruolo.testo]] [[gruppo.del_gruppo]]?
+  - Chi ricopre il ruolo di [[ruolo.valore_minuscolo]] [[gruppo.del_gruppo]] alla Camera?
+  - Alla Camera, chi è [[ruolo.testo]] [[gruppo.del_gruppo]]?
+# L'incarico in corso a "oggi": iniziato entro oggi e non ancora finito (D8)
+sparql: |
+  SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
+    ?inc a ocd:incarico ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:ruolo "[[ruolo.valore]]" ;
+         ocd:rif_gruppoParlamentare ?g ;
+         ocd:rif_deputato ?dep ;
+         ocd:startDate ?inizio .
+    ?g <http://purl.org/dc/terms/alternative> "[[gruppo.sigla]]" .
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+    OPTIONAL { ?inc ocd:endDate ?fine }
+    FILTER(STR(?inizio) <= "[[oggi.data]]" && (!BOUND(?fine) || STR(?fine) > "[[oggi.data]]"))
+  }

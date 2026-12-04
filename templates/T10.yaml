@@ -1,0 +1,21 @@
+id: T10
+livello: 2
+titolo: Presenza media alle votazioni in un periodo
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quanti deputati sono presenti mediamente alle votazioni [[periodo.testo]]?
+  - Qual è stata la presenza media in Aula durante le votazioni [[periodo.testo]]?
+  - "[[periodo.testo]] in media quanti deputati erano presenti quando si votava?"
+# Usa i totali già presenti nella votazione (ocd:presenti), non i voti individuali (D21).
+# Sottoquery DISTINCT per non contare due volte le votazioni duplicate (F1).
+sparql: |
+  SELECT (ROUND(AVG(xsd:integer(?p))) AS ?media_presenti) (COUNT(?v) AS ?votazioni) WHERE {
+    { SELECT DISTINCT ?v ?p WHERE {
+        ?v a ocd:votazione ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           ocd:presenti ?p ;
+           dc:date ?d .
+        [[periodo.filtro]]
+    } }
+  }

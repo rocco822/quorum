@@ -1,0 +1,27 @@
+id: T73
+livello: 4
+titolo: Il deputato con più interrogazioni in un periodo
+solo_test: true   # composizione di T57 (interrogazioni) e T47 (massimo con parità)
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quale deputato ha presentato più interrogazioni [[periodo.testo]]?
+  - Chi è il deputato più attivo nelle interrogazioni [[periodo.testo]]?
+  - "[[periodo.testo]] chi ha depositato più interrogazioni alla Camera?"
+# Conteggio per deputato, poi il massimo, poi tutti quelli che lo raggiungono (parità)
+sparql: |
+  SELECT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) ?interrogazioni WHERE {
+    { SELECT (MAX(?k) AS ?interrogazioni) WHERE {
+        { SELECT ?dep0 (COUNT(DISTINCT ?a0) AS ?k) WHERE {
+            ?a0 a ocd:aic ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:primo_firmatario ?dep0 ; dc:type ?t0 ; dc:date ?d0 .
+            FILTER(STRSTARTS(STR(?t0), "INTERROGAZIONE"))
+            [[periodo.filtro_d0]]
+        } GROUP BY ?dep0 }
+    } }
+    { SELECT ?dep (COUNT(DISTINCT ?a) AS ?interrogazioni) WHERE {
+        ?a a ocd:aic ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:primo_firmatario ?dep ; dc:type ?t ; dc:date ?d .
+        FILTER(STRSTARTS(STR(?t), "INTERROGAZIONE"))
+        [[periodo.filtro]]
+    } GROUP BY ?dep }
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+  }

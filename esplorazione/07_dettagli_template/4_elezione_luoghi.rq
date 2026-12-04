@@ -1,0 +1,3 @@
+SELECT (STR(?cov) AS ?circoscrizione) (COUNT(DISTINCT ?e) AS ?eletti) WHERE {
+  ?e a ocd:elezione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:coverage ?cov .
+} GROUP BY ?cov ORDER BY ?cov

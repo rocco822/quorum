@@ -1,0 +1,4 @@
+SELECT DISTINCT (STR(?l) AS ?nome) ?o WHERE {
+  ?o a ocd:organo ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; rdfs:label ?l ; dc:type ?t .
+  FILTER(STR(?t) = "COMMISSIONE PERMANENTE")
+} ORDER BY ?nome

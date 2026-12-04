@@ -1,0 +1,6 @@
+SELECT DISTINCT (STR(?r) AS ?ruolo) (STR(?s) AS ?sigla) (STR(?c) AS ?cognome) (STR(?i) AS ?inizio) (STR(?f) AS ?fine) WHERE {
+  ?inc a ocd:incarico ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:ruolo ?r ; ocd:rif_gruppoParlamentare ?g ; ocd:rif_deputato ?d ; ocd:startDate ?i .
+  ?g <http://purl.org/dc/terms/alternative> ?s . ?d foaf:surname ?c .
+  OPTIONAL { ?inc ocd:endDate ?f }
+  FILTER(STR(?r) IN ("PRESIDENTE", "TESORIERE"))
+} ORDER BY ?sigla ?ruolo ?inizio

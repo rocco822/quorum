@@ -1,0 +1,27 @@
+id: T47
+livello: 2
+titolo: Il giorno con più votazioni
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - In quale giorno ci sono state più votazioni [[periodo.testo]]?
+  - "[[periodo.testo]] qual è stato il giorno con più votazioni alla Camera?"
+  - Quando si è votato di più in un solo giorno [[periodo.testo]]?
+# Conteggio per giorno, poi il massimo, poi tutti i giorni che lo raggiungono (parità comprese)
+sparql: |
+  SELECT ?giorno ?votazioni WHERE {
+    { SELECT (MAX(?n) AS ?votazioni) WHERE {
+        { SELECT ?d0 (COUNT(DISTINCT ?v0) AS ?n) WHERE {
+            ?v0 a ocd:votazione ;
+                ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+                dc:date ?d0 .
+            [[periodo.filtro_d0]]
+        } GROUP BY ?d0 }
+    } }
+    { SELECT (STR(?d) AS ?giorno) (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+        ?v a ocd:votazione ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           dc:date ?d .
+        [[periodo.filtro]]
+    } GROUP BY ?d }
+  }

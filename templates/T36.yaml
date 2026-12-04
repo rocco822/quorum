@@ -1,0 +1,16 @@
+id: T36
+livello: 1
+titolo: Quanti deputati in tutta la legislatura (subentri compresi)
+domande:
+  - Quanti deputati si sono avvicendati alla Camera in questa legislatura?
+  - Quante persone sono state deputati nella XIX legislatura, compresi i subentrati?
+  - Perché i deputati della legislatura sono più di 400? Quanti sono stati in tutto?
+# Tutti i mandati iniziati entro oggi, anche quelli già finiti (non è la composizione attuale: vedi T08)
+sparql: |
+  SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:rif_mandatoCamera ?m .
+    ?m ocd:startDate ?inizio .
+    FILTER(STR(?inizio) <= "[[oggi.data]]")
+  }

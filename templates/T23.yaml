@@ -1,0 +1,24 @@
+id: T23
+livello: 3
+titolo: Chi è intervenuto in Aula su un provvedimento
+vuoto_ammesso: true
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Chi è intervenuto in Aula [[provv.su]]?
+  - Quali deputati hanno parlato durante la discussione [[provv.di]]?
+  - Chi è intervenuto nel dibattito [[provv.su]], e quante volte?
+# Catena lunga (P4): atto ← dibattito → discussione → intervento → deputato.
+# Si parte dall'atto (selettivo). Interventi entro "oggi".
+sparql: |
+  SELECT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (COUNT(DISTINCT ?in) AS ?interventi) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?dib ocd:rif_attoCamera ?a ; ocd:rif_discussione ?dis .
+    ?dis ocd:rif_intervento ?in ; dc:date ?dd .
+    FILTER(STR(?dd) <= "[[oggi.data]]")
+    ?in ocd:rif_deputato ?dep .
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+  } GROUP BY ?n ?c ORDER BY DESC(?interventi) ?c

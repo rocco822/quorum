@@ -1,0 +1,19 @@
+id: T51
+livello: 2
+titolo: Quanti atti di un certo tipo sono stati presentati in un periodo
+segnaposto:
+  natura: {tipo: natura_atto}
+  periodo: {tipo: periodo}
+domande:
+  - "[[natura.quanti]] [[natura.testo]] sono state presentate [[periodo.testo]]?"
+  - Quanti atti sono stati presentati [[periodo.testo]] come [[natura.testo]]?
+  - "[[periodo.testo]], [[natura.testo]]: quanti ne sono stati presentati?"
+# ocd:rif_natura: proposta_legge_ordinaria, disegno_legge_ordinario, proposta/disegno costituzionale
+sparql: |
+  SELECT (COUNT(DISTINCT ?a) AS ?atti) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:rif_natura [[natura.uri]] ;
+       dc:date ?d .
+    [[periodo.filtro]]
+  }

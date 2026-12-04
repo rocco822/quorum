@@ -1,0 +1,25 @@
+id: T13
+livello: 2
+titolo: Laureati e non laureati alla Camera
+solo_test: true
+domande:
+  - Quanti deputati non sono laureati, rispetto al totale?
+  - Quanti deputati hanno una laurea e quanti no?
+  - Che percentuale della Camera non è laureata?
+# Tre categorie (D13): laureato se la descrizione contiene laurea/dottorato/PhD o una
+# professione che la richiede; non laureato se contiene "diploma" senza segnali di laurea;
+# altrimenti non determinabile (anche chi non ha descrizione). Deputati in carica a "oggi".
+sparql: |
+  SELECT ?categoria (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:rif_mandatoCamera ?m .
+    ?m ocd:startDate ?im .
+    OPTIONAL { ?m ocd:endDate ?fm }
+    FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+    OPTIONAL { ?dep dc:description ?desc }
+    BIND(LCASE(COALESCE(STR(?desc), "")) AS ?t)
+    BIND(IF(REGEX(?t, "laurea|dottorat|phd|ph\\.d|avvocat|ingegner|medic|architett|notai|professor|magistrat|farmacist|commercialist"),
+            "laureato",
+            IF(CONTAINS(?t, "diploma"), "non laureato", "non determinabile")) AS ?categoria)
+  } GROUP BY ?categoria ORDER BY ?categoria

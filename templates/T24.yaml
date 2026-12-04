@@ -1,0 +1,19 @@
+id: T24
+livello: 3
+titolo: Com'è andata l'ultima votazione finale
+domande:
+  - Com'è andata l'ultima votazione finale alla Camera?
+  - Qual è stato l'ultimo provvedimento votato in via definitiva dalla Camera, e com'è finita?
+  - Cosa ha votato la Camera nell'ultimo voto finale?
+# L'ultima entro "oggi": massimo della data, poi le votazioni finali con quella data
+sparql: |
+  SELECT DISTINCT (STR(?t) AS ?titolo) (STR(?d) AS ?data) (STR(?ap) AS ?approvato)
+                  (STR(?f) AS ?favorevoli) (STR(?c) AS ?contrari) (STR(?as) AS ?astenuti) WHERE {
+    { SELECT (MAX(STR(?d0)) AS ?ultima) WHERE {
+        ?v0 a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:votazioneFinale 1 ; dc:date ?d0 .
+        FILTER(STR(?d0) <= "[[oggi.data]]")
+    } }
+    ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:votazioneFinale 1 ; dc:date ?d ;
+       dc:title ?t ; ocd:approvato ?ap ; ocd:favorevoli ?f ; ocd:contrari ?c ; ocd:astenuti ?as .
+    FILTER(STR(?d) = ?ultima)
+  }

@@ -1,0 +1,18 @@
+id: T50
+livello: 2
+titolo: Quanti atti ha cofirmato un deputato
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Quanti atti ha firmato [[deputato.testo]] come cofirmatario?
+  - Quante proposte di legge ha sottoscritto [[deputato.testo]] senza esserne il primo firmatario?
+  - Di quanti provvedimenti è cofirmatario [[deputato.testo]]?
+sparql: |
+  SELECT (COUNT(DISTINCT ?a) AS ?atti_cofirmati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?a a ocd:atto ; ocd:altro_firmatario ?dep ; dc:date ?d .
+    FILTER(STR(?d) <= "[[oggi.data]]")
+  }

@@ -1,0 +1,23 @@
+id: T68
+livello: 3
+titolo: Su quali provvedimenti è intervenuto un deputato
+vuoto_ammesso: true
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Su quali provvedimenti è intervenuto [[deputato.testo]]?
+  - Di quali leggi ha parlato in Aula [[deputato.testo]]?
+  - In quali dibattiti è intervenuto [[deputato.testo]]?
+# Catena inversa di T23: deputato → intervento ← discussione ← dibattito → atto
+sparql: |
+  SELECT (STR(?t) AS ?provvedimento) (COUNT(DISTINCT ?in) AS ?interventi) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?in ocd:rif_deputato ?dep .
+    ?dis ocd:rif_intervento ?in ; dc:date ?d .
+    FILTER(STR(?d) <= "[[oggi.data]]")
+    ?dib ocd:rif_discussione ?dis ; ocd:rif_attoCamera ?a .
+    ?a dc:title ?t .
+  } GROUP BY ?t ORDER BY DESC(?interventi)

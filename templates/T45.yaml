@@ -1,0 +1,20 @@
+id: T45
+livello: 2
+titolo: Votazioni all'unanimità in un periodo
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quante votazioni sono state approvate all'unanimità [[periodo.testo]]?
+  - "[[periodo.testo]] quante volte la Camera ha votato all'unanimità?"
+  - Quante votazioni senza voti contrari né astenuti ci sono state [[periodo.testo]]?
+# Unanimità = approvata con 0 contrari e 0 astenuti (numeri come stringhe: xsd:integer, F3)
+sparql: |
+  SELECT (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+    ?v a ocd:votazione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:approvato 1 ;
+       ocd:contrari ?c ; ocd:astenuti ?a ;
+       dc:date ?d .
+    FILTER(xsd:integer(?c) = 0 && xsd:integer(?a) = 0)
+    [[periodo.filtro]]
+  }

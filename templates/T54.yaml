@@ -1,0 +1,20 @@
+id: T54
+livello: 2
+titolo: Quali leggi sono state approvate in un periodo
+segnaposto:
+  periodo: {tipo: periodo, forme: [mese, relativo]}
+domande:
+  - Quali leggi sono state approvate [[periodo.testo]]?
+  - Quali provvedimenti sono diventati legge [[periodo.testo]]?
+  - Elencami le leggi pubblicate [[periodo.testo]].
+# Solo mesi e periodi relativi: un anno intero sono decine di leggi (risposta poco utile)
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?d) AS ?data) (STR(?t) AS ?titolo) WHERE {
+        ?l a ocd:legge ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           dc:title ?t ;
+           dc:date ?d .
+        [[periodo.filtro]]
+    } }
+  } ORDER BY ?data

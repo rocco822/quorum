@@ -1,0 +1,27 @@
+id: T08
+livello: 1
+titolo: Quanti deputati di un genere ci sono
+solo_test: false
+
+segnaposto:
+  genere: {tipo: genere}
+
+# [[genere.quanti]] = "Quante" / "Quanti" (accordo); [[genere.nome]] = "deputate", "deputati uomini"...
+domande:
+  - "[[genere.quanti]] [[genere.nome]] ci sono alla Camera?"
+  - "[[genere.quanti]] [[genere.nome]] fanno parte della Camera oggi?"
+  - "[[genere.quanti]] [[genere.nome]] siedono oggi a Montecitorio?"
+
+# In carica a "oggi" (D8): mandato iniziato e non ancora finito, come in T05.
+# Prima la tripla che lega il genere a una variabile, poi il FILTER sul valore.
+sparql: |
+  SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:rif_mandatoCamera ?m ;
+         foaf:gender ?genere .
+    FILTER(LCASE(STR(?genere)) = "[[genere.valore]]")
+    ?m ocd:startDate ?inizio_mandato .
+    OPTIONAL { ?m ocd:endDate ?fine_mandato }
+    FILTER(STR(?inizio_mandato) <= "[[oggi.data]]" && (!BOUND(?fine_mandato) || STR(?fine_mandato) > "[[oggi.data]]"))
+  }

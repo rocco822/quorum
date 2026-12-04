@@ -1,0 +1,18 @@
+id: T49
+livello: 2
+titolo: Quante proposte di legge ha presentato un deputato
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Quante proposte di legge ha presentato [[deputato.testo]] come primo firmatario?
+  - Di quanti provvedimenti è primo firmatario [[deputato.testo]]?
+  - Quante leggi ha proposto [[deputato.testo]] in questa legislatura?
+sparql: |
+  SELECT (COUNT(DISTINCT ?a) AS ?proposte) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?a a ocd:atto ; ocd:primo_firmatario ?dep ; dc:date ?d .
+    FILTER(STR(?d) <= "[[oggi.data]]")
+  }

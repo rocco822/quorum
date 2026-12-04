@@ -1,0 +1,23 @@
+id: T63
+livello: 3
+titolo: Chi presiedeva al voto finale di un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Chi presiedeva l'Aula durante il voto finale [[provv.di]]?
+  - Chi era il presidente di turno al voto [[provv.su]]?
+  - Chi ha presieduto la votazione finale [[provv.di]]?
+sparql: |
+  SELECT DISTINCT (STR(?dv) AS ?data) (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ;
+       ocd:rif_attoCamera ?a ;
+       ocd:votazioneFinale 1 ;
+       dc:date ?dv .
+    FILTER(STR(?dv) <= "[[oggi.data]]")
+    ?v ocd:presiedutaDa ?p .
+    ?p foaf:firstName ?n ; foaf:surname ?c .
+  }

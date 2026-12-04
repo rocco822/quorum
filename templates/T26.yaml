@@ -1,0 +1,26 @@
+id: T26
+livello: 4
+titolo: Quali deputati hanno cambiato gruppo
+vuoto_ammesso: true   # nei primi mesi nessuno aveva ancora cambiato gruppo
+domande:
+  - Quali deputati hanno cambiato gruppo in questa legislatura?
+  - Chi ha lasciato il proprio gruppo parlamentare per passare a un altro?
+  - Elencami i cambi di gruppo alla Camera, con le date.
+# Un deputato con adesioni a gruppi diversi iniziate entro "oggi" (F9): per ognuno si
+# mostrano tutte le sue adesioni, in ordine di data.
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?s) AS ?gruppo)
+                      (STR(?i) AS ?dal) (STR(?f) AS ?al) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:aderisce ?ad , ?ad2 .
+        ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?i .
+        ?ad2 ocd:rif_gruppoParlamentare ?g2 ; ocd:startDate ?i2 .
+        FILTER(?g != ?g2 && STR(?i) <= "[[oggi.data]]" && STR(?i2) <= "[[oggi.data]]")
+        ?g <http://purl.org/dc/terms/alternative> ?s .
+        OPTIONAL { ?ad ocd:endDate ?f0 . FILTER(STR(?f0) <= "[[oggi.data]]") }
+        BIND(?f0 AS ?f)
+    } }
+  } ORDER BY ?cognome ?dal

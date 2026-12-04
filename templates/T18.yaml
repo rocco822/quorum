@@ -1,0 +1,28 @@
+id: T18
+livello: 3
+titolo: Quali deputati hanno votato in un certo modo su un provvedimento
+vuoto_ammesso: true   # es. nessun astenuto
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+  voto: {tipo: tipo_voto}
+domande:
+  - Quali deputati hanno votato [[voto.testo]] sul voto finale [[provv.di]]?
+  - Chi ha votato [[voto.testo]] [[provv.testo]]?
+  - Elencami i deputati che si sono espressi [[voto.testo]] [[provv.su]].
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?s) AS ?gruppo) WHERE {
+        ?a a ocd:atto ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           dc:title ?titolo .
+        FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+        ?v a ocd:votazione ;
+           ocd:rif_attoCamera ?a ;
+           ocd:votazioneFinale 1 ;
+           dc:date ?dv .
+        FILTER(STR(?dv) <= "[[oggi.data]]")
+        ?x ocd:rif_votazione ?v ; dc:type "[[voto.valore]]" ; ocd:rif_deputato ?dep .
+        OPTIONAL { ?x ocd:siglaGruppo ?s }
+        ?dep foaf:firstName ?n ; foaf:surname ?c .
+    } }
+  } ORDER BY ?gruppo ?cognome

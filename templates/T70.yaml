@@ -1,0 +1,28 @@
+id: T70
+livello: 4
+titolo: Quanti deputati sono alla prima legislatura
+domande:
+  - Quanti deputati sono alla loro prima legislatura?
+  - Quanti deputati in carica non erano mai stati alla Camera prima?
+  - Quanti sono i nuovi deputati, alla prima esperienza a Montecitorio?
+# Per ogni deputato in carica si costruiscono gli URI d<numero>_<N> delle legislature
+# precedenti (I–XVIII) e si controlla quali esistono (ricerca per URI, veloce, F6).
+# Primo tentativo con FILTER NOT EXISTS { VALUES ... }: su Virtuoso restituiva TUTTI i deputati
+# (le variabili esterne non arrivano dentro il NOT EXISTS). Così invece funziona: VALUES e BIND
+# fuori, OPTIONAL per l'esistenza, poi si contano i deputati con zero legislature precedenti.
+sparql: |
+  SELECT (COUNT(?dep) AS ?alla_prima_legislatura) WHERE {
+    { SELECT ?dep (COUNT(?esiste) AS ?precedenti) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+        VALUES ?leg { "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17" "18" }
+        BIND(IRI(CONCAT("http://dati.camera.it/ocd/deputato.rdf/d",
+                        STRBEFORE(STRAFTER(STR(?dep), "deputato.rdf/d"), "_"), "_", ?leg)) AS ?prima)
+        OPTIONAL { ?prima a ocd:deputato . BIND(1 AS ?esiste) }
+    } GROUP BY ?dep }
+    FILTER(?precedenti = 0)
+  }

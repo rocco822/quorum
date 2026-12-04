@@ -1,0 +1,3 @@
+SELECT ?p (COUNT(DISTINCT ?o2) AS ?n) (SAMPLE(?o) AS ?esempio) WHERE {
+  { SELECT DISTINCT ?o2 WHERE { ?as a ocd:assegnazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:rif_organo ?o2 } LIMIT 30 }
+  ?o2 ?p ?o } GROUP BY ?p

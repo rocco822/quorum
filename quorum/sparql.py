@@ -62,7 +62,11 @@ def esegui(query: str, timeout: int = 120, tentativi: int = 5, prefissi: bool = 
             ultimo = f"HTTP {e.code}"
             _pausa = min(3.0, _pausa * 2)
             time.sleep(60 * (i + 1))
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (TimeoutError, OSError) as e:
+            # un timeout di lettura vuol dire query troppo pesante: riprovare serve a poco
+            lento = isinstance(e, TimeoutError) or "timed out" in str(e)
+            if lento and i >= 1:
+                raise ErroreSparql(f"timeout dopo {timeout}s (query troppo pesante)")
             ultimo = repr(e)
             time.sleep(5 * 2 ** i)
     else:

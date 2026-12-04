@@ -1,0 +1,25 @@
+id: T25
+livello: 4
+titolo: Tasso di presenza di un deputato alle votazioni
+vuoto_ammesso: true   # il deputato può non essere stato in carica nel periodo
+segnaposto:
+  deputato: {tipo: deputato}
+  periodo: {tipo: periodo}
+domande:
+  - Quanto è stato presente alle votazioni [[deputato.testo]] [[periodo.testo]]?
+  - Che percentuale di votazioni ha fatto [[deputato.testo]] [[periodo.testo]]?
+  - "[[periodo.testo]] a quante votazioni ha partecipato [[deputato.testo]], in percentuale?"
+# Votazioni del periodo in cui il deputato era in carica = quelle in cui ha un record di voto.
+# Ha partecipato se il voto non è "Non ha votato" ("Ha votato" dei voti segreti conta: F12).
+sparql: |
+  SELECT (COUNT(DISTINCT ?x) AS ?votazioni) (COUNT(DISTINCT ?espresso) AS ?partecipate)
+         (ROUND(100 * COUNT(DISTINCT ?espresso) / COUNT(DISTINCT ?x)) AS ?percentuale) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?x ocd:rif_deputato ?dep ; ocd:rif_votazione ?v ; dc:type ?t .
+    ?v dc:date ?d .
+    [[periodo.filtro]]
+    BIND(IF(STR(?t) != "Non ha votato", ?x, ?nessuno) AS ?espresso)
+  }

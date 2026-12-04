@@ -1,0 +1,19 @@
+id: T52
+livello: 2
+titolo: Quanti atti ha presentato il governo in un periodo
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quanti disegni di legge ha presentato il governo [[periodo.testo]]?
+  - "[[periodo.testo]] quanti provvedimenti sono arrivati alla Camera su iniziativa del governo?"
+  - Quante iniziative legislative del governo ci sono state [[periodo.testo]]?
+# ocd:iniziativa = "Governo" (ci sono anche Parlamentare, Regioni, CNEL, Popolare, Mista...)
+sparql: |
+  SELECT (COUNT(DISTINCT ?a) AS ?atti) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:iniziativa ?i ;
+       dc:date ?d .
+    FILTER(STR(?i) = "Governo")
+    [[periodo.filtro]]
+  }

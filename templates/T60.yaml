@@ -1,0 +1,23 @@
+id: T60
+livello: 3
+titolo: Esito del voto finale di un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Qual è stato l'esito del voto finale [[provv.di]]?
+  - "[[provv.testo]] è stato approvato? Con quanti voti?"
+  - Com'è finita la votazione finale [[provv.su]]?
+sparql: |
+  SELECT DISTINCT (STR(?dv) AS ?data) (STR(?ap) AS ?approvato) (STR(?f) AS ?favorevoli)
+                  (STR(?c) AS ?contrari) (STR(?as) AS ?astenuti) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ;
+       ocd:rif_attoCamera ?a ;
+       ocd:votazioneFinale 1 ;
+       dc:date ?dv .
+    FILTER(STR(?dv) <= "[[oggi.data]]")
+    ?v ocd:approvato ?ap ; ocd:favorevoli ?f ; ocd:contrari ?c ; ocd:astenuti ?as .
+  }

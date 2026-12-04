@@ -1,0 +1,30 @@
+id: T75
+livello: 4
+titolo: Presenza alle votazioni dei deputati che sono nel governo
+solo_test: true   # composizione di T55 (deputati nel governo) e T25 (presenza)
+vuoto_ammesso: true
+segnaposto:
+  periodo: {tipo: periodo, forme: [mese, relativo_mese]}
+domande:
+  - Quanto sono stati presenti alle votazioni i deputati che fanno parte del governo [[periodo.testo]]?
+  - "[[periodo.testo]] quante votazioni hanno fatto i ministri e sottosegretari deputati?"
+  - Con che frequenza votano in Aula i membri del governo che sono deputati, [[periodo.testo]]?
+# I membri del governo sono spesso "in missione" (F15). Il governo punta a una persona (F19):
+# qui il collegamento col deputato è per nome e cognome dentro una sottoquery, che produce
+# prima il piccolo insieme dei deputati-membri del governo; poi si contano i loro voti.
+# La versione con l'URI persona ricostruito andava in timeout (il server non usa l'indice).
+sparql: |
+  SELECT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (COUNT(DISTINCT ?x) AS ?votazioni)
+         (COUNT(DISTINCT ?espresso) AS ?partecipate) WHERE {
+    { SELECT DISTINCT ?dep ?n ?c WHERE {
+        ?g a ocd:membroGoverno ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           foaf:firstName ?n ; foaf:surname ?c ; ocd:startDate ?ig .
+        OPTIONAL { ?g ocd:endDate ?fg }
+        FILTER(STR(?ig) <= "[[oggi.data]]" && (!BOUND(?fg) || STR(?fg) > "[[oggi.data]]"))
+        ?dep a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; foaf:firstName ?n ; foaf:surname ?c .
+    } }
+    ?x ocd:rif_deputato ?dep ; ocd:rif_votazione ?v ; dc:type ?t .
+    ?v dc:date ?d .
+    [[periodo.filtro]]
+    BIND(IF(STR(?t) != "Non ha votato", ?x, ?nessuno) AS ?espresso)
+  } GROUP BY ?n ?c ORDER BY ?c

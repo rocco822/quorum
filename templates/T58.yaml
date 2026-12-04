@@ -1,0 +1,24 @@
+id: T58
+livello: 2
+titolo: Quanti deputati hanno un certo cognome
+segnaposto:
+  cognome: {tipo: cognome}
+domande:
+  - Quanti deputati si chiamano [[cognome.testo]]?
+  - Ci sono deputati che si chiamano [[cognome.testo]]? Chi sono?
+  - Quanti [[cognome.testo]] ci sono alla Camera?
+# Utile per la disambiguazione: con più omonimi, "l'onorevole Rossi" non basta.
+# Deputati in carica a "oggi".
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        FILTER(LCASE(STR(?c)) = "[[cognome.valore]]")
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+    } }
+  } ORDER BY ?nome

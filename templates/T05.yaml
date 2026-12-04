@@ -1,0 +1,31 @@
+id: T05
+livello: 1
+titolo: Quanti deputati ha un gruppo
+solo_test: false
+
+segnaposto:
+  gruppo: {tipo: gruppo}
+
+# [[gruppo.di]] = "del PD", "dei dem", "di Fratelli d'Italia"... (preposizione già inclusa)
+domande:
+  - Quanti sono i deputati [[gruppo.di]]?
+  - Quanti deputati fanno parte [[gruppo.di]] alla Camera?
+  - Qual è la consistenza [[gruppo.di]] alla Camera?
+
+# "Ha" = alla data di oggi del prompt (D8): l'adesione al gruppo e il mandato devono
+# essere iniziati entro oggi e non ancora finiti. Così la domanda ha senso con
+# qualsiasi data di riferimento, e il modello impara a usare la data.
+sparql: |
+  SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:aderisce ?ad ;
+         ocd:rif_mandatoCamera ?m .
+    ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?inizio .
+    ?g <http://purl.org/dc/terms/alternative> "[[gruppo.sigla]]" .
+    ?m ocd:startDate ?inizio_mandato .
+    OPTIONAL { ?ad ocd:endDate ?fine }
+    OPTIONAL { ?m ocd:endDate ?fine_mandato }
+    FILTER(STR(?inizio) <= "[[oggi.data]]" && (!BOUND(?fine) || STR(?fine) > "[[oggi.data]]"))
+    FILTER(STR(?inizio_mandato) <= "[[oggi.data]]" && (!BOUND(?fine_mandato) || STR(?fine_mandato) > "[[oggi.data]]"))
+  }

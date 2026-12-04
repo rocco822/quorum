@@ -1,0 +1,22 @@
+id: T38
+livello: 1
+titolo: Chi ha lasciato la Camera e perché
+vuoto_ammesso: true   # nei primi mesi della legislatura nessuno era ancora uscito
+domande:
+  - Quali deputati hanno lasciato la Camera in questa legislatura, e perché?
+  - Chi si è dimesso da deputato in questa legislatura?
+  - Quali deputati hanno terminato il mandato prima della fine della legislatura?
+# ocd:motivoTermine: dimissioni, dimissioni per incompatibilità, decesso, annullamento elezione
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome)
+                      (STR(?f) AS ?data_uscita) (STR(?mt) AS ?motivo) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ;
+             foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:endDate ?f ; ocd:motivoTermine ?mt .
+        FILTER(STR(?f) <= "[[oggi.data]]")
+    } }
+  } ORDER BY ?data_uscita

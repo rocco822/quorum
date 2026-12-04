@@ -1,0 +1,26 @@
+id: T12
+livello: 2
+titolo: Deputati con un certo titolo di studio o professione
+vuoto_ammesso: true
+segnaposto:
+  titolo: {tipo: titolo_studio}
+domande:
+  - Quali deputati sono [[titolo.testo]]?
+  - Chi sono i deputati [[titolo.testo]]?
+  - Quanti e quali sono i deputati [[titolo.testo]] alla Camera?
+# Testo libero (F11): REGEX su LCASE(descrizione). "Ingegneri" = laurea in ingegneria (D13).
+# Deputati in carica a "oggi".
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?desc) AS ?descrizione) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             dc:description ?desc ;
+             ocd:rif_mandatoCamera ?m .
+        FILTER(REGEX(LCASE(STR(?desc)), "[[titolo.regex]]"))
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+    } }
+  } ORDER BY ?cognome

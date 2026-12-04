@@ -1,0 +1,21 @@
+id: T56
+livello: 2
+titolo: Chi è il ministro di un ministero
+segnaposto:
+  ministero: {tipo: ministero}
+domande:
+  - Chi è [[ministero.testo]]?
+  - Chi è oggi [[ministero.testo]]?
+  - Mi dici chi è [[ministero.testo]] in questo momento?
+# Carica nell'etichetta ("Ministro della Giustizia (23.10.2022)"): si cerca la chiave nel testo,
+# tra le cariche di ministro in corso a "oggi"
+sparql: |
+  SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?l) AS ?carica) WHERE {
+    ?g a ocd:membroGoverno ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       rdfs:label ?l ; foaf:firstName ?n ; foaf:surname ?c ;
+       ocd:startDate ?i .
+    FILTER(STRSTARTS(STR(?l), "Ministr") && CONTAINS(LCASE(STR(?l)), "[[ministero.chiave]]"))
+    OPTIONAL { ?g ocd:endDate ?f }
+    FILTER(STR(?i) <= "[[oggi.data]]" && (!BOUND(?f) || STR(?f) > "[[oggi.data]]"))
+  }

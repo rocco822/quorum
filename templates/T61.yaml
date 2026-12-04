@@ -1,0 +1,18 @@
+id: T61
+livello: 3
+titolo: Quante volte è stata posta la fiducia su un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Quante volte è stata posta la fiducia [[provv.su]]?
+  - Il governo ha messo la fiducia [[provv.su]]? Quante volte?
+  - Su [[provv.testo]] ci sono stati voti di fiducia?
+sparql: |
+  SELECT (COUNT(DISTINCT ?v) AS ?voti_di_fiducia) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; ocd:richiestaFiducia 1 ; dc:date ?d .
+    FILTER(STR(?d) <= "[[oggi.data]]")
+  }

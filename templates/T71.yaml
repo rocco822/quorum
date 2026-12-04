@@ -1,0 +1,33 @@
+id: T71
+livello: 4
+titolo: Chi è entrato o uscito da un gruppo
+vuoto_ammesso: true
+segnaposto:
+  gruppo: {tipo: gruppo}
+domande:
+  - Quali deputati sono entrati o usciti dal gruppo [[gruppo.di]] in questa legislatura?
+  - Chi ha lasciato [[gruppo.il_gruppo]] e chi vi è entrato dopo l'inizio della legislatura?
+  - Com'è cambiata la composizione [[gruppo.del_gruppo]]?
+# Entrati: adesione iniziata dopo la nascita del gruppo. Usciti: adesione finita entro "oggi".
+# Ogni ramo della UNION contiene tutto il suo pattern: un FILTER dentro un ramo non vede le
+# variabili legate fuori dal ramo (regola di visibilità di SPARQL).
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) ?movimento ?data WHERE {
+        ?g a ocd:gruppoParlamentare ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           <http://purl.org/dc/terms/alternative> "[[gruppo.sigla]]" ;
+           ocd:startDate ?nascita .
+        {
+          ?dep ocd:aderisce ?ad ; foaf:firstName ?n ; foaf:surname ?c .
+          ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?i .
+          FILTER(STR(?i) > STR(?nascita) && STR(?i) <= "[[oggi.data]]")
+          BIND("entrato" AS ?movimento) BIND(STR(?i) AS ?data)
+        } UNION {
+          ?dep ocd:aderisce ?ad ; foaf:firstName ?n ; foaf:surname ?c .
+          ?ad ocd:rif_gruppoParlamentare ?g ; ocd:endDate ?f .
+          FILTER(STR(?f) <= "[[oggi.data]]")
+          BIND("uscito" AS ?movimento) BIND(STR(?f) AS ?data)
+        }
+    } }
+  } ORDER BY ?data

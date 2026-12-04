@@ -1,0 +1,22 @@
+id: T28
+livello: 4
+titolo: Com'è composto il gruppo Misto
+domande:
+  - Com'è composto il gruppo Misto?
+  - Quali componenti ci sono nel gruppo Misto, e quanti deputati ha ciascuna?
+  - Da chi è formato il Misto alla Camera?
+# Le componenti del Misto si vedono dalla sigla sul voto individuale (MISTO, M-ALT, M-MIN...,
+# F8). Si prende l'ultima votazione entro "oggi" e si contano i deputati per sigla.
+# La sottoquery restituisce direttamente la votazione (ORDER BY ... LIMIT 1): con
+# "MAX(data) e poi FILTER(data = massimo)" il server non usa l'indice e va in timeout.
+# Attenzione: M5S inizia per "M" ma non è il Misto: si cerca "MISTO" oppure "M-".
+sparql: |
+  SELECT ?componente (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+    { SELECT ?v WHERE {
+        ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:date ?d .
+        FILTER(STR(?d) <= "[[oggi.data]]")
+    } ORDER BY DESC(?d) LIMIT 1 }
+    ?x ocd:rif_votazione ?v ; ocd:siglaGruppo ?s ; ocd:rif_deputato ?dep .
+    BIND(STR(?s) AS ?componente)
+    FILTER(?componente = "MISTO" || STRSTARTS(?componente, "M-"))
+  } GROUP BY ?componente ORDER BY DESC(?deputati)

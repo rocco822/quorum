@@ -1,0 +1,21 @@
+id: T04
+livello: 1
+titolo: Quali gruppi parlamentari ci sono
+domande:
+  - Quali sono i gruppi parlamentari della Camera?
+  - Quali gruppi ci sono alla Camera?
+  - Elencami i gruppi parlamentari presenti a Montecitorio.
+# I gruppi esistenti a "oggi" (D8): Italia Viva-Casa Riformista è nata il 20/11/2023.
+# Testi con STR() dentro una sottoquery DISTINCT, ordinamento fuori (D17).
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?s) AS ?sigla) (STR(?n) AS ?nome) WHERE {
+        ?g a ocd:gruppoParlamentare ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           rdfs:label ?n ;
+           <http://purl.org/dc/terms/alternative> ?s ;
+           ocd:startDate ?inizio .
+        OPTIONAL { ?g ocd:endDate ?fine }
+        FILTER(STR(?inizio) <= "[[oggi.data]]" && (!BOUND(?fine) || STR(?fine) > "[[oggi.data]]"))
+    } }
+  } ORDER BY ?sigla

@@ -1,0 +1,23 @@
+id: T44
+livello: 1
+titolo: A quale commissione è stato assegnato un provvedimento
+vuoto_ammesso: true   # un atto appena presentato può non essere ancora assegnato
+segnaposto:
+  provv: {tipo: provvedimento}
+domande:
+  - A quale commissione è stato assegnato [[provv.testo]]?
+  - Quale commissione esamina [[provv.testo]]?
+  - In che commissione è finito [[provv.testo]]?
+# Le assegnazioni collegate agli atti hanno la data in dc:date, non in ocd:dataAssegnazione
+# (quella compare in altri record di assegnazione: F25)
+sparql: |
+  SELECT DISTINCT (STR(?nome_commissione) AS ?commissione) (STR(?da) AS ?data_assegnazione) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo ;
+       ocd:rif_assegnazione ?as .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?as ocd:rif_organo ?o ; dc:date ?da .
+    ?o rdfs:label ?nome_commissione .
+    FILTER(STR(?da) <= "[[oggi.data]]")
+  }

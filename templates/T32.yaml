@@ -1,0 +1,48 @@
+id: T32
+livello: 5
+titolo: Chi ha votato diversamente dal proprio gruppo su un provvedimento
+solo_test: true   # composizione di T17 (voti per gruppo) e T18 (voti dei singoli)
+vuoto_ammesso: true   # spesso nessuno vota contro il proprio gruppo
+timeout: 90           # query pesante (~40 s): conteggi per gruppo calcolati due volte
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Quali deputati hanno votato diversamente dal proprio gruppo [[provv.su]]?
+  - Ci sono stati "ribelli" nel voto finale [[provv.di]]?
+  - Chi non ha seguito l'indicazione del proprio gruppo sul voto [[provv.di]]?
+# Voto prevalente del gruppo = tipo di voto più frequente tra i suoi deputati in quella votazione
+# (tra favorevole, contrario, astensione). Tre passi: conteggi per gruppo e tipo, massimo per
+# gruppo, deputati il cui voto è diverso dal prevalente.
+# Parità: se un gruppo si divide a metà (es. una componente del Misto di 2 deputati), entrambi
+# i voti sono "prevalenti" e ogni deputato risulta in dissenso con l'altro. È una scelta
+# dichiarata, da ricordare nell'analisi degli errori.
+sparql: |
+  SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) ?gruppo ?voto ?voto_del_gruppo WHERE {
+    { SELECT ?v ?gruppo (MAX(?k) AS ?kmax) WHERE {
+      { SELECT ?v ?gruppo ?tipo (COUNT(DISTINCT ?y) AS ?k) WHERE {
+          ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:title ?titolo .
+          FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+          ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; ocd:votazioneFinale 1 ; dc:date ?dv .
+          FILTER(STR(?dv) <= "[[oggi.data]]")
+          ?y ocd:rif_votazione ?v ; ocd:siglaGruppo ?s ; dc:type ?t .
+          BIND(STR(?s) AS ?gruppo) BIND(STR(?t) AS ?tipo)
+          FILTER(?tipo IN ("Favorevole", "Contrario", "Astensione"))
+      } GROUP BY ?v ?gruppo ?tipo }
+    } GROUP BY ?v ?gruppo }
+    { SELECT ?v ?gruppo (?tipo AS ?voto_del_gruppo) (?k AS ?kmax) WHERE {
+      { SELECT ?v ?gruppo ?tipo (COUNT(DISTINCT ?y) AS ?k) WHERE {
+          ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:title ?titolo .
+          FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+          ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; ocd:votazioneFinale 1 ; dc:date ?dv .
+          FILTER(STR(?dv) <= "[[oggi.data]]")
+          ?y ocd:rif_votazione ?v ; ocd:siglaGruppo ?s ; dc:type ?t .
+          BIND(STR(?s) AS ?gruppo) BIND(STR(?t) AS ?tipo)
+          FILTER(?tipo IN ("Favorevole", "Contrario", "Astensione"))
+      } GROUP BY ?v ?gruppo ?tipo }
+    } }
+    ?x ocd:rif_votazione ?v ; ocd:siglaGruppo ?s2 ; dc:type ?t2 ; ocd:rif_deputato ?dep .
+    FILTER(STR(?s2) = ?gruppo)
+    BIND(STR(?t2) AS ?voto)
+    FILTER(?voto IN ("Favorevole", "Contrario", "Astensione") && ?voto != ?voto_del_gruppo)
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+  }

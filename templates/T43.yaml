@@ -1,0 +1,24 @@
+id: T43
+livello: 1
+titolo: Chi è il relatore di un provvedimento
+vuoto_ammesso: true   # non tutti gli atti hanno un relatore
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Chi è il relatore [[provv.di]]?
+  - Chi sono stati i relatori [[provv.di]]?
+  - Quali deputati hanno fatto da relatori [[provv.su]]?
+# ocd:rif_relatore → ocd:rif_deputato; dc:type dice se è relatore di maggioranza o di minoranza
+# Il dc:type del relatore è presente in una sola delle due copie dei dati (F1): con DISTINCT
+# uscirebbero due righe per relatore, una vuota. Si raggruppa per relatore e si prende MAX.
+sparql: |
+  SELECT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (MAX(STR(?tipo)) AS ?relatore_di) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo ;
+       ocd:rif_relatore ?r .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?r ocd:rif_deputato ?dep .
+    ?dep foaf:firstName ?n ; foaf:surname ?c .
+    OPTIONAL { ?r dc:type ?tipo }
+  } GROUP BY ?n ?c

@@ -1,0 +1,22 @@
+id: T65
+livello: 3
+titolo: Quante votazioni ha saltato un deputato perché in missione
+vuoto_ammesso: true
+segnaposto:
+  deputato: {tipo: deputato}
+  periodo: {tipo: periodo}
+domande:
+  - Quante volte [[deputato.testo]] non ha votato perché in missione [[periodo.testo]]?
+  - "[[periodo.testo]] in quante votazioni [[deputato.testo]] risultava in missione?"
+  - Quante missioni ha fatto [[deputato.testo]] durante le votazioni [[periodo.testo]]?
+sparql: |
+  SELECT (COUNT(DISTINCT ?x) AS ?votazioni_in_missione) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?x ocd:rif_deputato ?dep ; ocd:rif_votazione ?v ; dc:description ?desc .
+    FILTER(LCASE(STR(?desc)) = "in missione")
+    ?v dc:date ?d .
+    [[periodo.filtro]]
+  }

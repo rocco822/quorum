@@ -1,0 +1,19 @@
+id: T69
+livello: 3
+titolo: Provvedimenti del governo approvati in un periodo
+vuoto_ammesso: true
+segnaposto:
+  periodo: {tipo: periodo, forme: [anno, mese, relativo]}
+domande:
+  - Quali provvedimenti di iniziativa del governo sono stati approvati [[periodo.testo]]?
+  - "[[periodo.testo]] quali disegni di legge del governo ha approvato la Camera?"
+  - Quali leggi proposte dal governo sono passate alla Camera [[periodo.testo]]?
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?d) AS ?data) (STR(?t) AS ?titolo) WHERE {
+        ?a a ocd:atto ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; dc:title ?t ; ocd:iniziativa ?i .
+        FILTER(STR(?i) = "Governo")
+        ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; ocd:votazioneFinale 1 ; ocd:approvato 1 ; dc:date ?d .
+        [[periodo.filtro]]
+    } }
+  } ORDER BY ?data

@@ -1,0 +1,20 @@
+id: T06
+livello: 1
+titolo: Professione e studi di un deputato
+vuoto_ammesso: true   # 12 deputati della XIX non hanno descrizione
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Che lavoro fa [[deputato.testo]]?
+  - Che studi ha fatto [[deputato.testo]]?
+  - Qual è la professione di [[deputato.testo]]?
+# dc:description è testo libero con titolo di studio e professione insieme (F11)
+sparql: |
+  SELECT DISTINCT (STR(?desc) AS ?studi_e_professione) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ;
+         foaf:surname ?cognome ;
+         dc:description ?desc .
+    FILTER([[deputato.filtro]])
+  }

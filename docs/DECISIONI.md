@@ -123,3 +123,40 @@ Al suo posto:
 - i template "gruppo × periodo lungo" si generano solo fino al periodo che il server
   regge (da misurare con calma: trimestre?); oltre, è un limite dichiarato nel README.
 Conseguenza: la valutazione esegue gold e generata nello stesso momento (D18 resta valida).
+
+**D23 — Legislature passate fuori ambito**, salvo le domande facili sull'anagrafica
+(in quali legislature è stato deputato X, chi era già deputato, quante donne nella
+legislatura N). Le votazioni di altre legislature → `NON_RISPONDIBILE`.
+
+**D24 — 11 template di solo test** (livello 3 di D7), marcati 🧪 in TIPI_DOMANDA.md,
+ciascuno composto da pezzi visti in training.
+
+**D25 — "La votazione su X" = il voto finale dell'atto X**, salvo che la domanda
+indichi altro (emendamento, articolo, fiducia).
+
+**D26 — I tipi pesanti (T30, T31, T33, T78, T79, T80) sono rimandati** a quando
+avremo un accesso più stabile ai dati: sezione "Estensioni future" di TIPI_DOMANDA.md.
+
+## Scrittura dei template
+
+**D27 — Classifiche e massimi senza ambiguità.**
+- "Il/la più ..." (una sola risposta): si calcola il massimo e si restituiscono TUTTI gli
+  elementi che lo raggiungono (parità comprese), invece di `ORDER BY ... LIMIT 1`, che a
+  parità sceglierebbe a caso (T46, T47, T73).
+- "I primi N": `ORDER BY` con uno spareggio esplicito (URI o cognome), così il risultato
+  è deterministico (T11, T74). In valutazione, per queste domande, andrà confrontato
+  l'insieme dei valori del criterio, non necessariamente le identità a parità di valore.
+
+**D28 — "Oggi" vale per tutte le domande (estensione di D8).** Anche le domande senza
+periodo ("quanti deputati ha il M5S", "chi è il ministro della Giustizia") si riferiscono
+alla data del prompt: composizioni, incarichi e mandati sono quelli in corso a quella data.
+
+**D29 — Timeout per template.** Default 45 s. T32 (dissenso dal gruppo) ne dichiara 90:
+calcola due volte i conteggi per gruppo. T76 (dissenso di un deputato in un periodo)
+spostato tra le estensioni future: richiede il voto prevalente del gruppo su ogni votazione
+del periodo, troppo pesante per l'endpoint pubblico.
+
+**D30 — I template si validano con controlli incrociati tra loro**, oltre che con i
+controlli automatici: es. donne + uomini in carica = 399 = somma dei gruppi (T08, T05);
+subentrati 17 e usciti 18 con le stesse date (T82, T38); alla prima legislatura 205 +
+già nella XVIII 164 ≤ 400 (T70, T29).

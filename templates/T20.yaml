@@ -1,0 +1,27 @@
+id: T20
+livello: 3
+titolo: Assenti e in missione al voto finale di un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Quanti deputati erano in missione e quanti assenti al voto finale [[provv.di]]?
+  - Quanti deputati non hanno votato [[provv.testo]], e perché?
+  - Al voto [[provv.su]], quanti erano assenti?
+# "Non ha votato" mescola tre casi distinti da dc:description (F15):
+# non ha partecipato (assente), in missione, presidente di turno
+sparql: |
+  SELECT ?data ?motivo (COUNT(DISTINCT ?x) AS ?deputati) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ;
+       ocd:rif_attoCamera ?a ;
+       ocd:votazioneFinale 1 ;
+       dc:date ?dv .
+    FILTER(STR(?dv) <= "[[oggi.data]]")
+    ?x ocd:rif_votazione ?v ; dc:type "Non ha votato" .
+    OPTIONAL { ?x dc:description ?desc }
+    BIND(STR(?dv) AS ?data)
+    BIND(COALESCE(STR(?desc), "non specificato") AS ?motivo)
+  } GROUP BY ?data ?motivo ORDER BY ?data DESC(?deputati)

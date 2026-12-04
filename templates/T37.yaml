@@ -1,0 +1,21 @@
+id: T37
+livello: 1
+titolo: Quando è iniziato (ed eventualmente finito) il mandato di un deputato
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Quando è iniziato il mandato di [[deputato.testo]]?
+  - Da che data siede alla Camera [[deputato.testo]]?
+  - Da quando fa parte della Camera [[deputato.testo]]?
+# La fine si mostra solo se è già avvenuta a "oggi" (D8)
+sparql: |
+  SELECT DISTINCT (STR(?inizio) AS ?inizio_mandato) (STR(?f) AS ?fine_mandato) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ;
+         foaf:surname ?cognome ;
+         ocd:rif_mandatoCamera ?m .
+    FILTER([[deputato.filtro]])
+    ?m ocd:startDate ?inizio .
+    OPTIONAL { ?m ocd:endDate ?f . FILTER(STR(?f) <= "[[oggi.data]]") }
+  }

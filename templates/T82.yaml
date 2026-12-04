@@ -1,0 +1,21 @@
+id: T82
+livello: 1
+titolo: Quali deputati sono subentrati durante la legislatura
+vuoto_ammesso: true   # nei primi mesi non c'era ancora nessun subentro
+domande:
+  - Quali deputati sono subentrati durante la legislatura?
+  - Chi è entrato alla Camera dopo l'inizio della legislatura, al posto di qualcun altro?
+  - Quali sono i deputati arrivati in corsa in questa legislatura?
+# Complementare a T38 (chi è uscito). Il mandato iniziale parte con la legislatura (13/10/2022):
+# i subentrati hanno un mandato iniziato dopo.
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?i) AS ?dal) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:startDate ?i .
+        FILTER(STR(?i) > "20221013" && STR(?i) <= "[[oggi.data]]")
+    } }
+  } ORDER BY ?dal

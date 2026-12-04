@@ -1,0 +1,3 @@
+SELECT (STR(?mt) AS ?motivo) (COUNT(DISTINCT ?m) AS ?n) WHERE {
+  ?m a ocd:mandatoCamera ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; ocd:motivoTermine ?mt .
+} GROUP BY ?mt

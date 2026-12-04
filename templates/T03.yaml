@@ -1,0 +1,19 @@
+id: T03
+livello: 1
+titolo: Votazioni segrete, di fiducia, respinte o approvate in un periodo
+segnaposto:
+  car: {tipo: caratteristica_votazione}
+  periodo: {tipo: periodo}
+domande:
+  - Quante [[car.testo]] ci sono state [[periodo.testo]]?
+  - "[[periodo.testo]] quante sono state le [[car.testo]]?"
+  - Mi dici il numero di [[car.testo]] [[periodo.testo]]?
+# [[car.condizione]] è una tripla su ?v: ocd:votazioneSegreta 1, ocd:richiestaFiducia 1, ocd:approvato 0/1
+sparql: |
+  SELECT (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+    ?v a ocd:votazione ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:date ?d .
+    [[car.condizione]]
+    [[periodo.filtro]]
+  }

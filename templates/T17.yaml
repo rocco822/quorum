@@ -1,0 +1,26 @@
+id: T17
+livello: 3
+titolo: Come hanno votato i gruppi sul voto finale di un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Come hanno votato i gruppi sul voto finale [[provv.di]]?
+  - Quali gruppi si sono schierati contro [[provv.testo]]?
+  - Chi ha votato a favore e chi contro [[provv.testo]], gruppo per gruppo?
+# Provvedimento per parola chiave (D12, D20) → votazione finale (D25) → voti individuali
+# raggruppati per sigla del gruppo al momento del voto. Un atto può avere più voti finali
+# (es. seconda lettura): si mostra la data di ciascuno. Testi con STR() prima di raggruppare (F1).
+sparql: |
+  SELECT ?data ?gruppo ?voto (COUNT(DISTINCT ?x) AS ?n) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ;
+       ocd:rif_attoCamera ?a ;
+       ocd:votazioneFinale 1 ;
+       dc:date ?dv .
+    FILTER(STR(?dv) <= "[[oggi.data]]")
+    ?x ocd:rif_votazione ?v ; dc:type ?t ; ocd:siglaGruppo ?s .
+    BIND(STR(?dv) AS ?data) BIND(STR(?s) AS ?gruppo) BIND(STR(?t) AS ?voto)
+  } GROUP BY ?data ?gruppo ?voto ORDER BY ?data ?gruppo ?voto

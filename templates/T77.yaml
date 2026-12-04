@@ -1,0 +1,26 @@
+id: T77
+livello: 4
+titolo: Quante donne c'erano in una legislatura passata rispetto a oggi
+segnaposto:
+  leg: {tipo: legislatura_passata}
+domande:
+  - Quante donne c'erano alla Camera [[leg.testo]] rispetto a oggi?
+  - "[[leg.testo]] quante deputate c'erano? E oggi?"
+  - Com'è cambiato il numero di deputate rispetto a [[leg.testo]]?
+# Legislatura passata: tutte le deputate (anche subentrate). Oggi: deputate in carica (come T08).
+# Domanda "facile" su un'altra legislatura, ammessa da D23.
+sparql: |
+  SELECT ?quando ?deputate WHERE {
+    { SELECT ("legislatura passata" AS ?quando) (COUNT(DISTINCT ?d1) AS ?deputate) WHERE {
+        ?d1 a ocd:deputato ; ocd:rif_leg [[leg.uri]] ; foaf:gender ?g1 .
+        FILTER(LCASE(STR(?g1)) = "female")
+    } }
+    UNION
+    { SELECT ("oggi" AS ?quando) (COUNT(DISTINCT ?dep) AS ?deputate) WHERE {
+        ?dep a ocd:deputato ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; foaf:gender ?g ; ocd:rif_mandatoCamera ?m .
+        FILTER(LCASE(STR(?g)) = "female")
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+    } }
+  }

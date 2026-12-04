@@ -1,0 +1,19 @@
+id: T81
+livello: 3
+titolo: Quante votazioni ci sono state su un provvedimento, per tipo
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Quante votazioni ci sono state in tutto [[provv.su]]?
+  - Quante volte si è votato [[provv.su]]?
+  - Che votazioni ci sono state [[provv.su]], per tipo?
+sparql: |
+  SELECT ?tipo (COUNT(DISTINCT ?v) AS ?votazioni) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; dc:type ?t ; dc:date ?d .
+    FILTER(STR(?d) <= "[[oggi.data]]")
+    BIND(STR(?t) AS ?tipo)
+  } GROUP BY ?tipo ORDER BY DESC(?votazioni)

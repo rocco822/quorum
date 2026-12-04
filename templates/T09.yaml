@@ -1,0 +1,26 @@
+id: T09
+livello: 1
+titolo: Dove è stato eletto un deputato
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - In che collegio è stato eletto [[deputato.testo]]?
+  - Dove è stato eletto [[deputato.testo]]?
+  - Con quale lista e in quale circoscrizione è stato eletto [[deputato.testo]]?
+# deputato → mandato → elezione. dc:coverage = circoscrizione, dcterms:spatial = collegio
+# (uninominale "U.." o plurinominale "P.."), ocd:tipoElezione = maggioritario/proporzionale (F16)
+sparql: |
+  SELECT DISTINCT (STR(?tipo) AS ?sistema) (STR(?circ) AS ?circoscrizione)
+                  (STR(?coll) AS ?collegio) (STR(?lista) AS ?lista) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ;
+         foaf:surname ?cognome ;
+         ocd:rif_mandatoCamera ?m .
+    FILTER([[deputato.filtro]])
+    ?m ocd:rif_elezione ?e .
+    ?e ocd:tipoElezione ?tipo .
+    OPTIONAL { ?e dc:coverage ?circ }
+    OPTIONAL { ?e <http://purl.org/dc/terms/spatial> ?coll }
+    OPTIONAL { ?e ocd:lista ?lista }
+  }

@@ -1,0 +1,18 @@
+id: T34
+livello: 1
+titolo: Quante sedute dell'Aula in un periodo
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quante sedute ha tenuto l'Aula della Camera [[periodo.testo]]?
+  - Quante sedute ci sono state alla Camera [[periodo.testo]]?
+  - "[[periodo.testo]] quante volte si è riunita l'Assemblea di Montecitorio?"
+# ocd:seduta mescola Aula e commissioni (F20): l'Aula è quella con ocd:rif_assemblea
+sparql: |
+  SELECT (COUNT(DISTINCT ?s) AS ?sedute) WHERE {
+    ?s a ocd:seduta ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       ocd:rif_assemblea ?assemblea ;
+       dc:date ?d .
+    [[periodo.filtro]]
+  }

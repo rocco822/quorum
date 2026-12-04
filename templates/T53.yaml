@@ -1,0 +1,20 @@
+id: T53
+livello: 2
+titolo: Quanti decreti-legge sono stati convertiti in un periodo
+segnaposto:
+  periodo: {tipo: periodo}
+domande:
+  - Quanti decreti-legge sono stati convertiti in legge [[periodo.testo]]?
+  - "[[periodo.testo]] quanti decreti sono diventati legge?"
+  - Quante leggi di conversione di decreti sono state pubblicate [[periodo.testo]]?
+# I decreti non hanno una natura propria (F14): si riconoscono dal titolo della legge
+# ("Conversione in legge..."). La data è quella della legge (ocd:legge).
+sparql: |
+  SELECT (COUNT(DISTINCT ?l) AS ?decreti_convertiti) WHERE {
+    ?l a ocd:legge ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?t ;
+       dc:date ?d .
+    FILTER(STRSTARTS(LCASE(STR(?t)), "conversione in legge"))
+    [[periodo.filtro]]
+  }

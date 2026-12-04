@@ -1,0 +1,22 @@
+id: T67
+livello: 3
+titolo: Quante volte è intervenuto in Aula un deputato
+vuoto_ammesso: true
+segnaposto:
+  deputato: {tipo: deputato}
+  periodo: {tipo: periodo}
+domande:
+  - Quante volte è intervenuto in Aula [[deputato.testo]] [[periodo.testo]]?
+  - "[[periodo.testo]] quanti interventi ha fatto [[deputato.testo]]?"
+  - Quanto ha parlato in Aula [[deputato.testo]] [[periodo.testo]]?
+# La data dell'intervento è quella della discussione che lo contiene
+sparql: |
+  SELECT (COUNT(DISTINCT ?in) AS ?interventi) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         foaf:firstName ?nome ; foaf:surname ?cognome .
+    FILTER([[deputato.filtro]])
+    ?in ocd:rif_deputato ?dep .
+    ?dis ocd:rif_intervento ?in ; dc:date ?d .
+    [[periodo.filtro]]
+  }

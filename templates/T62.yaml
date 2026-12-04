@@ -1,0 +1,21 @@
+id: T62
+livello: 3
+titolo: Quanti emendamenti sono stati votati su un provvedimento
+vuoto_ammesso: true   # molti atti (es. ratifiche) arrivano al voto finale senza emendamenti in Aula
+segnaposto:
+  provv: {tipo: provvedimento, con_voto_finale: true}
+domande:
+  - Quanti emendamenti sono stati votati [[provv.su]]?
+  - Quanti emendamenti ha votato l'Aula [[provv.su]]?
+  - Quanti emendamenti [[provv.di]] sono stati approvati e quanti respinti?
+# Emendamento → atto con ocd:rif_attoCamera. Esito come testo prima di raggruppare (F1).
+sparql: |
+  SELECT ?esito (COUNT(DISTINCT ?v) AS ?emendamenti) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    ?v a ocd:votazione ; ocd:rif_attoCamera ?a ; dc:type ?t ; ocd:approvato ?ap ; dc:date ?d .
+    FILTER(STR(?t) = "Emendamento" && STR(?d) <= "[[oggi.data]]")
+    BIND(IF(STR(?ap) = "1", "approvati", "respinti") AS ?esito)
+  } GROUP BY ?esito

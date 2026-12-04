@@ -1,0 +1,50 @@
+id: T14
+livello: 2
+titolo: Che incarichi ha un deputato
+vuoto_ammesso: true   # molti deputati non hanno incarichi
+segnaposto:
+  deputato: {tipo: deputato}
+domande:
+  - Che incarichi ha [[deputato.testo]]?
+  - Che ruolo ricopre [[deputato.testo]] alla Camera o al governo?
+  - Ha qualche incarico [[deputato.testo]]?
+# Tre fonti (D16): incarichi nel gruppo (ocd:incarico), cariche negli organi/commissioni
+# (ocd:ufficioParlamentare), incarichi di governo (ocd:membroGoverno).
+# Ogni fonte è una sottoquery che parte dal deputato (entità selettiva, D21): con un'unica
+# UNION dopo il filtro sul nome il server non riesce a ottimizzare e va in timeout.
+# Il governo punta a una persona, non al deputato (F19): lì si filtra sullo stesso nome.
+# Solo incarichi in corso a "oggi".
+sparql: |
+  SELECT DISTINCT ?fonte ?incarico WHERE {
+    {
+      SELECT ("gruppo" AS ?fonte) (STR(?l) AS ?incarico) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?nome ; foaf:surname ?cognome .
+        FILTER([[deputato.filtro]])
+        ?x a ocd:incarico ; ocd:rif_deputato ?dep ; rdfs:label ?l ; ocd:startDate ?i .
+        OPTIONAL { ?x ocd:endDate ?f }
+        FILTER(STR(?i) <= "[[oggi.data]]" && (!BOUND(?f) || STR(?f) > "[[oggi.data]]"))
+      }
+    } UNION {
+      SELECT ("organi della Camera" AS ?fonte) (STR(?l) AS ?incarico) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?nome ; foaf:surname ?cognome .
+        FILTER([[deputato.filtro]])
+        ?x a ocd:ufficioParlamentare ; ocd:rif_deputato ?dep ; rdfs:label ?l ; ocd:startDate ?i .
+        OPTIONAL { ?x ocd:endDate ?f }
+        FILTER(STR(?i) <= "[[oggi.data]]" && (!BOUND(?f) || STR(?f) > "[[oggi.data]]"))
+      }
+    } UNION {
+      SELECT ("governo" AS ?fonte) (STR(?l) AS ?incarico) WHERE {
+        ?x a ocd:membroGoverno ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           foaf:firstName ?nome ; foaf:surname ?cognome ;
+           rdfs:label ?l ; ocd:startDate ?i .
+        FILTER([[deputato.filtro]])
+        OPTIONAL { ?x ocd:endDate ?f }
+        FILTER(STR(?i) <= "[[oggi.data]]" && (!BOUND(?f) || STR(?f) > "[[oggi.data]]"))
+      }
+    }
+  }

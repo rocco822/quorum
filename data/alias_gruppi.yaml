@@ -1,0 +1,14 @@
+# Come le persone chiamano i gruppi parlamentari della XIX (D10).
+# La chiave è la sigla ufficiale (dcterms:alternative). Ogni nome d'uso è scritto
+# CON il suo articolo, se lo vuole ("il PD", "i dem", "la Lega"), oppure senza
+# ("Fratelli d'Italia", "FdI"): il generatore ne ricava "del PD", "dei dem", "di FdI"...
+FDI: ["Fratelli d'Italia", "FdI", "il gruppo di Fratelli d'Italia", "i deputati meloniani", "i meloniani"]
+PD-IDP: ["il Partito Democratico", "il PD", "i dem", "il gruppo del PD"]
+LEGA: ["la Lega", "la Lega - Salvini Premier", "il gruppo della Lega", "i leghisti"]
+FI-PPE: ["Forza Italia", "FI", "Forza Italia - Berlusconi Presidente", "i forzisti"]
+M5S: ["il Movimento 5 Stelle", "il M5S", "i 5 Stelle", "i pentastellati"]
+AVS: ["Alleanza Verdi e Sinistra", "AVS", "i rossoverdi"]
+AZ-PER-RE: ["Azione", "il gruppo di Azione", "Azione-Popolari Europeisti Riformatori", "i calendiani"]
+IV-CR: ["Italia Viva", "IV", "Italia Viva-Casa Riformista"]
+NM(N-C-U-I)M-CP: ["Noi Moderati", "il gruppo di Noi Moderati"]
+MISTO: ["il gruppo Misto", "il Misto"]

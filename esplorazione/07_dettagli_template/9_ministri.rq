@@ -1,0 +1,4 @@
+SELECT DISTINCT (STR(?l) AS ?carica) WHERE {
+  ?mg a ocd:membroGoverno ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ; rdfs:label ?l .
+  FILTER(STRSTARTS(STR(?l), "Ministr"))
+} ORDER BY ?carica

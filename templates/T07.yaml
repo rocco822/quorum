@@ -1,0 +1,21 @@
+id: T07
+livello: 1
+titolo: In quali legislature è stato deputato
+segnaposto:
+  # su più legislature il cognome da solo può non essere unico: sempre nome e cognome
+  deputato: {tipo: deputato, solo_nome_completo: true}
+domande:
+  - In quali legislature è stato alla Camera [[deputato.testo]]?
+  - Da quante legislature siede alla Camera [[deputato.testo]]?
+  - Quali sono le legislature di [[deputato.testo]] come deputato?
+# Niente filtro sulla legislatura: lo stesso politico ha un URI per ogni legislatura (F6)
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT ?legislatura WHERE {
+        ?dep a ocd:deputato ;
+             foaf:firstName ?nome ;
+             foaf:surname ?cognome ;
+             ocd:rif_leg ?legislatura .
+        FILTER([[deputato.filtro]])
+    } }
+  } ORDER BY ?legislatura

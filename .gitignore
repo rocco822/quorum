@@ -12,3 +12,6 @@ esplorazione/**/adapter/
 *.log
 __pycache__/
 .DS_Store
+
+# cache dei risultati SPARQL (si rigenera)
+cache/

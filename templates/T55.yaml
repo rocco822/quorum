@@ -1,0 +1,28 @@
+id: T55
+livello: 2
+titolo: Quali deputati fanno parte del governo
+domande:
+  - Quali deputati fanno parte del governo?
+  - Quali ministri o sottosegretari sono anche deputati?
+  - Chi, tra i deputati in carica, ha un incarico di governo?
+# ocd:membroGoverno punta a una persona (p300639), il deputato è d300639_19 (F19):
+# si collegano ricostruendo l'URI persona dal numero del deputato. In carica a "oggi".
+sparql: |
+  SELECT * WHERE {
+    { SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?l) AS ?incarico) WHERE {
+        ?dep a ocd:deputato ;
+             ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+             foaf:firstName ?n ; foaf:surname ?c ;
+             ocd:rif_mandatoCamera ?m .
+        ?m ocd:startDate ?im .
+        OPTIONAL { ?m ocd:endDate ?fm }
+        FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+        BIND(IRI(CONCAT("http://dati.camera.it/ocd/persona.rdf/p",
+                        STRBEFORE(STRAFTER(STR(?dep), "deputato.rdf/d"), "_"))) AS ?persona)
+        ?g a ocd:membroGoverno ;
+           ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+           ocd:rif_persona ?persona ; rdfs:label ?l ; ocd:startDate ?ig .
+        OPTIONAL { ?g ocd:endDate ?fg }
+        FILTER(STR(?ig) <= "[[oggi.data]]" && (!BOUND(?fg) || STR(?fg) > "[[oggi.data]]"))
+    } }
+  } ORDER BY ?cognome

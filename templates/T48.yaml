@@ -1,0 +1,28 @@
+id: T48
+livello: 2
+titolo: Percentuale di donne in un gruppo
+solo_test: true
+segnaposto:
+  gruppo: {tipo: gruppo}
+domande:
+  - Quante donne ci sono [[gruppo.in_]], in percentuale?
+  - Che percentuale di deputate ha [[gruppo.il_gruppo]]?
+  - Quante sono le donne tra i deputati [[gruppo.di]]?
+# Composizione del gruppo a "oggi" (come T05) × genere (come T08)
+sparql: |
+  SELECT (COUNT(DISTINCT ?donna) AS ?donne) (COUNT(DISTINCT ?dep) AS ?totale)
+         (ROUND(100 * COUNT(DISTINCT ?donna) / COUNT(DISTINCT ?dep)) AS ?percentuale) WHERE {
+    ?dep a ocd:deputato ;
+         ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+         ocd:aderisce ?ad ;
+         ocd:rif_mandatoCamera ?m ;
+         foaf:gender ?genere .
+    ?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?inizio .
+    ?g <http://purl.org/dc/terms/alternative> "[[gruppo.sigla]]" .
+    ?m ocd:startDate ?im .
+    OPTIONAL { ?ad ocd:endDate ?fine }
+    OPTIONAL { ?m ocd:endDate ?fm }
+    FILTER(STR(?inizio) <= "[[oggi.data]]" && (!BOUND(?fine) || STR(?fine) > "[[oggi.data]]"))
+    FILTER(STR(?im) <= "[[oggi.data]]" && (!BOUND(?fm) || STR(?fm) > "[[oggi.data]]"))
+    BIND(IF(LCASE(STR(?genere)) = "female", ?dep, ?nessuno) AS ?donna)
+  }

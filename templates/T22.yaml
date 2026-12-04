@@ -1,0 +1,23 @@
+id: T22
+livello: 3
+titolo: Chi ha presentato un provvedimento
+segnaposto:
+  provv: {tipo: provvedimento}
+domande:
+  - Chi ha presentato [[provv.testo]]?
+  - Chi sono i firmatari [[provv.di]]?
+  - Chi ha promosso [[provv.testo]]?
+# D14: "chi ha promosso" = firmatari dell'atto. Per gli atti del governo il primo firmatario
+# non è un deputato (F24): resta l'iniziativa.
+sparql: |
+  SELECT DISTINCT ?ruolo (STR(?n) AS ?nome) (STR(?c) AS ?cognome) (STR(?ini) AS ?iniziativa) WHERE {
+    ?a a ocd:atto ;
+       ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+       dc:title ?titolo .
+    FILTER(REGEX(STR(?titolo), "[[provv.regex]]", "i"))
+    OPTIONAL { ?a ocd:iniziativa ?ini }
+    { ?a ocd:primo_firmatario ?f . BIND("primo firmatario" AS ?ruolo) }
+    UNION
+    { ?a ocd:altro_firmatario ?f . BIND("cofirmatario" AS ?ruolo) }
+    OPTIONAL { ?f foaf:firstName ?n ; foaf:surname ?c }
+  }
