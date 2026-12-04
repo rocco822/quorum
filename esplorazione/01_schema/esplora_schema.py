@@ -2,19 +2,19 @@
 
 Per ogni classe rilevante prende un campione di istanze e conta quali
 proprietà hanno, con un valore di esempio. Scrive un report in
-data/schema/SCHEMA.md e i CSV grezzi in data/schema/.
+risultati/SCHEMA.md e i CSV grezzi in risultati/.
 
-Uso:  .venv/bin/python scripts/esplora_schema.py
+Uso:  python esplorazione/01_schema/esplora_schema.py
 """
 import csv
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
-from sparql_client import esegui, ErroreSparql, Troncato  # noqa: E402
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(QUI)))  # radice della repo
+from quorum.sparql import esegui, ErroreSparql, Troncato  # noqa: E402
 
-RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(RADICE, "data", "schema")
+OUT = os.path.join(QUI, "risultati")
 os.makedirs(OUT, exist_ok=True)
 
 CLASSI = [

@@ -4,12 +4,12 @@ Esegue una serie di query SPARQL commentate, dalla più semplice alla più
 complessa, e mostra a terminale cosa restituiscono. Ogni passo spiega
 un concetto del database che il modello dovrà imparare.
 
-I risultati di ogni passo vengono salvati in data/fase1/NN_nome.csv
-e le query in data/fase1/NN_nome.rq, così puoi rileggerle e modificarle.
+I risultati di ogni passo vengono salvati in risultati/NN_nome.csv
+e le query in risultati/NN_nome.rq, così puoi rileggerle e modificarle.
 
 Uso:
-    .venv/bin/python scripts/fase1_tour_xix.py            # tutti i passi
-    .venv/bin/python scripts/fase1_tour_xix.py --passo 3  # solo un passo
+    python esplorazione/02_tour_xix/tour_xix.py            # tutti i passi
+    python esplorazione/02_tour_xix/tour_xix.py --passo 3  # solo un passo
 """
 import argparse
 import csv
@@ -18,11 +18,11 @@ import sys
 import textwrap
 import time
 
-sys.path.insert(0, os.path.dirname(__file__))
-from sparql_client import esegui, ErroreSparql, Troncato, PREFISSI  # noqa: E402
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(QUI)))  # radice della repo
+from quorum.sparql import esegui, ErroreSparql, Troncato, PREFISSI, stampa_tabella  # noqa: E402
 
-RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(RADICE, "data", "fase1")
+OUT = os.path.join(QUI, "risultati")
 LEG = "<http://dati.camera.it/ocd/legislatura.rdf/repubblica_19>"
 
 # colori ANSI per il terminale
@@ -158,21 +158,6 @@ SELECT * WHERE {{
 ]
 
 
-def stampa_tabella(colonne, righe, max_righe=15, larghezza=38):
-    if not righe:
-        print(f"   {Y}(nessun risultato){X}")
-        return
-    def corto(s):
-        s = s.replace("\n", " ").strip()
-        s = s.replace("http://dati.camera.it/ocd/", "ocd:")
-        return s if len(s) <= larghezza else s[: larghezza - 1] + "…"
-    larg = [max(len(c), *(len(corto(r[i])) for r in righe[:max_righe])) for i, c in enumerate(colonne)]
-    print("   " + B + " │ ".join(c.ljust(w) for c, w in zip(colonne, larg)) + X)
-    print("   " + "─┼─".join("─" * w for w in larg))
-    for r in righe[:max_righe]:
-        print("   " + " │ ".join(corto(v).ljust(w) for v, w in zip(r, larg)))
-    if len(righe) > max_righe:
-        print(f"   {D}… altre {len(righe) - max_righe} righe nel CSV{X}")
 
 
 def esegui_passo(i, p):
@@ -206,7 +191,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     scelti = [(args.passo, PASSI[args.passo - 1])] if args.passo else list(enumerate(PASSI, 1))
     ok = sum(esegui_passo(i, p) for i, p in scelti)
-    print(f"\n{B}Fatto: {ok}/{len(scelti)} passi riusciti.{X} Query e risultati in data/fase1/")
+    print(f"\n{B}Fatto: {ok}/{len(scelti)} passi riusciti.{X} Query e risultati in esplorazione/02_tour_xix/risultati/")
 
 
 if __name__ == "__main__":

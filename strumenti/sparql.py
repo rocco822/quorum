@@ -1,8 +1,8 @@
 """Esegue una query SPARQL sull'endpoint della Camera e stampa il risultato.
 
 Uso:
-    python scripts/sparql.py data/fase1/07_stessa_persona_piu_legislature.rq
-    python scripts/sparql.py -q 'SELECT ?s WHERE { ?s a ocd:gruppoParlamentare } LIMIT 5'
+    python strumenti/sparql.py esplorazione/02_tour_xix/risultati/07_stessa_persona_piu_legislature.rq
+    python strumenti/sparql.py -q 'SELECT ?s WHERE { ?s a ocd:gruppoParlamentare } LIMIT 5'
 
 I prefissi (ocd:, dc:, foaf:, rdf:, rdfs:, xsd:) sono aggiunti in automatico
 se la query non li dichiara già.
@@ -12,9 +12,8 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(__file__))
-from sparql_client import esegui, ErroreSparql, Troncato  # noqa: E402
-from fase1_tour_xix import stampa_tabella  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # radice della repo
+from quorum.sparql import esegui, ErroreSparql, Troncato, stampa_tabella  # noqa: E402
 
 
 def main():

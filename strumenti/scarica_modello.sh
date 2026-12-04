@@ -1,6 +1,6 @@
 #!/bin/bash
 # Scarica un modello da Hugging Face con aria2 (16 connessioni per file).
-# Uso: scripts/scarica_modello.sh mlx-community/Ministral-3-8B-Instruct-2512-bf16 [cartella_destinazione]
+# Uso: strumenti/scarica_modello.sh mlx-community/Ministral-3-8B-Instruct-2512-bf16 [cartella_destinazione]
 # Riprende da dove si era fermato se lo rilanci.
 set -euo pipefail
 export PATH=/opt/homebrew/bin:$PATH

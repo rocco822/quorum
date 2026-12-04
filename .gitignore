@@ -5,6 +5,7 @@
 # pesi e adapter (troppo grandi per git)
 adapters/*
 !adapters/.gitkeep
+esplorazione/**/adapter/
 *.safetensors
 
 # file temporanei

@@ -1,4 +1,4 @@
-"""Client minimale per l'endpoint SPARQL della Camera (Virtuoso).
+"""Client per l'endpoint SPARQL della Camera (Virtuoso) + stampa a tabella.
 
 Riprende le convenzioni di votazioniGraph/scarica_votazioni.py:
 - parametro format=text/csv e default-graph-uri vuoto
@@ -71,3 +71,19 @@ def esegui(query: str, timeout: int = 120, tentativi: int = 5, prefissi: bool = 
         raise ErroreSparql("risposta inattesa: " + testo[:300])
     righe = list(csv.reader(io.StringIO(testo)))
     return righe[0], righe[1:]
+
+def stampa_tabella(colonne, righe, max_righe=15, larghezza=38):
+    if not righe:
+        print(f"   {Y}(nessun risultato){X}")
+        return
+    def corto(s):
+        s = s.replace("\n", " ").strip()
+        s = s.replace("http://dati.camera.it/ocd/", "ocd:")
+        return s if len(s) <= larghezza else s[: larghezza - 1] + "…"
+    larg = [max(len(c), *(len(corto(r[i])) for r in righe[:max_righe])) for i, c in enumerate(colonne)]
+    print("   " + B + " │ ".join(c.ljust(w) for c, w in zip(colonne, larg)) + X)
+    print("   " + "─┼─".join("─" * w for w in larg))
+    for r in righe[:max_righe]:
+        print("   " + " │ ".join(corto(v).ljust(w) for v, w in zip(r, larg)))
+    if len(righe) > max_righe:
+        print(f"   {D}… altre {len(righe) - max_righe} righe nel CSV{X}")
