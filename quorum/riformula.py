@@ -39,9 +39,15 @@ def riformula_blocco(modello, domande, k=5, temperatura=0.8, ragionamento=None, 
                     max_token=600 * len(domande) + 2000, ragionamento=ragionamento)
     try:
         dati = json.loads(grezzo)
-        return {int(r["id"]): [str(x) for x in r["riformulazioni"]] for r in dati["risultati"]}, grezzo
+        ris = {int(r["id"]): [str(x) for x in r["riformulazioni"]] for r in dati["risultati"]}
     except (ValueError, KeyError, TypeError):
         return {}, grezzo
+    ids = [i for i, _ in domande]
+    if not set(ris) & set(ids) and len(ris) == len(ids):
+        # il modello ha rinumerato le domande (1, 2, 3…) invece di usare i nostri id:
+        # le risposte sono nello stesso ordine delle domande, quindi le riassegniamo per posizione
+        ris = {i: r for i, (_, r) in zip(ids, sorted(ris.items()))}
+    return ris, grezzo
 
 
 # ───────────────────────────── controlli automatici ─────────────────────────────
@@ -74,6 +80,9 @@ def _nuclei_gruppo(sigla):
 
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
         "settembre", "ottobre", "novembre", "dicembre"]
+_NUMERI = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci",
+           "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto",
+           "diciannove", "venti"]
 _GENERICHE = {"commissione", "camera", "deputati", "deputato", "deputata", "gruppo", "legge", "leggi",
               "della", "delle", "dello", "degli", "nella", "nelle", "alla", "alle", "dalla", "sulla",
               "affari", "votazioni", "votazione", "voto", "voti", "laureati", "laureate", "laurea", "ministero", "ministro"}
@@ -114,7 +123,8 @@ def ancore(esempio):
         out.append((f"data {g}/{m}/{a}", [f"{g}/{m}/{a}", f"{g} {MESI[int(m) - 1]} {a}", f"{g}-{m}-{a}"]))
     q_senza_date = re.sub(r"\d{1,2}/\d{1,2}/\d{4}", " ", q)
     for num in sorted(set(re.findall(r"\d+", q_senza_date))):  # anni, top N, numeri in genere
-        out.append((f"numero {num}", [num]))
+        alt = [num] + ([_NUMERI[int(num)]] if int(num) < len(_NUMERI) else [])  # "10" o "dieci"
+        out.append((f"numero {num}", alt))
     for a, b in re.findall(r"\b([xvi]{1,6}) legislatura|legislatura ([xvi]{1,6})\b", q):  # XVII legislatura
         rom = a or b
         out.append((f"legislatura {rom.upper()}", [rom]))

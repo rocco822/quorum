@@ -1,0 +1,20 @@
+{
+  "nome": "collaudo",
+  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "adapter": null,
+  "shot": 0,
+  "risultati": {
+    "test_valori": {
+      "n": 2,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 1.0
+    },
+    "totale": {
+      "n": 2,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 1.0
+    }
+  }
+}

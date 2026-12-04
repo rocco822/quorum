@@ -2,7 +2,7 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # radice della repo
 from quorum.insegnante import chiedi, spesa_totale  # noqa: E402
 
 for nome in sys.argv[1:]:
@@ -12,4 +12,4 @@ for nome in sys.argv[1:]:
         print(f"OK   {nome}: {r!r}")
     except Exception as e:
         print(f"NO   {nome}: {str(e)[:150]}")
-print(f"Spesa registrata: {spesa_totale():.5f} $")
+print(f"Spesa registrata: {spesa_totale():.5f} €")

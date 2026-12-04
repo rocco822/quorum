@@ -1,0 +1,16 @@
+{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i vicepresidenti della commissione Attività produttive?", "oggi": "2023-09-24", "motivo": "vuoto"}
+{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i vicepresidenti della commissione Attività produttive della Camera?", "oggi": "2026-02-15", "motivo": "vuoto"}
+{"template": "T16", "domanda": "Chi è il presidente della commissione Attività produttive della Camera?", "oggi": "2025-12-05", "motivo": "vuoto"}
+{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i segretari della X Commissione?", "oggi": "2023-10-18", "motivo": "vuoto"}
+{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di il presidente della commissione Attività produttive?", "oggi": "2026-08-24", "motivo": "vuoto"}
+{"template": "T16", "domanda": "Chi sono i vicepresidenti della commissione Attività produttive della Camera?", "oggi": "2025-02-14", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha promosso il testo «logistiche»?", "oggi": "2025-01-23", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha presentato l'atto «promozionale»?", "oggi": "2023-09-14", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha presentato la proposta di legge «specifico»?", "oggi": "2023-09-12", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha promosso il testo «specifico»?", "oggi": "2025-02-13", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi sono i firmatari del testo «estendere»?", "oggi": "2024-02-26", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha presentato l'atto «ritirato»?", "oggi": "2024-08-16", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha promosso la proposta di legge «liberamente»?", "oggi": "2024-12-10", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha presentato la proposta di legge «procuratore»?", "oggi": "2024-02-19", "motivo": "vuoto"}
+{"template": "T22", "domanda": "Chi ha presentato il testo «tragedia»?", "oggi": "2024-10-19", "motivo": "vuoto"}
+{"template": "T25", "domanda": "Questo mese a quante votazioni ha partecipato l'onorevole Romeo, in percentuale?", "oggi": "2023-08-21", "motivo": "errore: HTTP 500: Virtuoso 22012 Error SR084: Division by 0.\n\nSPARQL query:\n\n#output-format:text/csv\nPREFIX ocd: <http://dati.camera.it/ocd/>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX foaf: <http:/"}

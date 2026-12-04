@@ -9,4 +9,4 @@ filtro = sys.argv[1].lower() if len(sys.argv) > 1 else ""
 for m in sorted(elenca_modelli()):
     if filtro in m.lower():
         print(m)
-print(f"\nSpesa registrata finora: {spesa_totale():.4f} $")
+print(f"\nSpesa registrata finora: {spesa_totale():.4f} €")

@@ -2,6 +2,7 @@
 
     python scripts/genera_dataset.py base        # istanzia i template ed esegue ogni query gold
     python scripts/genera_dataset.py riformula   # 3 riformulazioni per domanda (50% GLM, 50% Large 4)
+    python scripts/genera_dataset.py riformula --segui   # e continua finché la fase base è in corso
     python scripts/genera_dataset.py stato       # conteggi, nessuna chiamata
 
 Se si interrompe (Ctrl-C, rete, firewall), rilanci lo stesso comando e riprende.
@@ -34,6 +35,7 @@ CARTELLA = os.path.join(RADICE, "data", "dataset")
 BASE, SCARTI, RIF = (os.path.join(CARTELLA, f) for f in ("base.jsonl", "scarti.jsonl", "riformulazioni.jsonl"))
 
 PER_TEMPLATE = 70        # domande distinte per template (alcuni template ne ammettono meno)
+PER_TEMPLATE_TEST = 30   # template solo test: servono solo per il livello 1, e sono spesso i più pesanti
 TENTATIVI = 300          # istanziazioni massime per template
 MAX_STESSA_DOMANDA = 8   # stessa frase, date "oggi" diverse: al massimo 8 volte
 QUOTA_VALORI = 15        # % di entità tenute da parte per test_valori
@@ -76,7 +78,16 @@ def divisione(es, t):
 
 
 def _leggi(p):
-    return [json.loads(r) for r in open(p, encoding="utf-8")] if os.path.exists(p) else []
+    """Legge un .jsonl ignorando righe troncate (es. Ctrl-C a metà scrittura)."""
+    if not os.path.exists(p):
+        return []
+    out = []
+    for r in open(p, encoding="utf-8"):
+        try:
+            out.append(json.loads(r))
+        except ValueError:
+            pass
+    return out
 
 
 def _scrivi(p, rec):
@@ -94,7 +105,8 @@ def fase_base(seed, solo=None):
     t0_tot = time.time()
     for n_t, tid in enumerate(ids, 1):
         t = template.carica(tid)
-        if fatti[tid] >= PER_TEMPLATE or fatti[tid] + tentati[tid] >= TENTATIVI:
+        quota = PER_TEMPLATE_TEST if t["solo_test"] else PER_TEMPLATE
+        if fatti[tid] >= quota or fatti[tid] + tentati[tid] >= TENTATIVI:
             continue
         rng = random.Random(f"{seed}:{tid}")
         visti = {(e["domanda"], e["sparql"]) for e in gia if e["template"] == tid}
@@ -102,7 +114,7 @@ def fase_base(seed, solo=None):
         print(f"\n{B}[{n_t}/{len(ids)}] {tid} — {t['titolo']}{X}  ({fatti[tid]} già fatti)")
         ok, scartati, nuove_q = fatti[tid], 0, 0
         for prova in range(TENTATIVI):
-            if ok >= PER_TEMPLATE:
+            if ok >= quota:
                 break
             es = template.istanzia(t, rng)  # stesso seed → stessa sequenza: ripresa coerente
             chiave = (es["domanda"], es["sparql"])
@@ -137,11 +149,30 @@ def fase_base(seed, solo=None):
     stato()
 
 
-def fase_riformula():
+def _base_in_corso():
+    import subprocess
+    return bool(subprocess.run(["pgrep", "-f", "genera_dataset.py base"], capture_output=True).stdout.strip())
+
+
+def fase_riformula(segui=False):
+    """Con segui=True ricomincia ogni 2 minuti finché la fase base è in esecuzione, poi un ultimo giro."""
+    falliti = Counter()
+    while True:
+        in_corso = segui and _base_in_corso()
+        if _giro_riformula(falliti) == "stop":
+            break
+        if not in_corso:
+            break
+        print(f"{D}  la fase base è ancora in corso: ricontrollo tra 2 minuti…{X}", flush=True)
+        time.sleep(120)
+    stato()
+
+
+def _giro_riformula(falliti):
     base = _leggi(BASE)
     fatti = {r["id"] for r in _leggi(RIF)}
     for parita, (breve, modello, temp, eff) in INSEGNANTI.items():
-        coda = [e for e in base if e["id"] % 2 == parita and e["id"] not in fatti]
+        coda = [e for e in base if e["id"] % 2 == parita and e["id"] not in fatti and falliti[e["id"]] < 3]
         print(f"\n{B}{breve}{X} ({modello}): {len(coda)} domande, {(len(coda) + BLOCCO - 1) // BLOCCO} blocchi")
         for i in range(0, len(coda), BLOCCO):
             blocco = coda[i:i + BLOCCO]
@@ -151,18 +182,21 @@ def fase_riformula():
                                                temperatura=temp, ragionamento=eff, scopo=f"dataset_{breve}")
             except LimiteSpesaSuperato as ex:
                 print(f"{R}STOP: {ex}{X}")
-                return
+                return "stop"
             except RuntimeError as ex:
                 print(f"{R}  blocco fallito: {str(ex)[:120]}{X}")
+                for e in blocco:
+                    falliti[e["id"]] += 1
                 continue
             for e in blocco:
                 if e["id"] in ris:
                     _scrivi(RIF, {"id": e["id"], "insegnante": breve, "riformulazioni": ris[e["id"]]})
             mancanti = [e["id"] for e in blocco if e["id"] not in ris]
+            for m in mancanti:
+                falliti[m] += 1  # dopo 3 tentativi una domanda si lascia senza riformulazioni
             print(f"  {i // BLOCCO + 1:3}/{(len(coda) + BLOCCO - 1) // BLOCCO}  {len(blocco) - len(mancanti)}/{len(blocco)} ok"
-                  f"  {time.time() - t0:5.1f} s  {spesa_totale() - s0:.4f} $  totale {spesa_totale():.2f} $"
+                  f"  {time.time() - t0:5.1f} s  {spesa_totale() - s0:.4f} €  totale {spesa_totale():.2f} €"
                   + (f"  {Y}mancano {mancanti}{X}" if mancanti else ""), flush=True)
-    stato()
 
 
 def stato():
@@ -176,7 +210,7 @@ def stato():
         print(f"{Y}  template con meno di 20 domande:{X} " + ", ".join(f"{t} ({n})" for n, t in pochi))
     print(f"Riformulate: {len(rif)}/{len(base)}  "
           + "  ".join(f"{k} {v}" for k, v in Counter(r["insegnante"] for r in rif).items()))
-    print(f"Spesa API registrata: {spesa_totale():.2f} $")
+    print(f"Spesa API registrata: {spesa_totale():.2f} €")
 
 
 if __name__ == "__main__":
@@ -184,5 +218,6 @@ if __name__ == "__main__":
     ap.add_argument("fase", choices=["base", "riformula", "stato"])
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--template", nargs="+", help="solo questi template (per prove)")
+    ap.add_argument("--segui", action="store_true", help="riformula: continua finché la fase base è in corso")
     a = ap.parse_args()
-    {"base": lambda: fase_base(a.seed, a.template), "riformula": fase_riformula, "stato": stato}[a.fase]()
+    {"base": lambda: fase_base(a.seed, a.template), "riformula": lambda: fase_riformula(a.segui), "stato": stato}[a.fase]()

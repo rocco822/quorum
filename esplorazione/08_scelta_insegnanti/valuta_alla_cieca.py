@@ -1,7 +1,7 @@
 """Valutazione alla cieca delle riformulazioni dei tre insegnanti.
 
-    python scripts/valuta_alla_cieca.py          # 20 domande; si può interrompere e riprendere
-    python scripts/valuta_alla_cieca.py --svela  # mostra solo il risultato
+    python esplorazione/08_scelta_insegnanti/valuta_alla_cieca.py          # 20 domande; si può interrompere e riprendere
+    python esplorazione/08_scelta_insegnanti/valuta_alla_cieca.py --svela  # mostra solo il risultato
 
 Per ogni domanda vedi l'originale e tre gruppi di riformulazioni (A, B, C) in ordine casuale.
 Scrivi un voto da 1 a 5 per ciascun gruppo (qualità + varietà + naturalezza), poi
@@ -16,10 +16,10 @@ import os
 import random
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # radice della repo
 from quorum.sparql import B, D, G, R, X, Y  # noqa: E402
 
-CARTELLA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "prova_insegnanti")
+CARTELLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "risultati")
 MODELLI = ["small4", "large4", "glm53"]
 FILE_VOTI = os.path.join(CARTELLA, "valutazione.jsonl")
 

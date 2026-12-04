@@ -160,3 +160,37 @@ del periodo, troppo pesante per l'endpoint pubblico.
 controlli automatici: es. donne + uomini in carica = 399 = somma dei gruppi (T08, T05);
 subentrati 17 e usciti 18 con le stesse date (T82, T38); alla prima legislatura 205 +
 già nella XVIII 164 ≤ 400 (T70, T29).
+
+## Dataset
+
+**D31 — Insegnanti: 50% GLM 5.3 e 50% Mistral Large 4.** Prova su 50 domande × 5
+riformulazioni per modello (`scripts/prova_insegnanti.py`, `scripts/valuta_alla_cieca.py`):
+
+| modello | errori di senso (controllo a mano) | voto alla cieca (20 domande) | costo / 10 domande | tempo / 10 domande |
+|---|---|---|---|---|
+| Mistral Small 4 | ~10/245 (4%) | 2,80 | 0,0007 $ | ~8 s |
+| Mistral Large 4 | 0/250 | 3,35 | ~0,022 $ | ~40 s |
+| GLM 5.3 | 0/250 | 3,35 | ~0,0056 $ | ~5 s |
+
+Small 4 escluso: trasforma i riferimenti relativi ("lo scorso anno") in anni precisi,
+cioè un fatto inventato, e perde parole chiave e numeri. Large 4 e GLM sono pari, anche
+nel confronto domanda per domanda (9 vittorie a testa, 2 pareggi): li usiamo entrambi,
+per avere due stili diversi e più varietà. Assegnazione: id pari a GLM, id dispari a Large 4.
+Il ragionamento è al minimo (`reasoning_effort=low`; su Large 4 non si può spegnere).
+Lezione di metodo: il voto alla cieca non vede gli errori che richiedono di conoscere la
+query (es. «africano» → "legge africana" perde la parola cercata nel titolo); il controllo
+automatico delle ancore non vede la naturalezza. Servono tutti e due.
+Termini d'uso: GLM 5.3 ha una licenza aperta che non dice nulla sugli output. Su Mistral,
+prima di pubblicare il dataset, va letta la Usage Policy completa. Large 4 è in anteprima,
+quindi Mistral può usare i nostri prompt per addestrare i suoi modelli: va bene, sono dati pubblici.
+
+**D32 — Divisione del dataset, decisa al momento della generazione** (`scripts/genera_dataset.py`):
+- `test_template`: i template solo test (livello 1 di valutazione: tipi di domanda mai visti);
+- `test_valori`: esempi che contengono un deputato, un cognome o un provvedimento tenuto
+  da parte, con hash dell'entità < 15% (livello 2: valori mai visti);
+- `test_formulazione`: circa l'8% dei restanti (livello 3: domanda nuova su tipo e valori noti);
+- `train`: il resto; la validazione si ricava da qui.
+L'assegnazione dipende da un hash, non da un seed: è stabile anche se si rigenera.
+Ogni query gold viene eseguita sull'endpoint, e le domande che danno errore o risultato
+vuoto (salvo `vuoto_ammesso`) finiscono in `scarti.jsonl`. Fino a 70 domande per template,
+al massimo 8 con la stessa frase (date "oggi" diverse), 3 riformulazioni per domanda.

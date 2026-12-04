@@ -1,7 +1,7 @@
 """Client per i modelli "insegnanti" sull'API di Mistral, con registro delle spese e limite.
 
 Ogni chiamata registra token e costo stimato in data/spese.jsonl. Se la spesa totale
-supera il limite (default 11 $, sotto i 12,75 € di credito) le chiamate successive falliscono.
+supera il limite (default 12 €, sotto i 12,75 € di credito) le chiamate successive falliscono.
 La chiave API si legge da .env (MISTRAL_API_KEY) e non viene mai stampata.
 """
 import json
@@ -17,7 +17,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://api.mistral.ai/v1"
 REGISTRO = os.path.join(RADICE, "data", "spese.jsonl")
 PREZZI = os.path.join(RADICE, "data", "prezzi.yaml")
-LIMITE_DOLLARI = float(os.environ.get("QUORUM_LIMITE_SPESA", "11"))
+LIMITE_EURO = float(os.environ.get("QUORUM_LIMITE_SPESA", "12"))
 
 
 class LimiteSpesaSuperato(Exception):
@@ -61,8 +61,8 @@ def _prezzo(modello):
 
 def chiedi(modello, messaggi, json_mode=True, temperatura=0.8, scopo="", tentativi=4, max_token=None, ragionamento=None):
     """Una chiamata di chat. Restituisce il testo della risposta. Registra la spesa."""
-    if spesa_totale() >= LIMITE_DOLLARI:
-        raise LimiteSpesaSuperato(f"spesa {spesa_totale():.2f} $ ≥ limite {LIMITE_DOLLARI} $")
+    if spesa_totale() >= LIMITE_EURO:
+        raise LimiteSpesaSuperato(f"spesa {spesa_totale():.2f} € ≥ limite {LIMITE_EURO} €")
     p_in, p_out = _prezzo(modello)
     corpo = {"model": modello, "messages": messaggi, "temperature": temperatura}
     if max_token:

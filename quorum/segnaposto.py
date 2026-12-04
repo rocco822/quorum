@@ -443,7 +443,7 @@ COMMISSIONI = [
     ("Affari costituzionali", "AFFARI COSTITUZIONALI", "I"), ("Giustizia", "GIUSTIZIA", "II"),
     ("Esteri", "AFFARI ESTERI", "III"), ("Difesa", "DIFESA", "IV"), ("Bilancio", "BILANCIO", "V"),
     ("Finanze", "FINANZE", "VI"), ("Cultura", "CULTURA", "VII"), ("Ambiente", "AMBIENTE", "VIII"),
-    ("Trasporti", "TRASPORTI", "IX"), ("Attività produttive", "ATTIVITA' PRODUTTIVE", "X"),
+    ("Trasporti", "TRASPORTI", "IX"), ("Attività produttive", "ATTIVITA'", "X"),
     ("Lavoro", "LAVORO", "XI"), ("Affari sociali", "AFFARI SOCIALI", "XII"),
     ("Agricoltura", "AGRICOLTURA", "XIII"), ("Politiche dell'Unione europea", "POLITICHE DELL'UNIONE", "XIV"),
 ]
@@ -457,10 +457,12 @@ def commissione(rng, oggi=None):
 
 
 def carica_commissione(rng, oggi=None):
-    """Campi: valore (ocd:carica), testo (al plurale se sono più persone)."""
-    valore, testo = rng.choice([("PRESIDENTE", "il presidente"), ("VICEPRESIDENTE", "i vicepresidenti"),
-                                ("SEGRETARIO", "i segretari")])
-    return dict(valore=valore, testo=testo)
+    """Campi: valore (ocd:carica), testo (al plurale se sono più persone), chi, ruolo."""
+    valore, testo, chi, ruolo = rng.choice([("PRESIDENTE", "il presidente", "Chi è", "presidente"),
+                                            ("VICEPRESIDENTE", "i vicepresidenti", "Chi sono", "vicepresidente"),
+                                            ("SEGRETARIO", "i segretari", "Chi sono", "segretario")])
+    # chi: verbo accordato ("Chi è il presidente", "Chi sono i segretari"); ruolo: senza articolo
+    return dict(valore=valore, testo=testo, chi=chi, ruolo=ruolo)
 
 
 # ─────────────────────────────── atti ───────────────────────────────

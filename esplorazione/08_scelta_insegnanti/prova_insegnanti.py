@@ -1,9 +1,9 @@
 """Prova dei modelli insegnanti: stesse 50 domande, 5 riformulazioni per modello.
 
-    python scripts/prova_insegnanti.py genera     # chiama le API (costo stimato < 0,10 $)
-    python scripts/prova_insegnanti.py metriche   # solo calcolo, nessuna chiamata
+    python esplorazione/08_scelta_insegnanti/prova_insegnanti.py genera     # chiama le API (costo stimato < 0,10 €)
+    python esplorazione/08_scelta_insegnanti/prova_insegnanti.py metriche   # solo calcolo, nessuna chiamata
 
-Risultati in data/prova_insegnanti/: domande.jsonl, <modello>.jsonl.
+Risultati in risultati/: domande.jsonl, <modello>.jsonl.
 """
 import argparse
 import json
@@ -12,13 +12,13 @@ import random
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # radice della repo
 from quorum.insegnante import LimiteSpesaSuperato, spesa_totale  # noqa: E402
 from quorum.riformula import ancore, conserva, riformula_blocco, varieta  # noqa: E402
 from quorum.sparql import B, D, G, R, X, Y  # noqa: E402
 from quorum.template import carica, istanzia, tutti  # noqa: E402
 
-CARTELLA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "prova_insegnanti")
+CARTELLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "risultati")
 # nome breve → (modello API, temperatura, reasoning_effort)
 MODELLI = {
     "small4": ("mistral-small-latest", 0.8, "none"),
@@ -76,9 +76,9 @@ def genera(esempi, quali):
                         f.write(json.dumps({"id": e["id"], "riformulazioni": ris[e["id"]]}, ensure_ascii=False) + "\n")
             mancanti = [e["id"] for e in blocco if e["id"] not in ris]
             print(f"  blocco {i // BLOCCO + 1}: {len(blocco) - len(mancanti)}/{len(blocco)} ok  "
-                  f"{time.time() - t0:5.1f} s  {spesa_totale() - s0:.4f} $"
+                  f"{time.time() - t0:5.1f} s  {spesa_totale() - s0:.4f} €"
                   + (f"  {Y}mancano {mancanti}{X}" if mancanti else ""))
-    print(f"\nSpesa totale registrata: {G}{spesa_totale():.4f} ${X}")
+    print(f"\nSpesa totale registrata: {G}{spesa_totale():.4f} €{X}")
 
 
 def metriche(esempi):

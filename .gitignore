@@ -18,4 +18,8 @@ cache/
 
 # registro locale delle spese API
 data/spese.jsonl
-data/prezzi.yaml
+data/dataset/backup/
+
+# derivati da data/dataset/ con scripts/costruisci_dataset.py
+data/mlx/
+data/test/

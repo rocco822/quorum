@@ -3,7 +3,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # radice della repo
 from quorum.insegnante import REGISTRO, chiedi, spesa_totale  # noqa: E402
 
 msg = [{"role": "user", "content": 'Riformula in 2 modi: "Quanti deputati ha Fratelli d\'Italia?". '
@@ -17,4 +17,4 @@ for modello in sys.argv[1:]:
             print(f"{modello:22} effort={str(eff):5} out={ult['output']:4} tok  {r[:90]!r}")
         except Exception as e:
             print(f"{modello:22} effort={str(eff):5} ERRORE {str(e)[:120]}")
-print(f"Spesa registrata: {spesa_totale():.5f} $")
+print(f"Spesa registrata: {spesa_totale():.5f} €")

@@ -5,11 +5,12 @@ segnaposto:
   carica: {tipo: carica_commissione}
   comm: {tipo: commissione}
 domande:
-  - Chi è [[carica.testo]] [[comm.di]]?
-  - Chi sono [[carica.testo]] [[comm.di]]?
-  - Alla Camera, chi ricopre il ruolo di [[carica.testo]] [[comm.di]]?
+  - "[[carica.chi]] [[carica.testo]] [[comm.di]]?"
+  - Alla Camera, chi ricopre la carica di [[carica.ruolo]] [[comm.di]]?
+  - Chi fa [[carica.ruolo]] [[comm.di]] alla Camera?
 # ocd:ufficioParlamentare → ocd:rif_organo; l'organo si riconosce dall'etichetta ufficiale
-# ("V COMMISSIONE (BILANCIO, TESORO E PROGRAMMAZIONE)"). Cariche in corso a "oggi".
+# ("V COMMISSIONE (BILANCIO, TESORO E PROGRAMMAZIONE)"). Attenzione: la X ha due spazi
+# in "ATTIVITA'  PRODUTTIVE", quindi l'etichetta cercata è solo "COMMISSIONE (ATTIVITA'". Cariche in corso a "oggi".
 sparql: |
   SELECT DISTINCT (STR(?n) AS ?nome) (STR(?c) AS ?cognome) WHERE {
     ?u a ocd:ufficioParlamentare ;

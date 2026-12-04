@@ -1,0 +1,8 @@
+# Pipeline (Python 3.12, macOS con Apple Silicon per MLX)
+mlx-lm==0.32.2
+python-dotenv==1.2.4
+pyyaml
+
+# Solo per alcuni script in esplorazione/
+pandas
+SPARQLWrapper
