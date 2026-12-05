@@ -86,18 +86,16 @@ def grafico_curva(rie):
         return None
     passi = [p for p, _ in punti]
     fig, ax = plt.subplots(figsize=(8, 4.2))
+    # una sola serie: l'F1 qui coincide quasi con l'accuratezza e la coprirebbe (il titolo nomina la serie)
     ax.plot(passi, [v["esatte"] * 100 for _, v in punti], color=BLU, linewidth=2, marker="o", markersize=6,
-            markeredgecolor="white", markeredgewidth=1.5, label="risultato identico al gold")
-    ax.plot(passi, [v["f1"] * 100 for _, v in punti], color=ARANCIO, linewidth=2, marker="o", markersize=6,
-            markeredgecolor="white", markeredgewidth=1.5, label="F1 medio sulle righe")
+            markeredgecolor="white", markeredgewidth=1.5)
     for p, v in punti:
         ax.annotate(f"{v['esatte']:.0%}", (p, v["esatte"] * 100), textcoords="offset points", xytext=(0, -15),
                     ha="center", color=INK, fontsize=9)
     ax.set_ylim(0, 100)
     ax.set_xlabel("checkpoint (passo di training; 1 epoca ≈ 3.070 passi)")
-    ax.set_ylabel("% delle domande")
+    ax.set_ylabel("% risultato identico al gold")
     ax.set_title(f"Accuratezza in esecuzione sulla validazione ({punti[0][1]['n']} domande)", loc="left")
-    ax.legend(loc="lower right")
     return salva(fig, "curva_apprendimento.png")
 
 
