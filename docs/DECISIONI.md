@@ -194,3 +194,45 @@ L'assegnazione dipende da un hash, non da un seed: è stabile anche se si rigene
 Ogni query gold viene eseguita sull'endpoint, e le domande che danno errore o risultato
 vuoto (salvo `vuoto_ammesso`) finiscono in `scarti.jsonl`. Fino a 70 domande per template,
 al massimo 8 con la stessa frase (date "oggi" diverse), 3 riformulazioni per domanda.
+
+## Training
+
+**D33 — Training LoRA di Ministral 3 8B: configurazione e cosa è successo** (`configs/lora_8b.yaml`,
+log completo in `eval/lora_8b/training_log.txt`, grafico in `docs/grafici/loss.png`).
+- LoRA su **tutti i 34 strati** e su tutti i lineari (q, k, v, o, gate, up, down), rank 16,
+  α = 32 (`scale: 2`): 44,6 M parametri addestrabili, 0,525% del modello. I default di mlx-lm
+  (16 strati, `scale: 20`, lr 1e-5) sono sbagliati per noi: con `scale: 20` la loss esplodeva già sul 3B.
+- `mask_prompt: true`: la loss conta solo i token della query (in media 186 su 311 per esempio).
+- Adam, lr 1e-4, 50 passi di warmup, poi coseno fino a 1e-5; batch 4; **3.250 passi ≈ 1,06 epoche**
+  su 12.281 esempi. Circa 10,7 s a passo, ~70 token/s: **9 ore e 38 minuti** (02:19 → 11:57).
+- **`grad_checkpoint` è necessario.** Senza, le attivazioni di 34 strati × batch 4 × ~760 token
+  si aggiungono ai 17 GB dei pesi e si superano i 48 GB ("Insufficient Memory" al passo 6).
+  Con il checkpoint: ~20 GB in tutto.
+- **Tokenizer.** `mlx_lm.lora` da terminale carica il tokenizer di Ministral senza
+  `fix_mistral_regex=True`, mentre la valutazione lo carica corretto: training e valutazione
+  avrebbero tokenizzato lo stesso testo in modo diverso. `scripts/addestra.py` chiama mlx-lm
+  con il tokenizer corretto.
+- **Alimentazione.** Con l'alimentatore da 61 W il Mac consumava più di quanto riceveva
+  (batteria in scarica a ~0,7-1 A): sarebbe arrivata a zero prima della fine. Con quello
+  da 96 W nessun problema. Per training lunghi serve un alimentatore da almeno ~70 W.
+- **Loss.** Validazione: 1,44 → 0,054 (passo 250) → 0,035 (500), poi piatta tra 0,031 e 0,037
+  fino alla fine, senza risalite (nessun overfitting), con la train loss allo stesso livello.
+  Sui template visti la loss si satura in ~500 passi (~2.000 esempi); se i passi successivi
+  servono lo dice l'accuratezza in esecuzione dei checkpoint (`strumenti/curva.sh`), non la loss.
+- Il checkpoint si sceglie con l'accuratezza in esecuzione sulla **validazione**
+  (`data/test/valid_esecuzione.jsonl`, 173 domande), mai sul test.
+
+## Estensioni future
+
+**D34 — RAG e validatore: dopo il fine-tuning, come versioni successive.** Spunto: Emonet et al.,
+*LLM-based SPARQL Query Generation from Natural Language over Federated Knowledge Graphs*
+(ISWC 2024, arXiv 2410.06062). Senza fine-tuning, recuperano esempi domanda/query e lo schema
+(ShEx dalle descrizioni VoID) e validano la query contro lo schema, rimandando gli errori al modello.
+Con gpt-4o funziona (34/39), con Llama 3.1 8B no (3/39): è proprio lo spazio del nostro progetto,
+un modello piccolo e locale. Da provare dopo:
+1. **Baseline "8B + RAG di esempi"**: i k esempi di training più simili alla domanda (BM25 o
+   embedding) al posto dei 3 fissi. Risponde a "il fine-tuning serve, o bastava recuperare gli esempi?".
+2. **Validatore**: proprietà e classi OCD esistenti, query eseguibile; se no, si rimanda l'errore
+   al modello e si riprova. Utile soprattutto sui template mai visti.
+3. **RAG sulle entità**: trovare il provvedimento giusto quando l'utente non usa la parola
+   esatta del titolo (SQLite FTS5, `html.unescape` sui titoli: è la fase 2 di D12 e D20).

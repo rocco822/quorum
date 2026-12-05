@@ -1,0 +1,501 @@
+===== 00:20:14  attendo la fine di genera_dataset.py (base e riformula) =====
+
+===== 02:17:19  completo la fase base (riprende se qualcosa è rimasto a metà) =====
+
+[4/75] T04 — Quali gruppi parlamentari ci sono  (24 già fatti)
+
+
+[13/75] T13 — Laureati e non laureati alla Camera  (24 già fatti)
+
+
+[15/75] T15 — Eletti con un sistema elettorale, per lista  (12 già fatti)
+
+
+[24/75] T24 — Com'è andata l'ultima votazione finale  (24 già fatti)
+
+
+[26/75] T26 — Quali deputati hanno cambiato gruppo  (24 già fatti)
+
+
+[28/75] T28 — Com'è composto il gruppo Misto  (24 già fatti)
+
+
+[29/75] T29 — Deputati in carica che erano già deputati nella legislatura precedente  (24 già fatti)
+
+
+[33/75] T36 — Quanti deputati in tutta la legislatura (subentri compresi)  (24 già fatti)
+
+
+[35/75] T38 — Chi ha lasciato la Camera e perché  (24 già fatti)
+
+
+[52/75] T55 — Quali deputati fanno parte del governo  (24 già fatti)
+
+
+[67/75] T70 — Quanti deputati sono alla prima legislatura  (24 già fatti)
+
+
+[75/75] T82 — Quali deputati sono subentrati durante la legislatura  (24 già fatti)
+
+
+Domande base: 4452  (scartate 29: vuoto 28, errore 1)
+  test_formulazione    329
+  test_template        374
+  test_valori          340
+  train               3409
+  template con meno di 20 domande: T15 (12)
+Riformulate: 4449/4452  glm53 2226  large4 2223
+Spesa API registrata: 3.28 €
+
+===== 02:17:19  tolgo le domande vecchie di T16 =====
+base: -70  scarti: -6  riformulazioni: -70
+Fatto. Copia di sicurezza in /Users/roccopanizzi/local/progetti/quorum/data/dataset/backup/20261205-021719
+
+===== 02:17:19  rigenero T16 =====
+
+[1/1] T16 — Chi ricopre una carica in una commissione  (0 già fatti)
+    1 validi    0 scartati  0 query nuove,   0.0 min    2 validi    0 scartati  0 query nuove,   0.0 min    3 validi    0 scartati  0 query nuove,   0.0 min    4 validi    0 scartati  0 query nuove,   0.0 min    5 validi    0 scartati  1 query nuove,   0.0 min    6 validi    0 scartati  1 query nuove,   0.0 min    7 validi    0 scartati  1 query nuove,   0.0 min    8 validi    0 scartati  1 query nuove,   0.0 min    9 validi    0 scartati  1 query nuove,   0.0 min   10 validi    0 scartati  1 query nuove,   0.0 min   11 validi    0 scartati  1 query nuove,   0.0 min   12 validi    0 scartati  1 query nuove,   0.0 min   13 validi    0 scartati  1 query nuove,   0.0 min   14 validi    0 scartati  2 query nuove,   0.1 min   15 validi    0 scartati  2 query nuove,   0.1 min   16 validi    0 scartati  2 query nuove,   0.1 min   17 validi    0 scartati  2 query nuove,   0.1 min   18 validi    0 scartati  2 query nuove,   0.1 min   19 validi    0 scartati  2 query nuove,   0.1 min   20 validi    0 scartati  2 query nuove,   0.1 min   21 validi    0 scartati  2 query nuove,   0.1 min   22 validi    0 scartati  2 query nuove,   0.1 min   23 validi    0 scartati  2 query nuove,   0.1 min   24 validi    0 scartati  2 query nuove,   0.1 min   25 validi    0 scartati  3 query nuove,   0.1 min   26 validi    0 scartati  3 query nuove,   0.1 min   27 validi    0 scartati  3 query nuove,   0.1 min   28 validi    0 scartati  3 query nuove,   0.1 min   29 validi    0 scartati  3 query nuove,   0.1 min   30 validi    0 scartati  3 query nuove,   0.1 min   31 validi    0 scartati  3 query nuove,   0.1 min   32 validi    0 scartati  3 query nuove,   0.1 min   33 validi    0 scartati  3 query nuove,   0.1 min   34 validi    0 scartati  3 query nuove,   0.1 min   35 validi    0 scartati  3 query nuove,   0.1 min   36 validi    0 scartati  3 query nuove,   0.1 min   37 validi    0 scartati  3 query nuove,   0.1 min   38 validi    0 scartati  3 query nuove,   0.1 min   39 validi    0 scartati  3 query nuove,   0.1 min   40 validi    0 scartati  3 query nuove,   0.1 min   41 validi    0 scartati  3 query nuove,   0.1 min   42 validi    0 scartati  3 query nuove,   0.1 min   43 validi    0 scartati  3 query nuove,   0.1 min   44 validi    0 scartati  3 query nuove,   0.1 min   45 validi    0 scartati  3 query nuove,   0.1 min   46 validi    0 scartati  3 query nuove,   0.1 min   47 validi    0 scartati  3 query nuove,   0.1 min   48 validi    0 scartati  3 query nuove,   0.1 min   49 validi    0 scartati  3 query nuove,   0.1 min   50 validi    0 scartati  3 query nuove,   0.1 min   51 validi    0 scartati  3 query nuove,   0.1 min   52 validi    0 scartati  3 query nuove,   0.1 min   53 validi    0 scartati  3 query nuove,   0.1 min   54 validi    0 scartati  3 query nuove,   0.1 min   55 validi    0 scartati  3 query nuove,   0.1 min   56 validi    0 scartati  3 query nuove,   0.1 min   57 validi    0 scartati  3 query nuove,   0.1 min   58 validi    0 scartati  3 query nuove,   0.1 min   59 validi    0 scartati  3 query nuove,   0.1 min   60 validi    0 scartati  3 query nuove,   0.1 min   61 validi    0 scartati  3 query nuove,   0.1 min   62 validi    0 scartati  3 query nuove,   0.1 min   63 validi    0 scartati  3 query nuove,   0.1 min   64 validi    0 scartati  3 query nuove,   0.1 min   65 validi    0 scartati  3 query nuove,   0.1 min   66 validi    0 scartati  3 query nuove,   0.1 min   67 validi    0 scartati  4 query nuove,   0.1 min   68 validi    0 scartati  4 query nuove,   0.1 min   69 validi    0 scartati  4 query nuove,   0.1 min   70 validi    0 scartati  4 query nuove,   0.1 min
+
+Domande base: 4452  (scartate 23: vuoto 22, errore 1)
+  test_formulazione    328
+  test_template        374
+  test_valori          340
+  train               3410
+  template con meno di 20 domande: T15 (12)
+Riformulate: 4379/4452  glm53 2191  large4 2188
+Spesa API registrata: 3.28 €
+
+===== 02:17:26  riformulo tutto quello che manca =====
+
+glm53 (zai-glm-5-3): 35 domande, 4 blocchi
+    1/4  10/10 ok    2.2 s  0.0036 €  totale 3.28 €
+    2/4  10/10 ok    2.5 s  0.0036 €  totale 3.29 €
+    3/4  10/10 ok    2.6 s  0.0036 €  totale 3.29 €
+    4/4  5/5 ok    1.6 s  0.0023 €  totale 3.29 €
+
+large4 (mistral-large-4): 38 domande, 4 blocchi
+    1/4  10/10 ok   34.1 s  0.0124 €  totale 3.31 €
+    2/4  10/10 ok   35.4 s  0.0137 €  totale 3.32 €
+    3/4  10/10 ok   26.2 s  0.0091 €  totale 3.33 €
+    4/4  8/8 ok   23.7 s  0.0084 €  totale 3.34 €
+
+Domande base: 4452  (scartate 23: vuoto 22, errore 1)
+  test_formulazione    328
+  test_template        374
+  test_valori          340
+  train               3410
+  template con meno di 20 domande: T15 (12)
+Riformulate: 4452/4452  glm53 2226  large4 2226
+Spesa API registrata: 3.34 €
+
+===== 02:19:34  secondo giro per i blocchi falliti =====
+
+glm53 (zai-glm-5-3): 0 domande, 0 blocchi
+
+large4 (mistral-large-4): 0 domande, 0 blocchi
+
+Domande base: 4452  (scartate 23: vuoto 22, errore 1)
+  test_formulazione    328
+  test_template        374
+  test_valori          340
+  train               3410
+  template con meno di 20 domande: T15 (12)
+Riformulate: 4452/4452  glm53 2226  large4 2226
+Spesa API registrata: 3.34 €
+
+===== 02:19:34  stato finale del dataset =====
+
+Domande base: 4452  (scartate 23: vuoto 22, errore 1)
+  test_formulazione    328
+  test_template        374
+  test_valori          340
+  train               3410
+  template con meno di 20 domande: T15 (12)
+Riformulate: 4452/4452  glm53 2226  large4 2226
+Spesa API registrata: 3.34 €
+
+===== 02:19:34  costruisco train, valid e test =====
+Riformulazioni (filtro ancore):
+  glm53    tenute  6260  scartate  315 (4.8%)
+  large4   tenute  6225  scartate  345 (5.3%)
+
+File
+  data/mlx/train.jsonl   12281 esempi
+  data/mlx/valid.jsonl     651 esempi
+  data/test/test_template.jsonl     374 esempi
+  data/test/test_valori.jsonl     340 esempi
+  data/test/test_formulazione.jsonl     328 esempi
+
+Stima: ~3.6 M token per epoca di training (≈ 3,2 caratteri per token)
+Fatto.
+
+===== 02:19:37  training LoRA 8B (1 epoca, 3.250 passi) =====
+Loading configuration file configs/lora_8b.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           /Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16                               │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         data/mlx                                                                                          │
+│    optimizer       adam · lr 1.0e-04                                                                                 │
+│    batch · iters   4 · 3,250                                                                                         │
+│    max seq         1,024                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.525% (44.564M/8489.554M)
+  iter   train_loss     tok/s     tokens
+     1    val 1.436    87.84s
+    10    1.032 ▼       66      7.8k
+    20    0.405 ▼       69     16.4k
+    30    0.257 ▼       73     23.2k
+    40    0.213 ▼       77     30.8k
+    50    0.176 ▼       74     38.9k
+    60    0.176 ▼       68     47.3k
+    70    0.153 ▼       72     54.0k
+    80    0.135 ▼       74     62.3k
+    90    0.163 ▲       69     69.3k
+   100    0.118 ▼       68     76.5k
+   110    0.133 ▲       76     83.8k
+   120    0.090 ▼       70     90.7k
+   130    0.091 ▲       77     98.3k
+   140    0.088 ▼       79    105.7k
+   150    0.072 ▼       68    113.4k
+   160    0.072 ▼       74    120.5k
+   170    0.080 ▲       71    127.6k
+   180    0.062 ▼       73    134.4k
+   190    0.060 ▼       69    142.7k
+   200    0.066 ▲       70    149.4k
+   210    0.049 ▼       72    157.2k
+   220    0.063 ▲       71    164.4k
+   230    0.055 ▼       68    172.1k
+   240    0.053 ▼       71    179.6k
+   250    val 0.054    95.17s
+   250    0.052 ▼       66    187.1k
+  save  0000250_adapters.safetensors
+   260    0.044 ▼       71    195.0k
+   270    0.047 ▲       73    202.2k
+   280    0.049 ▲       72    210.3k
+   290    0.044 ▼       75    218.5k
+   300    0.048 ▲       71    225.4k
+   310    0.043 ▼       71    232.4k
+   320    0.043 ▲       71    240.8k
+   330    0.046 ▲       64    248.1k
+   340    0.048 ▲       69    255.0k
+   350    0.044 ▼       67    262.0k
+   360    0.049 ▲       72    268.7k
+   370    0.042 ▼       73    276.4k
+   380    0.043 ▲       70    284.0k
+   390    0.045 ▲       71    291.2k
+   400    0.041 ▼       74    299.4k
+   410    0.037 ▼       68    306.9k
+   420    0.041 ▲       76    314.2k
+   430    0.040 ▼       69    321.3k
+   440    0.038 ▼       72    329.0k
+   450    0.037 ▼       68    337.0k
+   460    0.040 ▲       74    344.2k
+   470    0.045 ▲       69    350.9k
+   480    0.036 ▼       73    358.4k
+   490    0.041 ▲       70    365.5k
+   500    val 0.035    97.85s
+   500    0.041 ▼       76    372.9k
+  save  0000500_adapters.safetensors
+   510    0.039 ▼       69    380.4k
+   520    0.049 ▲       62    386.0k
+   530    0.037 ▼       70    394.1k
+   540    0.034 ▼       71    402.4k
+   550    0.040 ▲       70    409.2k
+   560    0.034 ▼       71    417.1k
+   570    0.037 ▲       76    424.2k
+   580    0.036 ▼       69    431.8k
+   590    0.037 ▲       71    438.8k
+   600    0.039 ▲       72    446.5k
+   610    0.037 ▼       72    453.9k
+   620    0.041 ▲       72    460.6k
+   630    0.034 ▼       71    468.5k
+   640    0.043 ▲       72    475.5k
+   650    0.045 ▲       72    482.6k
+   660    0.045 ▼       76    490.4k
+   670    0.042 ▼       68    497.2k
+   680    0.035 ▼       77    505.3k
+   690    0.034 ▼       74    513.2k
+   700    0.041 ▲       69    519.9k
+   710    0.043 ▲       70    526.6k
+   720    0.036 ▼       67    534.4k
+   730    0.038 ▲       64    541.7k
+   740    0.037 ▼       71    548.9k
+   750    val 0.037    92.56s
+   750    0.034 ▼       68    556.4k
+  save  0000750_adapters.safetensors
+   760    0.036 ▲       70    563.8k
+   770    0.035 ▼       68    571.8k
+   780    0.037 ▲       72    578.7k
+   790    0.034 ▼       74    585.9k
+   800    0.038 ▲       70    592.3k
+   810    0.036 ▼       70    599.6k
+   820    0.037 ▲       75    606.5k
+   830    0.041 ▲       78    613.8k
+   840    0.035 ▼       71    621.4k
+   850    0.036 ▲       68    629.1k
+   860    0.036 ▼       71    636.1k
+   870    0.036 ▲       71    643.4k
+   880    0.034 ▼       75    651.0k
+   890    0.039 ▲       71    657.6k
+   900    0.033 ▼       73    665.5k
+   910    0.039 ▲       71    671.7k
+   920    0.036 ▼       73    679.2k
+   930    0.039 ▲       72    686.1k
+   940    0.036 ▼       73    694.0k
+   950    0.036 ▼       68    702.0k
+   960    0.041 ▲       69    708.9k
+   970    0.036 ▼       70    716.3k
+   980    0.038 ▲       69    724.0k
+   990    0.038 ▲       72    731.0k
+  1000    val 0.037    93.22s
+  1000    0.041 ▲       70    738.0k
+  save  0001000_adapters.safetensors
+  1010    0.044 ▲       68    744.3k
+  1020    0.037 ▼       70    752.1k
+  1030    0.036 ▼       71    759.5k
+  1040    0.034 ▼       70    767.3k
+  1050    0.036 ▲       67    774.5k
+  1060    0.036 ▲       69    781.4k
+  1070    0.036 ▼       69    788.4k
+  1080    0.038 ▲       73    796.1k
+  1090    0.033 ▼       77    803.8k
+  1100    0.038 ▲       69    810.8k
+  1110    0.038 ▲       71    818.7k
+  1120    0.037 ▼       65    826.1k
+  1130    0.036 ▼       69    833.2k
+  1140    0.040 ▲       70    839.7k
+  1150    0.033 ▼       76    847.3k
+  1160    0.037 ▲       71    854.5k
+  1170    0.038 ▲       72    861.8k
+  1180    0.039 ▲       68    868.4k
+  1190    0.033 ▼       70    876.0k
+  1200    0.039 ▲       70    882.4k
+  1210    0.035 ▼       71    889.6k
+  1220    0.041 ▲       73    896.5k
+  1230    0.037 ▼       71    904.1k
+  1240    0.036 ▼       72    911.1k
+  1250    val 0.035    94.62s
+  1250    0.036 ▼       71    918.4k
+  save  0001250_adapters.safetensors
+  1260    0.038 ▲       69    925.1k
+  1270    0.038 ▼       71    931.6k
+  1280    0.030 ▼       69    940.2k
+  1290    0.032 ▲       70    948.0k
+  1300    0.042 ▲       67    954.9k
+  1310    0.030 ▼       70    963.6k
+  1320    0.037 ▲       67    970.7k
+  1330    0.038 ▲       67    977.1k
+  1340    0.038 ▲       64    983.8k
+  1350    0.034 ▼       70    991.4k
+  1360    0.038 ▲       69    997.9k
+  1370    0.031 ▼       69    1005.9k
+  1380    0.036 ▲       66    1012.8k
+  1390    0.035 ▼       72    1020.2k
+  1400    0.034 ▼       68    1027.9k
+  1410    0.038 ▲       71    1034.7k
+  1420    0.036 ▼       65    1041.8k
+  1430    0.033 ▼       75    1049.1k
+  1440    0.035 ▲       74    1056.0k
+  1450    0.033 ▼       75    1063.7k
+  1460    0.036 ▲       73    1070.7k
+  1470    0.038 ▲       70    1077.2k
+  1480    0.033 ▼       76    1084.9k
+  1490    0.033 ▲       66    1092.3k
+  1500    val 0.034    95.94s
+  1500    0.040 ▲       68    1098.4k
+  save  0001500_adapters.safetensors
+  1510    0.037 ▼       72    1105.1k
+  1520    0.037 ▲       70    1111.6k
+  1530    0.036 ▼       69    1119.1k
+  1540    0.036 ▲       73    1126.1k
+  1550    0.033 ▼       73    1133.7k
+  1560    0.036 ▲       71    1140.4k
+  1570    0.033 ▼       75    1147.6k
+  1580    0.032 ▼       75    1156.0k
+  1590    0.036 ▲       76    1163.3k
+  1600    0.035 ▼       73    1170.5k
+  1610    0.033 ▼       75    1177.8k
+  1620    0.036 ▲       73    1185.0k
+  1630    0.036 ▲       71    1191.7k
+  1640    0.034 ▼       73    1199.1k
+  1650    0.034 ▼       73    1206.3k
+  1660    0.033 ▼       76    1213.7k
+  1670    0.033 ▲       69    1221.2k
+  1680    0.038 ▲       74    1228.2k
+  1690    0.035 ▼       72    1235.2k
+  1700    0.037 ▲       72    1241.7k
+  1710    0.032 ▼       74    1249.3k
+  1720    0.037 ▲       67    1256.0k
+  1730    0.032 ▼       72    1264.0k
+  1740    0.034 ▲       73    1271.2k
+  1750    val 0.033    95.62s
+  1750    0.034 ▲       73    1278.6k
+  save  0001750_adapters.safetensors
+  1760    0.035 ▲       67    1285.8k
+  1770    0.035 ▲       70    1293.2k
+  1780    0.034 ▼       73    1300.4k
+  1790    0.036 ▲       69    1307.5k
+  1800    0.038 ▲       67    1314.0k
+  1810    0.039 ▲       70    1320.5k
+  1820    0.031 ▼       72    1328.6k
+  1830    0.034 ▲       74    1335.7k
+  1840    0.033 ▼       77    1343.0k
+  1850    0.034 ▲       73    1350.1k
+  1860    0.036 ▲       73    1357.0k
+  1870    0.036 ▲       70    1364.0k
+  1880    0.033 ▼       71    1371.7k
+  1890    0.034 ▲       76    1379.1k
+  1900    0.036 ▲       70    1386.0k
+  1910    0.034 ▼       74    1393.2k
+  1920    0.037 ▲       71    1399.9k
+  1930    0.034 ▼       75    1407.1k
+  1940    0.034 ▼       73    1414.3k
+  1950    0.034 ▲       68    1421.4k
+  1960    0.035 ▲       70    1428.3k
+  1970    0.039 ▲       73    1435.0k
+  1980    0.033 ▼       72    1442.5k
+  1990    0.037 ▲       73    1449.5k
+  2000    val 0.034    92.85s
+  2000    0.032 ▼       74    1457.2k
+  save  0002000_adapters.safetensors
+  2010    0.038 ▲       72    1464.6k
+  2020    0.035 ▼       73    1471.7k
+  2030    0.033 ▼       77    1479.3k
+  2040    0.031 ▼       74    1487.1k
+  2050    0.035 ▲       66    1494.2k
+  2060    0.032 ▼       73    1502.0k
+  2070    0.036 ▲       70    1508.8k
+  2080    0.037 ▲       66    1516.4k
+  2090    0.036 ▼       73    1523.3k
+  2100    0.034 ▼       67    1530.8k
+  2110    0.036 ▲       70    1537.8k
+  2120    0.031 ▼       72    1545.7k
+  2130    0.033 ▲       71    1553.2k
+  2140    0.037 ▲       72    1559.9k
+  2150    0.033 ▼       73    1567.3k
+  2160    0.033 ▲       70    1574.7k
+  2170    0.031 ▼       71    1582.5k
+  2180    0.034 ▲       76    1589.7k
+  2190    0.036 ▲       67    1596.8k
+  2200    0.033 ▼       75    1604.1k
+  2210    0.034 ▲       68    1611.4k
+  2220    0.033 ▼       69    1618.9k
+  2230    0.036 ▲       69    1626.0k
+  2240    0.031 ▼       72    1633.8k
+  2250    val 0.034    91.63s
+  2250    0.035 ▲       70    1640.8k
+  save  0002250_adapters.safetensors
+  2260    0.031 ▼       73    1648.6k
+  2270    0.032 ▲       73    1656.3k
+  2280    0.032 ▲       74    1664.0k
+  2290    0.028 ▼       73    1672.7k
+  2300    0.033 ▲       63    1680.4k
+  2310    0.037 ▲       67    1686.9k
+  2320    0.032 ▼       70    1694.6k
+  2330    0.035 ▲       72    1701.6k
+  2340    0.034 ▼       74    1708.6k
+  2350    0.035 ▲       68    1715.6k
+  2360    0.036 ▲       70    1722.7k
+  2370    0.035 ▼       70    1729.9k
+  2380    0.036 ▲       67    1737.1k
+  2390    0.033 ▼       74    1744.5k
+  2400    0.032 ▼       76    1752.0k
+  2410    0.035 ▲       77    1759.1k
+  2420    0.037 ▲       71    1766.0k
+  2430    0.034 ▼       70    1773.6k
+  2440    0.033 ▼       74    1781.0k
+  2450    0.035 ▲       68    1788.5k
+  2460    0.034 ▼       65    1795.9k
+  2470    0.034 ▲       78    1803.3k
+  2480    0.036 ▲       77    1810.2k
+  2490    0.037 ▲       68    1817.3k
+  2500    val 0.034    96.84s
+  2500    0.034 ▼       70    1824.6k
+  save  0002500_adapters.safetensors
+  2510    0.034 ▼       70    1832.0k
+  2520    0.029 ▼       72    1840.3k
+  2530    0.035 ▲       72    1847.3k
+  2540    0.030 ▼       70    1855.7k
+  2550    0.033 ▲       76    1863.0k
+  2560    0.037 ▲       75    1869.9k
+  2570    0.034 ▼       69    1877.1k
+  2580    0.033 ▼       75    1884.6k
+  2590    0.034 ▲       72    1892.0k
+  2600    0.036 ▲       64    1898.9k
+  2610    0.035 ▼       72    1906.0k
+  2620    0.034 ▼       71    1913.0k
+  2630    0.037 ▲       70    1919.7k
+  2640    0.035 ▼       72    1926.5k
+  2650    0.033 ▼       75    1933.8k
+  2660    0.034 ▲       63    1941.3k
+  2670    0.035 ▲       70    1948.4k
+  2680    0.037 ▲       73    1955.1k
+  2690    0.031 ▼       69    1963.0k
+  2700    0.038 ▲       74    1969.9k
+  2710    0.037 ▼       70    1976.7k
+  2720    0.034 ▼       72    1983.9k
+  2730    0.037 ▲       67    1991.4k
+  2740    0.035 ▼       76    1998.5k
+  2750    val 0.034    99.68s
+  2750    0.035 ▼       70    2005.9k
+  save  0002750_adapters.safetensors
+  2760    0.030 ▼       71    2014.1k
+  2770    0.035 ▲       72    2021.0k
+  2780    0.038 ▲       62    2028.1k
+  2790    0.037 ▼       68    2034.6k
+  2800    0.033 ▼       70    2042.2k
+  2810    0.033 ▲       73    2050.0k
+  2820    0.035 ▲       66    2057.0k
+  2830    0.034 ▼       68    2064.6k
+  2840    0.031 ▼       70    2073.0k
+  2850    0.035 ▲       72    2079.9k
+  2860    0.034 ▼       77    2087.5k
+  2870    0.036 ▲       69    2094.8k
+  2880    0.035 ▼       71    2102.1k
+  2890    0.034 ▼       74    2109.3k
+  2900    0.036 ▲       70    2116.1k
+  2910    0.030 ▼       70    2124.5k
+  2920    0.034 ▲       74    2131.7k
+  2930    0.037 ▲       75    2138.5k
+  2940    0.036 ▼       71    2145.3k
+  2950    0.036 ▲       70    2153.3k
+  2960    0.033 ▼       78    2160.6k
+  2970    0.031 ▼       74    2168.8k
+  2980    0.033 ▲       73    2176.0k
+  2990    0.034 ▲       68    2183.4k
+  3000    val 0.031    102.28s
+  3000    0.036 ▲       73    2190.5k
+  save  0003000_adapters.safetensors
+  3010    0.035 ▼       71    2197.4k
+  3020    0.039 ▲       73    2203.8k
+  3030    0.037 ▼       71    2210.4k
+  3040    0.035 ▼       73    2217.5k
+  3050    0.035 ▼       70    2224.6k
+  3060    0.035 ▲       70    2231.5k
+  3070    0.038 ▲       69    2238.2k
+  3080    0.032 ▼       67    2245.8k
+  3090    0.034 ▲       75    2253.0k
+  3100    0.032 ▼       74    2260.8k
+  3110    0.036 ▲       66    2267.9k
+  3120    0.036 ▲       71    2274.5k
+  3130    0.034 ▼       76    2281.6k
+  3140    0.030 ▼       70    2290.1k
+  3150    0.031 ▲       72    2297.8k
+  3160    0.033 ▲       75    2305.6k
+  3170    0.033 ▲       77    2313.0k
+  3180    0.034 ▲       75    2320.1k
+  3190    0.035 ▲       70    2327.2k
+  3200    0.033 ▼       73    2334.8k
+  3210    0.037 ▲       71    2341.4k
+  3220    0.034 ▼       75    2348.5k
+  3230    0.036 ▲       67    2355.4k
+  3240    0.033 ▼       73    2363.0k
+  3250    val 0.033    97.25s
+  3250    0.033 ▲       67    2370.5k
+  save  0003250_adapters.safetensors
+train ██████████████████████████████ 100% · 3,250/3,250
+
+===== 11:57:47  TUTTO FATTO =====

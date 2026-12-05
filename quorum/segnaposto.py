@@ -119,10 +119,10 @@ def _carica_gruppi():
   BIND(STR(?s) AS ?sigla)
 }} GROUP BY ?sigla ?g"""
         _, righe, _ = esegui_con_cache(q)
-        alias = yaml.safe_load(open(os.path.join(RADICE, "data", "alias_gruppi.yaml"), encoding="utf-8"))
+        alias = yaml.safe_load(open(os.path.join(RADICE, "configs", "alias_gruppi.yaml"), encoding="utf-8"))
         mancanti = {r[0] for r in righe} - set(alias)
         if mancanti:
-            raise ValueError(f"gruppi senza alias in data/alias_gruppi.yaml: {mancanti}")
+            raise ValueError(f"gruppi senza alias in configs/alias_gruppi.yaml: {mancanti}")
         _GRUPPI = [dict(sigla=s, uri=g, alias=alias[s], inizio=i, fine=f) for s, g, i, f in righe]
     return _GRUPPI
 

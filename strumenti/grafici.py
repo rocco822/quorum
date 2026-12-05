@@ -32,12 +32,15 @@ plt.rcParams.update({
 
 def leggi_loss():
     """Righe della tabella di mlx-lm nei log: '  250    val 0.054  95.17s' e '  250    0.052 ▼  66  187.1k'."""
-    log = sorted(glob.glob(os.path.join(RADICE, "logs", "notte-*.log")) + glob.glob(os.path.join(RADICE, "logs", "training.log")),
-                 key=os.path.getmtime)
+    # il log salvato in eval/lora_8b/ è versionato; quelli in logs/ no (*.log è in .gitignore)
+    salvato = os.path.join(RADICE, "eval", "lora_8b", "training_log.txt")
+    log = [salvato] if os.path.exists(salvato) else sorted(
+        glob.glob(os.path.join(RADICE, "logs", "notte-*.log")) + glob.glob(os.path.join(RADICE, "logs", "training.log")),
+        key=os.path.getmtime)
     train, val = {}, {}
     for p in log:
         testo = open(p, encoding="utf-8", errors="replace").read().replace("\r", "\n")
-        if "training LoRA" not in testo and not p.endswith("training.log"):
+        if "training LoRA" not in testo and not p.endswith(("training.log", "training_log.txt")):
             continue
         testo = testo.split("training LoRA")[-1]
         for m in re.finditer(r"^ +(\d+) +val ([0-9.]+)", testo, re.M):

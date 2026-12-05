@@ -57,7 +57,8 @@ mostra a che punto sono.
 | `templates/` | i 75 template di domanda (frasi + query gold con segnaposto) |
 | `scripts/` | i passi della pipeline |
 | `strumenti/` | utilità: query SPARQL da terminale, download dei modelli, modelli e spesa API, rimozione di un template dal dataset |
-| `data/` | `alias_gruppi.yaml`, `prezzi.yaml`; `dataset/` (generato), `mlx/` e `test/` (derivati) |
+| `configs/` | `lora_8b.yaml` (training), `alias_gruppi.yaml` (nomi d'uso dei gruppi), `prezzi.yaml` (prezzi API, €) |
+| `data/` | `dataset/` (generato), `mlx/` e `test/` (derivati da `dataset/`) |
 | `docs/` | `DECISIONI.md` (tutte le scelte, numerate), `TIPI_DOMANDA.md`, `DIFFICOLTA.md` |
 | `esplorazione/` | il lavoro preliminare: schema dei dati, prima prova LoRA, scelta degli insegnanti |
 | `eval/` | risultati delle valutazioni |

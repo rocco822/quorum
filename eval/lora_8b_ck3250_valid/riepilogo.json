@@ -1,0 +1,21 @@
+{
+  "nome": "lora_8b_ck3250_valid",
+  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "adapter": "/Users/roccopanizzi/local/progetti/quorum/eval/_checkpoint/lora_8b_3250",
+  "checkpoint": 3250,
+  "shot": 0,
+  "risultati": {
+    "valid_esecuzione": {
+      "n": 173,
+      "esatte": 0.9942196531791907,
+      "f1": 0.9942196531791907,
+      "eseguibili": 1.0
+    },
+    "totale": {
+      "n": 173,
+      "esatte": 0.9942196531791907,
+      "f1": 0.9942196531791907,
+      "eseguibili": 1.0
+    }
+  }
+}

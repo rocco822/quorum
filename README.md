@@ -79,7 +79,8 @@ The code, comments and docs are in Italian, like the task itself.
 | `templates/` | the 75 question templates (phrasings + gold query with placeholders) |
 | `scripts/` | the pipeline steps |
 | `strumenti/` | utilities: SPARQL from the terminal, model download, API models and spending, removing a template from the dataset |
-| `data/` | `alias_gruppi.yaml` (group nicknames), `prezzi.yaml` (API prices); `dataset/` (generated), `mlx/` and `test/` (derived) |
+| `configs/` | `lora_8b.yaml` (training), `alias_gruppi.yaml` (group nicknames), `prezzi.yaml` (API prices, €) |
+| `data/` | `dataset/` (generated), `mlx/` and `test/` (derived from `dataset/`) |
 | `docs/` | `DECISIONI.md` (every design decision, numbered), `TIPI_DOMANDA.md` (question types), `DIFFICOLTA.md` (data pitfalls) |
 | `esplorazione/` | preliminary work: data schema, first LoRA smoke test, choice of teacher models |
 | `eval/` | evaluation results |

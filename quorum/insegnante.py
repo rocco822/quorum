@@ -16,7 +16,7 @@ from dotenv import dotenv_values
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://api.mistral.ai/v1"
 REGISTRO = os.path.join(RADICE, "data", "spese.jsonl")
-PREZZI = os.path.join(RADICE, "data", "prezzi.yaml")
+PREZZI = os.path.join(RADICE, "configs", "prezzi.yaml")
 LIMITE_EURO = float(os.environ.get("QUORUM_LIMITE_SPESA", "12"))
 
 
@@ -56,7 +56,7 @@ def _prezzo(modello):
     for prefisso, p in prezzi.items():
         if modello.startswith(prefisso):
             return p["input"], p["output"]
-    raise ValueError(f"prezzo sconosciuto per {modello}: aggiungilo in data/prezzi.yaml")
+    raise ValueError(f"prezzo sconosciuto per {modello}: aggiungilo in configs/prezzi.yaml")
 
 
 def chiedi(modello, messaggi, json_mode=True, temperatura=0.8, scopo="", tentativi=4, max_token=None, ragionamento=None):

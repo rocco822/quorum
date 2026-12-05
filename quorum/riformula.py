@@ -64,7 +64,7 @@ _ALIAS = None
 def _nuclei_gruppo(sigla):
     global _ALIAS
     if _ALIAS is None:
-        _ALIAS = yaml.safe_load(open(os.path.join(RADICE, "data", "alias_gruppi.yaml"), encoding="utf-8"))
+        _ALIAS = yaml.safe_load(open(os.path.join(RADICE, "configs", "alias_gruppi.yaml"), encoding="utf-8"))
     nuclei = {norm(sigla)}
     for a in _ALIAS[sigla]:
         a = norm(a)
