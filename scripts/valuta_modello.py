@@ -4,6 +4,7 @@
     python scripts/valuta_modello.py --nome baseline_8b_3shot --shot 3
     python scripts/valuta_modello.py --nome lora_8b --adapter adapters/8b      # dopo il training
     python scripts/valuta_modello.py --nome prova -n 10 --livelli test_valori  # prova veloce
+    python scripts/valuta_modello.py --nome ck500_valid --adapter adapters/lora_8b --checkpoint 500 --livelli valid_esecuzione
 
 Risultati in eval/<nome>/: predizioni.jsonl (riprendibile) e riepilogo.json.
 """
@@ -11,6 +12,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import sys
 import time
 from collections import defaultdict
@@ -23,6 +25,7 @@ from quorum.valuta import confronta, esegui_sicuro, pulisci  # noqa: E402
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELLI = os.path.expanduser("~/local/modelli")
 LIVELLI = ["test_template", "test_valori", "test_formulazione"]
+TUTTI = LIVELLI + ["valid_esecuzione"]   # la validazione serve a scegliere il checkpoint, non è nel default
 
 
 def esempi_fewshot(k, seed=0):
@@ -38,9 +41,26 @@ def esempi_fewshot(k, seed=0):
     return [(e["domanda"], compatta(e["sparql"])) for e in (rng.choice(per_t[t]) for t in rng.sample(sorted(per_t), k))]
 
 
+def cartella_checkpoint(adapter, passo):
+    """mlx-lm vuole una cartella con adapter_config.json + adapters.safetensors: la prepariamo
+    con un collegamento al checkpoint NNNNNNN_adapters.safetensors (niente copie da 180 MB)."""
+    if not adapter:
+        sys.exit("--checkpoint richiede --adapter (es. adapters/lora_8b)")
+    sorgente = os.path.abspath(os.path.join(adapter, f"{passo:07d}_adapters.safetensors"))
+    if not os.path.exists(sorgente):
+        sys.exit(f"checkpoint non trovato: {sorgente}")
+    dest = os.path.join(RADICE, "eval", "_checkpoint", f"{os.path.basename(os.path.normpath(adapter))}_{passo}")
+    os.makedirs(dest, exist_ok=True)
+    link = os.path.join(dest, "adapters.safetensors")
+    if not os.path.islink(link):
+        os.symlink(sorgente, link)
+    shutil.copy(os.path.join(adapter, "adapter_config.json"), dest)
+    return dest
+
+
 def riepilogo(righe):
     out = {}
-    for liv in LIVELLI + ["totale"]:
+    for liv in TUTTI + ["totale"]:
         r = [x for x in righe if liv == "totale" or x["livello"] == liv]
         if r:
             out[liv] = dict(n=len(r), esatte=sum(x["esatto"] for x in r) / len(r),
@@ -61,11 +81,14 @@ def main():
     ap.add_argument("--modello", default=os.path.join(MODELLI, "Ministral-3-8B-Instruct-2512-bf16"))
     ap.add_argument("--adapter", help="cartella dell'adapter LoRA")
     ap.add_argument("--shot", type=int, default=0, help="esempi few-shot nel prompt")
-    ap.add_argument("--livelli", nargs="+", default=LIVELLI, choices=LIVELLI)
+    ap.add_argument("--livelli", nargs="+", default=LIVELLI, choices=TUTTI)
+    ap.add_argument("--checkpoint", type=int, help="usa il checkpoint salvato a questo passo (es. 500)")
     ap.add_argument("-n", type=int, help="al massimo n domande per livello (prove veloci)")
-    ap.add_argument("--max-token", type=int, default=600)
+    ap.add_argument("--max-token", type=int, default=800)  # la query gold più lunga è ~630 token
     a = ap.parse_args()
 
+    if a.checkpoint:
+        a.adapter = cartella_checkpoint(a.adapter, a.checkpoint)
     cartella = os.path.join(RADICE, "eval", a.nome)
     os.makedirs(cartella, exist_ok=True)
     p_pred = os.path.join(cartella, "predizioni.jsonl")
@@ -109,10 +132,11 @@ def main():
             fatte.append(rec)
             esito = f"{G}✓{X}" if esatto else (f"{R}✗ errore{X}" if errore else f"{Y}✗ F1 {f1:.2f}{X}")
             eta = (time.time() - t_inizio) / i * (len(da_fare) - i) / 60
-            print(f"[{i:4}/{len(da_fare)}] {x['livello'][5:]:12} {x['template']:4} {esito}  "
+            print(f"[{i:4}/{len(da_fare)}] {x['livello'].replace('test_', ''):16} {x['template']:4} {esito}  "
                   f"{D}{t_gen:4.1f} s, ~{eta:.0f} min alla fine{X}  {x['domanda'][:60]}", flush=True)
     rie = riepilogo(fatte)
-    json.dump(dict(nome=a.nome, modello=a.modello, adapter=a.adapter, shot=a.shot, risultati=rie),
+    json.dump(dict(nome=a.nome, modello=a.modello, adapter=a.adapter, checkpoint=a.checkpoint, shot=a.shot,
+                   risultati=rie),
               open(os.path.join(cartella, "riepilogo.json"), "w"), indent=2, ensure_ascii=False)
     stampa(rie)
 

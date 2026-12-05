@@ -1,9 +1,3 @@
-{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i vicepresidenti della commissione Attività produttive?", "oggi": "2023-09-24", "motivo": "vuoto"}
-{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i vicepresidenti della commissione Attività produttive della Camera?", "oggi": "2026-02-15", "motivo": "vuoto"}
-{"template": "T16", "domanda": "Chi è il presidente della commissione Attività produttive della Camera?", "oggi": "2025-12-05", "motivo": "vuoto"}
-{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di i segretari della X Commissione?", "oggi": "2023-10-18", "motivo": "vuoto"}
-{"template": "T16", "domanda": "Alla Camera, chi ricopre il ruolo di il presidente della commissione Attività produttive?", "oggi": "2026-08-24", "motivo": "vuoto"}
-{"template": "T16", "domanda": "Chi sono i vicepresidenti della commissione Attività produttive della Camera?", "oggi": "2025-02-14", "motivo": "vuoto"}
 {"template": "T22", "domanda": "Chi ha promosso il testo «logistiche»?", "oggi": "2025-01-23", "motivo": "vuoto"}
 {"template": "T22", "domanda": "Chi ha presentato l'atto «promozionale»?", "oggi": "2023-09-14", "motivo": "vuoto"}
 {"template": "T22", "domanda": "Chi ha presentato la proposta di legge «specifico»?", "oggi": "2023-09-12", "motivo": "vuoto"}
@@ -14,3 +8,16 @@
 {"template": "T22", "domanda": "Chi ha presentato la proposta di legge «procuratore»?", "oggi": "2024-02-19", "motivo": "vuoto"}
 {"template": "T22", "domanda": "Chi ha presentato il testo «tragedia»?", "oggi": "2024-10-19", "motivo": "vuoto"}
 {"template": "T25", "domanda": "Questo mese a quante votazioni ha partecipato l'onorevole Romeo, in percentuale?", "oggi": "2023-08-21", "motivo": "errore: HTTP 500: Virtuoso 22012 Error SR084: Division by 0.\n\nSPARQL query:\n\n#output-format:text/csv\nPREFIX ocd: <http://dati.camera.it/ocd/>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX foaf: <http:/"}
+{"template": "T54", "domanda": "Quali provvedimenti sono diventati legge nel mese di ottobre 2022?", "oggi": "2025-03-23", "motivo": "vuoto"}
+{"template": "T54", "domanda": "Quali leggi sono state approvate in questo mese?", "oggi": "2024-01-06", "motivo": "vuoto"}
+{"template": "T54", "domanda": "Elencami le leggi pubblicate a ottobre 2022.", "oggi": "2023-03-29", "motivo": "vuoto"}
+{"template": "T54", "domanda": "Quali leggi sono state approvate nell'anno in corso?", "oggi": "2023-01-11", "motivo": "vuoto"}
+{"template": "T54", "domanda": "Elencami le leggi pubblicate in questo mese.", "oggi": "2023-01-11", "motivo": "vuoto"}
+{"template": "T58", "domanda": "Quanti Tosi ci sono alla Camera?", "oggi": "2026-03-08", "motivo": "vuoto"}
+{"template": "T59", "domanda": "In quale gruppo ci sono più deputati insegnanti o professori?", "oggi": "2023-12-30", "motivo": "vuoto"}
+{"template": "T59", "domanda": "In quale gruppo ci sono più deputati insegnanti o professori?", "oggi": "2023-03-23", "motivo": "vuoto"}
+{"template": "T59", "domanda": "Come si distribuiscono per gruppo i deputati insegnanti o professori?", "oggi": "2025-03-07", "motivo": "vuoto"}
+{"template": "T59", "domanda": "Come si distribuiscono per gruppo i deputati insegnanti o professori?", "oggi": "2025-08-16", "motivo": "vuoto"}
+{"template": "T59", "domanda": "Come si distribuiscono per gruppo i deputati insegnanti o professori?", "oggi": "2024-03-27", "motivo": "vuoto"}
+{"template": "T59", "domanda": "In quale gruppo ci sono più deputati insegnanti o professori?", "oggi": "2024-07-31", "motivo": "vuoto"}
+{"template": "T73", "domanda": "Questo mese chi ha depositato più interrogazioni alla Camera?", "oggi": "2024-09-09", "motivo": "vuoto"}

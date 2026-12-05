@@ -2,6 +2,7 @@
 mlx-lm==0.32.2
 python-dotenv==1.2.4
 pyyaml
+matplotlib
 
 # Solo per alcuni script in esplorazione/
 pandas

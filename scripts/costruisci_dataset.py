@@ -8,6 +8,8 @@
 - le query in uscita sono compattate (niente indentazione): il modello impara meno token.
 - test: una sola frase per domanda base, una riformulazione (non la frase del template),
   in tre file, uno per livello (D32).
+- valid_esecuzione: le domande base della validazione nello stesso formato dei test, per
+  scegliere il checkpoint con l'accuratezza in esecuzione (e non con il test).
 """
 import hashlib
 import json
@@ -49,7 +51,8 @@ def main():
     os.makedirs(MLX, exist_ok=True)
     os.makedirs(TEST, exist_ok=True)
     tenute, scartate, senza_rif = Counter(), Counter(), 0
-    uscite = {"train": [], "valid": [], "test_template": [], "test_valori": [], "test_formulazione": []}
+    uscite = {"train": [], "valid": [], "test_template": [], "test_valori": [], "test_formulazione": [],
+              "valid_esecuzione": []}
     for e in base:
         r = rif.get(e["id"])
         if r is None:
@@ -70,9 +73,11 @@ def main():
             dest = "valid" if _h(f"v:{e['id']}") < QUOTA_VALID else "train"
             for frase in [e["domanda"]] + buone:
                 uscite[dest].append({"messages": messaggi(frase, e["oggi"], risposta=compatta(e["sparql"]))})
-        else:
+        if e["divisione"] != "train" or dest == "valid":
+            # una frase per domanda base, come nei test; la validazione va in valid_esecuzione
+            nome = e["divisione"] if e["divisione"] != "train" else "valid_esecuzione"
             frase = random.Random(e["id"]).choice(buone) if buone else e["domanda"]
-            uscite[e["divisione"]].append({k: e[k] for k in ("id", "template", "oggi", "sparql", "n_righe")}
+            uscite[nome].append({k: e[k] for k in ("id", "template", "oggi", "sparql", "n_righe")}
                                           | {"domanda": frase, "domanda_template": e["domanda"],
                                              "riformulata": bool(buone)})
     rng = random.Random(0)
@@ -81,7 +86,7 @@ def main():
         with open(os.path.join(MLX, f"{nome}.jsonl"), "w", encoding="utf-8") as f:
             for x in uscite[nome]:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    for nome in ("test_template", "test_valori", "test_formulazione"):
+    for nome in ("test_template", "test_valori", "test_formulazione", "valid_esecuzione"):
         with open(os.path.join(TEST, f"{nome}.jsonl"), "w", encoding="utf-8") as f:
             for x in uscite[nome]:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
