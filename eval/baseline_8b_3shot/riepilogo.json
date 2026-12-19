@@ -1,0 +1,33 @@
+{
+  "nome": "baseline_8b_3shot",
+  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "adapter": null,
+  "checkpoint": null,
+  "shot": 3,
+  "risultati": {
+    "test_template": {
+      "n": 10,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 0.2
+    },
+    "test_valori": {
+      "n": 10,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 0.8
+    },
+    "test_formulazione": {
+      "n": 10,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 0.7
+    },
+    "totale": {
+      "n": 30,
+      "esatte": 0.0,
+      "f1": 0.0,
+      "eseguibili": 0.5666666666666667
+    }
+  }
+}

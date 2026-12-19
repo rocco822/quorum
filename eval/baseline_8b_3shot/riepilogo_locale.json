@@ -1,0 +1,74 @@
+{
+  "nome": "baseline_8b_3shot",
+  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "adapter": null,
+  "checkpoint": null,
+  "shot": 3,
+  "motore": "locale",
+  "risultati": {
+    "test_template": {
+      "n": 374,
+      "esatte": 0.17647058823529413,
+      "f1": 0.17647058823529413,
+      "eseguibili": 0.8048128342245989,
+      "verificate": {
+        "n": 349,
+        "esatte": 0.14040114613180515,
+        "f1": 0.14040114613180515
+      },
+      "verificate_non_vuote": {
+        "n": 279,
+        "esatte": 0.0,
+        "f1": 0.0
+      }
+    },
+    "test_valori": {
+      "n": 340,
+      "esatte": 0.17647058823529413,
+      "f1": 0.17647058823529413,
+      "eseguibili": 0.8529411764705882,
+      "verificate": {
+        "n": 296,
+        "esatte": 0.13851351351351351,
+        "f1": 0.13851351351351351
+      },
+      "verificate_non_vuote": {
+        "n": 234,
+        "esatte": 0.01282051282051282,
+        "f1": 0.01282051282051282
+      }
+    },
+    "test_formulazione": {
+      "n": 328,
+      "esatte": 0.10365853658536585,
+      "f1": 0.10368551694366501,
+      "eseguibili": 0.8292682926829268,
+      "verificate": {
+        "n": 310,
+        "esatte": 0.09032258064516129,
+        "f1": 0.09035112760491007
+      },
+      "verificate_non_vuote": {
+        "n": 277,
+        "esatte": 0.01444043321299639,
+        "f1": 0.01447238107408709
+      }
+    },
+    "totale": {
+      "n": 1042,
+      "esatte": 0.15355086372360843,
+      "f1": 0.15355935658111527,
+      "eseguibili": 0.8282149712092131,
+      "verificate": {
+        "n": 955,
+        "esatte": 0.12356020942408377,
+        "f1": 0.12356947597646296
+      },
+      "verificate_non_vuote": {
+        "n": 790,
+        "esatte": 0.008860759493670886,
+        "f1": 0.00887196146521788
+      }
+    }
+  }
+}

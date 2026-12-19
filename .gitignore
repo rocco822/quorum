@@ -26,3 +26,11 @@ data/test/
 
 # collegamenti temporanei ai checkpoint per la valutazione
 eval/_checkpoint/
+
+# dump RDF della Camera e copia locale (si rifanno con strumenti/scarica_dump.py)
+data/dump/
+data/copia_locale/
+data/virtuoso/
+data/copia_locale.nuova/
+data/adesioni_xix.csv
+data/copia_locale_verifica*.jsonl

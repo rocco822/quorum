@@ -1,4 +1,4 @@
-"""Analisi degli errori di una valutazione (eval/<nome>/predizioni.jsonl).
+"""Analisi degli errori di una valutazione (eval/<nome>/predizioni_locale.jsonl, o predizioni.jsonl se non c'è).
 
     python strumenti/analizza_errori.py lora_8b_ck3250_valid
     python strumenti/analizza_errori.py lora_8b_test --esempi 3      # 3 esempi per tipo di errore
@@ -36,7 +36,10 @@ def main():
     ap.add_argument("--esempi", type=int, default=2)
     ap.add_argument("--template")
     a = ap.parse_args()
-    righe = [json.loads(l) for l in open(os.path.join(RADICE, "eval", a.nome, "predizioni.jsonl"), encoding="utf-8")]
+    p = os.path.join(RADICE, "eval", a.nome, "predizioni_locale.jsonl")
+    if not os.path.exists(p):
+        p = p.replace("_locale", "")
+    righe = [json.loads(l) for l in open(p, encoding="utf-8")]
     if a.template:
         righe = [r for r in righe if r["template"] == a.template]
 

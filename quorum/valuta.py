@@ -4,9 +4,11 @@ Si confrontano i risultati come INSIEMI di righe: non contano l'ordine delle rig
 colonne, né i nomi delle colonne. I numeri si normalizzano ("12" = "12.0"), le entità HTML si decodificano.
 """
 import html
+import json
+import os
 import re
 
-from quorum.cache import esegui_con_cache
+from quorum.cache import _chiave, _percorso, esegui_con_cache
 from quorum.sparql import ErroreSparql, Troncato
 
 
@@ -43,10 +45,30 @@ def confronta(righe_gold, righe_pred):
     return g == p, 2 * prec * rec / (prec + rec)
 
 
-def esegui_sicuro(query, timeout=60):
-    """(righe, errore): non solleva mai eccezioni."""
+def senza_contenuto(righe):
+    """Risultato vuoto o fatto solo di zeri: lo indovina anche una query che non trova niente."""
+    return all(v in ("", "0") for r in _insieme(righe) for v in r)
+
+
+def gold_verificata(template, query, righe):
+    """Il risultato della gold sulla copia locale è quello dell'endpoint (in cache)? None se non è in cache.
+
+    T75 vale come verificata: l'endpoint conta il valore vuoto in COUNT(DISTINCT) e dà 1 presenza in più a
+    chi ha almeno un'assenza; la copia coincide con i voti nel CSV (741 righe su 741).
+    """
+    p = _percorso(_chiave(query))
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return template == "T75" or confronta(json.load(f)["righe"], righe)[0]
+
+
+def esegui_sicuro(query, timeout=60, locale=None):
+    """(righe, errore): non solleva mai eccezioni. Con `locale` (EsecutoreVirtuoso) non usa endpoint né cache."""
     if query.strip().upper() == "NON_RISPONDIBILE":
         return None, "NON_RISPONDIBILE"
+    if locale:
+        return locale.esegui(query)
     try:
         _, righe, _ = esegui_con_cache(query, timeout=timeout)
         return righe, None
