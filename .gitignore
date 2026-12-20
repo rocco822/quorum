@@ -27,9 +27,6 @@ data/test/
 # collegamenti ai checkpoint e prove di scripts/riproduci.py
 eval/_*/
 
-# dump RDF della Camera e copia locale (si rifanno con strumenti/scarica_dump.py)
+# copia locale dei dati (si rifà con gli script in copia_locale/)
 data/dump/
-data/copia_locale/
 data/virtuoso/
-data/copia_locale.nuova/
-data/copia_locale_verifica*.jsonl

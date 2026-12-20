@@ -28,9 +28,9 @@ def leggi(nome, file="predizioni_locale.jsonl"):
         return {(x["livello"], x["id"]): x for x in map(json.loads, f)}
 
 
-def prepara(nome, con_query):
+def prepara(nome, prova, con_query):
     """Cartella di lavoro vuota, con le query già generate se servono."""
-    dest = os.path.join(RADICE, "eval", "_riprova_" + nome)
+    dest = os.path.join(RADICE, "eval", prova)
     shutil.rmtree(dest, ignore_errors=True)
     os.makedirs(dest)
     if con_query:
@@ -40,9 +40,9 @@ def prepara(nome, con_query):
                                    ensure_ascii=False) + "\n")
 
 
-def confronta(nome, campi, file="predizioni_locale.jsonl"):
+def confronta(nome, prova, campi, file="predizioni_locale.jsonl"):
     """Vero se, sulle domande rifatte, i campi sono gli stessi di quelli in git."""
-    prima, ora = leggi(nome), leggi("_riprova_" + nome, file)
+    prima, ora = leggi(nome), leggi(prova, file)
     diversi = [(k, c) for k, x in ora.items() for c in campi if x[c] != prima[k][c]]
     print(f"{nome}: {len(ora)} domande rifatte, " + (f"{len({k for k, _ in diversi})} diverse" if diversi else "tutte identiche"))
     for k, c in diversi[:10]:
@@ -56,27 +56,28 @@ def main():
     ap.add_argument("-n", type=int, help="generazione: al massimo n domande per livello")
     a = ap.parse_args()
     if a.passo == "numeri":
-        sys.exit(py("strumenti/risultati.py").wait() or py("strumenti/grafici.py").wait())
+        sys.exit(py("scripts/risultati.py").wait() or py("scripts/grafici.py").wait())
 
     if py("scripts/costruisci_dataset.py", stdout=subprocess.DEVNULL).wait():
         sys.exit("costruisci_dataset.py non è riuscito")
+    prove = {nome: f"_riprova_{a.passo}_{nome}" for nome in PROVE}   # una cartella per passo
     if a.passo == "valutazione":
-        py("strumenti/virtuoso.py", "avvia").wait()
+        py("copia_locale/virtuoso.py", "avvia").wait()
         processi = []
         for nome, opzioni in PROVE.items():
-            prepara(nome, con_query=True)
-            log = open(os.path.join(RADICE, "eval", "_riprova_" + nome, "log.txt"), "w")
-            processi.append(py("scripts/valuta_modello.py", "--nome", "_riprova_" + nome, *opzioni, stdout=log, stderr=log))
+            prepara(nome, prove[nome], con_query=True)
+            log = open(os.path.join(RADICE, "eval", prove[nome], "log.txt"), "w")
+            processi.append(py("scripts/valuta_modello.py", "--nome", prove[nome], *opzioni, stdout=log, stderr=log))
         if any([p.wait() for p in processi]):
             sys.exit("valutazione non riuscita: vedi eval/_riprova_*/log.txt")
-        uguali = [confronta(n, ("esatto", "f1", "n_gold", "n_pred", "verificata", "gold_vuota")) for n in PROVE]
+        uguali = [confronta(n, prove[n], ("esatto", "f1", "n_gold", "n_pred", "verificata", "gold_vuota")) for n in PROVE]
     else:
         for nome, opzioni in PROVE.items():   # uno alla volta: due 8B insieme non stanno in memoria
-            prepara(nome, con_query=False)
-            if py("scripts/valuta_modello.py", "--nome", "_riprova_" + nome, "--solo-genera", *opzioni,
+            prepara(nome, prove[nome], con_query=False)
+            if py("scripts/valuta_modello.py", "--nome", prove[nome], "--solo-genera", *opzioni,
                   *(["-n", str(a.n)] if a.n else [])).wait():
                 sys.exit("generazione non riuscita")
-        uguali = [confronta(n, ("grezzo",), "generate.jsonl") for n in PROVE]
+        uguali = [confronta(n, prove[n], ("grezzo",), "generate.jsonl") for n in PROVE]
     sys.exit(not all(uguali))
 
 

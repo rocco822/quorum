@@ -6,7 +6,7 @@
 set -euo pipefail
 export PATH=/opt/homebrew/bin:$PATH
 
-if [ $# -eq 0 ]; then   # i pesi usati in training e valutazione (sha256 in data/impronte.sha256)
+if [ $# -eq 0 ]; then   # i pesi usati in training e valutazione
   set -- mlx-community/Ministral-3-8B-Instruct-2512-bf16
   REVISIONE="${REVISIONE:-0ea321ff23699f708e7e6228b575090422e77a0a}"
 fi

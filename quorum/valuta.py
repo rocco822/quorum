@@ -13,7 +13,7 @@ from quorum.cache import _chiave, esegui_con_cache
 from quorum.sparql import ErroreSparql, Troncato
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GOLD_ENDPOINT = os.path.join(RADICE, "data", "dataset", "gold_endpoint.jsonl")   # scritto da strumenti/gold_endpoint.py
+GOLD_ENDPOINT = os.path.join(RADICE, "data", "dataset", "gold_endpoint.jsonl")   # scritto da costruisci_dataset.py
 
 
 def pulisci(testo):

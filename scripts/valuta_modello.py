@@ -6,7 +6,7 @@
     python scripts/valuta_modello.py --nome prova -n 10 --livelli test_valori  # prova veloce
     python scripts/valuta_modello.py --nome ck500_valid --adapter adapters/lora_8b --checkpoint 500 --livelli valid_esecuzione
 
-Le query girano sul Virtuoso locale (prima: python strumenti/virtuoso.py avvia), gold compresa.
+Le query girano sul Virtuoso locale (prima: python copia_locale/virtuoso.py avvia), gold compresa.
 Risultati in eval/<nome>/: predizioni_locale.jsonl (riprendibile) e riepilogo_locale.json.
 Con --motore endpoint si usa dati.camera.it: predizioni.jsonl e riepilogo.json.
 Le query già generate si riusano con entrambi i motori. Se cambiano i dati della copia locale,
@@ -114,7 +114,7 @@ def main():
     p_pred = os.path.join(cartella, f"predizioni{suffisso}.jsonl")
     locale = EsecutoreVirtuoso(60) if a.motore == "locale" else None
     if locale and not a.solo_genera and not locale.acceso():
-        sys.exit("il Virtuoso locale è spento: python strumenti/virtuoso.py avvia")
+        sys.exit("il Virtuoso locale è spento: python copia_locale/virtuoso.py avvia")
     fatte = [json.loads(r) for r in open(p_pred, encoding="utf-8")] if os.path.exists(p_pred) else []
     gia = {(x["livello"], x["id"]) for x in fatte}
 

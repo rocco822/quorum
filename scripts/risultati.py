@@ -1,7 +1,7 @@
 """Tabelle dei risultati finali (LoRA e baseline sui test), dai file in eval/.
 
-    python strumenti/risultati.py              # riscrive le tabelle nei documenti
-    python strumenti/risultati.py --controlla  # non scrive: errore se un documento non è aggiornato
+    python scripts/risultati.py              # riscrive le tabelle nei documenti
+    python scripts/risultati.py --controlla  # non scrive: errore se un documento non è aggiornato
 
 Ogni tabella sta tra <!-- tabella:NOME --> e <!-- fine --> in README.md, README.it.md e docs/RISULTATI.md:
 così i numeri nei documenti sono sempre quelli dei file. Salvo dove indicato si contano solo le domande

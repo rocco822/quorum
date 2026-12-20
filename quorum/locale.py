@@ -1,15 +1,9 @@
-"""Esegue le query SPARQL in locale, quando l'endpoint della Camera non è disponibile.
+"""Esegue le query SPARQL sulla copia locale dei dati della Camera (Virtuoso, cartella copia_locale/).
 
-Due motori sugli stessi dati:
-- EsecutoreVirtuoso: strumenti/virtuoso.py, stesso motore dell'endpoint (da preferire);
-- Esecutore: Oxigraph, strumenti/copia_locale.py. Differenze da Virtuoso: rifiuta `(STR(?x) AS ?x)`
-  (qui si rinomina l'alias), la divisione tra interi dà un decimale, alcune query sui voti non finiscono.
-In ogni caso gold e generata vanno eseguite sullo stesso motore, mai una qui e una in cache.
+Gold e generata vanno eseguite tutte e due qui o tutte e due sull'endpoint, mai una per parte.
 """
 import csv
 import io
-import multiprocessing as mp
-import os
 import re
 import time
 import urllib.error
@@ -17,65 +11,6 @@ import urllib.parse
 import urllib.request
 
 from quorum.sparql import PREFISSI
-
-COPIA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "copia_locale")
-
-
-def rinomina_alias(query):
-    """(espressione con ?x AS ?x) -> (espressione con ?x AS ?x_out)"""
-    out, fine = [], 0
-    for m in re.finditer(r"\bAS\s+\?(\w+)\s*\)", query, re.I):
-        livello, i = 1, m.start() - 1
-        while i >= 0 and livello:
-            livello += {")": 1, "(": -1}.get(query[i], 0)
-            i -= 1
-        if re.search(r"\?" + m[1] + r"\b", query[i + 1:m.start()]):
-            out.append(query[fine:m.start()] + f"AS ?{m[1]}_out)")
-            fine = m.end()
-    return "".join(out) + query[fine:]
-
-
-def _lavora(conn):
-    from pyoxigraph import Store
-    store = Store.read_only(COPIA)
-    while True:
-        q = conn.recv()
-        try:
-            r = store.query(PREFISSI + rinomina_alias(q))
-            n = len(r.variables)
-            conn.send(([["" if s[i] is None else s[i].value for i in range(n)] for s in r], None))
-        except Exception as e:  # noqa: BLE001
-            conn.send((None, f"{type(e).__name__}: {str(e)[:300]}"))
-
-
-class Esecutore:
-    """Esegue le query in un processo separato, che si può fermare se una è troppo lenta."""
-
-    def __init__(self, secondi=60):
-        self.secondi, self.p = secondi, None
-
-    def esegui(self, query):
-        """(righe, errore): non solleva eccezioni."""
-        if self.p is None or not self.p.is_alive():
-            self.conn, figlio = mp.Pipe()
-            self.p = mp.Process(target=_lavora, args=(figlio,), daemon=True)
-            self.p.start()
-            figlio.close()   # così, se il processo muore, ce ne accorgiamo subito
-        self.conn.send(query)
-        try:
-            if self.conn.poll(self.secondi):
-                return self.conn.recv()
-            errore = f"timeout dopo {self.secondi}s"
-        except EOFError:
-            errore = "il processo si è chiuso"
-        self.chiudi()
-        return None, errore
-
-    def chiudi(self):
-        if self.p:
-            self.p.kill()
-            self.p.join()
-            self.p = None
 
 
 def _chiusa(testo, i, apre, chiude):
@@ -128,7 +63,7 @@ def correggi_gruppi(query):
 
 
 class EsecutoreVirtuoso:
-    """Come Esecutore, ma interroga il Virtuoso locale con gli stessi parametri usati per l'endpoint."""
+    """Interroga il Virtuoso locale con gli stessi parametri usati per l'endpoint."""
 
     URL = "http://127.0.0.1:8890/sparql"
 
@@ -161,6 +96,3 @@ class EsecutoreVirtuoso:
             return None, f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}"
         except (TimeoutError, OSError) as e:
             return None, f"timeout dopo {self.secondi}s" if "timed out" in str(e) else repr(e)[:200]
-
-    def chiudi(self):
-        pass

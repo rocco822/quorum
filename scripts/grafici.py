@@ -1,11 +1,11 @@
 """Grafici del progetto, in docs/grafici/ (PNG, per il README). Disegna solo ciò per cui ci sono i dati.
 
-    python strumenti/grafici.py
+    python scripts/grafici.py
 
 1. loss.png                 train loss e val loss durante il training (dai log)
 2. curva_apprendimento.png  accuratezza in esecuzione sulla validazione per checkpoint (eval/lora_8b_ck*_valid)
 3. livelli.png, levels.png  accuratezza sui tre livelli di test: LoRA e baseline (in italiano e in inglese),
-                            sulle stesse domande delle tabelle di strumenti/risultati.py
+                            sulle stesse domande delle tabelle di scripts/risultati.py
 """
 import glob
 import json
@@ -36,22 +36,14 @@ plt.rcParams.update({
 
 
 def leggi_loss():
-    """Righe della tabella di mlx-lm nei log: '  250    val 0.054  95.17s' e '  250    0.052 ▼  66  187.1k'."""
-    # il log salvato in eval/lora_8b/ è versionato; quelli in logs/ no (*.log è in .gitignore)
-    salvato = os.path.join(RADICE, "eval", "lora_8b", "training_log.txt")
-    log = [salvato] if os.path.exists(salvato) else sorted(
-        glob.glob(os.path.join(RADICE, "logs", "notte-*.log")) + glob.glob(os.path.join(RADICE, "logs", "training.log")),
-        key=os.path.getmtime)
+    """Dalla tabella di mlx-lm nel log: '  250    val 0.054  95.17s' e '  250    0.052 ▼  66  187.1k'."""
     train, val = {}, {}
-    for p in log:
-        testo = open(p, encoding="utf-8", errors="replace").read().replace("\r", "\n")
-        if "training LoRA" not in testo and not p.endswith(("training.log", "training_log.txt")):
-            continue
-        testo = testo.split("training LoRA")[-1]
-        for m in re.finditer(r"^ +(\d+) +val ([0-9.]+)", testo, re.M):
-            val[int(m.group(1))] = float(m.group(2))
-        for m in re.finditer(r"^ +(\d+) +([0-9.]+) [▲▼]", testo, re.M):
-            train[int(m.group(1))] = float(m.group(2))
+    with open(os.path.join(RADICE, "eval", "lora_8b", "training_log.txt"), encoding="utf-8") as f:
+        testo = f.read().replace("\r", "\n").split("training LoRA")[-1]
+    for m in re.finditer(r"^ +(\d+) +val ([0-9.]+)", testo, re.M):
+        val[int(m.group(1))] = float(m.group(2))
+    for m in re.finditer(r"^ +(\d+) +([0-9.]+) [▲▼]", testo, re.M):
+        train[int(m.group(1))] = float(m.group(2))
     return sorted(train.items()), sorted(val.items())
 
 

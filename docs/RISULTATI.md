@@ -1,7 +1,7 @@
 # Risultati
 
 Ministral 3 8B, con e senza fine-tuning LoRA, su 1.042 domande di test. Le tabelle sono scritte da
-`python strumenti/risultati.py` a partire dai file in `eval/`: non vanno modificate a mano.
+`python scripts/risultati.py` a partire dai file in `eval/`: non vanno modificate a mano.
 
 ## In breve
 

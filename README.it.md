@@ -8,7 +8,7 @@ Domande in italiano → query SPARQL sui dati aperti della **Camera dei deputati
 Un modello piccolo e locale, **Ministral 3 8B** con fine-tuning **LoRA** in MLX su un Mac,
 impara a scrivere le query a partire da un dataset sintetico verificato sull'endpoint vero.
 La misura è l'**accuratezza in esecuzione**: la query generata deve restituire gli stessi
-risultati della query gold.
+risultati della query gold. È un proof of concept: mostra cosa il fine-tuning insegna e cosa no.
 
 ## Risultati
 
@@ -61,63 +61,41 @@ Dalla radice della repo, con `source .venv/bin/activate`:
 | 2. riformulazioni (API Mistral) | `python scripts/genera_dataset.py riformula` |
 | 3. file per mlx-lm e test | `python scripts/costruisci_dataset.py` |
 | 4. training LoRA (~10 ore) | `python scripts/addestra.py --config configs/lora_8b.yaml` |
-| 5. scelta del checkpoint, sulla validazione | `bash strumenti/curva.sh` |
+| 5. scelta del checkpoint, sulla validazione | `bash scripts/curva.sh` |
 | 6. valutazione sui test | `python scripts/valuta_modello.py --nome lora_8b_test --adapter adapters/lora_8b`<br>`python scripts/valuta_modello.py --nome baseline_8b_3shot --shot 3` |
-| 7. tabelle e grafici | `python strumenti/risultati.py && python strumenti/grafici.py` |
+| 7. tabelle e grafici | `python scripts/risultati.py && python scripts/grafici.py` |
 
 I passi 1 e 2 riprendono da dove si erano fermati. `python scripts/genera_dataset.py stato`
-mostra a che punto sono. I passi 5 e 6 eseguono le query sulla copia locale dei dati (vedi sotto) o, con
-`--motore endpoint`, su dati.camera.it.
+mostra a che punto sono. I passi 5 e 6 eseguono le query sulla [copia locale](copia_locale/README.md)
+dei dati, perché l'endpoint della Camera è sospeso; quando riapre, `--motore endpoint` usa quello.
 
 ## Rifare l'esperimento
 
-`scripts/riproduci.py` rifà i passi e confronta il risultato con quello in git, senza modificarlo:
+`scripts/riproduci.py` rifà un passo e lo confronta con i risultati in git, senza modificarli:
 
 | cosa | comando | tempo | cosa serve |
 |---|---|---|---|
 | tabelle e grafici | `python scripts/riproduci.py numeri` | secondi | solo la repo |
-| esecuzione delle query | `python scripts/riproduci.py valutazione` | ~2 minuti | copia locale dei dati |
-| generazione delle query | `python scripts/riproduci.py generazione` | ~10 ore | modello e adapter |
-| un campione della generazione | `python scripts/riproduci.py generazione -n 2` | minuti | modello e adapter |
+| esecuzione delle query | `python scripts/riproduci.py valutazione` | ~2 minuti | [copia locale](copia_locale/README.md) dei dati |
+| generazione delle query | `python scripts/riproduci.py generazione` (`-n 2` per un campione) | ~10 ore | modello e adapter |
 
-Nella repo ci sono il dataset, le query generate, i risultati domanda per domanda e quelli che l'endpoint aveva dato
-alle query gold. Versioni delle librerie e revisione del modello sono fissate; `data/impronte.sha256` ha gli hash
-di modello, adapter, dump e copia locale. Il training ha un seed fisso, ma non abbiamo verificato che ridia
-gli stessi pesi.
-
-**Non ancora pubblicati:** l'adapter (178 MB) e i file della copia locale (420 MB). Senza il primo bisogna rifare il
-training; senza i secondi bisogna ricostruire la copia, oppure usare `--motore endpoint`.
-
-### Copia locale dei dati
-
-L'endpoint della Camera è sospeso, con riapertura annunciata entro il 25 gennaio 2027. La copia usa lo stesso motore,
-Virtuoso, e ascolta solo su questo computer (D35):
-
-```
-brew install virtuoso
-python strumenti/scarica_dump.py                      # dump RDF da dati.camera.it, ~105 MB
-python strumenti/virtuoso.py prepara CARTELLA_VOTI    # scrive i file da caricare
-python strumenti/virtuoso.py avvia
-python strumenti/virtuoso.py carica                   # 48 milioni di triple, ~1 minuto
-python strumenti/verifica_copia.py                    # query gold: uguali all'endpoint 910 su 1.023
-```
-
-`CARTELLA_VOTI` contiene `votazioni.csv` e `voti_deputati.csv`, con i voti individuali che nei dump non ci sono. I dump
-cambiano nel tempo: quelli di oggi possono dare una copia un po' diversa. `python strumenti/virtuoso.py ferma` la spegne.
+Nella repo ci sono il dataset, le query generate e i risultati domanda per domanda. Non ci sono, perché troppo
+grandi, l'adapter (si rifà con il passo 4, ma non è detto che i pesi vengano identici) e la copia dei dati.
 
 ## Struttura
 
 | cartella | contenuto |
 |---|---|
-| `quorum/` | libreria: endpoint SPARQL e cache, copia locale, template e segnaposto, insegnanti (API), prompt, valutazione |
+| `quorum/` | libreria: esecuzione delle query (endpoint o copia locale), template e segnaposto, insegnanti (API), prompt, valutazione |
 | `templates/` | i 75 template di domanda (frasi + query gold con segnaposto) |
-| `scripts/` | i passi della pipeline |
-| `strumenti/` | utilità: copia locale dei dati, tabelle e grafici, analisi degli errori, query SPARQL da terminale, download dei modelli |
+| `scripts/` | i passi della pipeline, dalla generazione del dataset a tabelle e grafici |
+| `copia_locale/` | i dati della Camera in un Virtuoso locale |
+| `strumenti/` | utilità: analisi degli errori, query SPARQL da terminale, download del modello |
 | `configs/` | `lora_8b.yaml` (training), `alias_gruppi.yaml` (nomi d'uso dei gruppi), `prezzi.yaml` (prezzi API, €) |
-| `data/` | `dataset/` (generato, con i risultati dell'endpoint), `mlx/` e `test/` (derivati da `dataset/`) |
+| `data/` | `dataset/` (domande, query gold e risposte dell'endpoint); `mlx/` e `test/` si ricavano con il passo 3 |
 | `docs/` | `RISULTATI.md`, `DECISIONI.md` (tutte le scelte, numerate), `TIPI_DOMANDA.md`, `DIFFICOLTA.md` |
 | `esplorazione/` | il lavoro preliminare: schema dei dati, prima prova LoRA, scelta degli insegnanti |
-| `eval/` | query generate e risultati di ogni valutazione (`*_locale`: eseguite sulla copia locale) |
+| `eval/` | query generate e risultati, domanda per domanda (`*_locale`: eseguite sulla copia locale) |
 | `adapters/` | pesi LoRA (fuori da git) |
 
 ## Installazione

@@ -14,7 +14,6 @@ import urllib.parse
 import urllib.request
 
 ENDPOINT = "https://dati.camera.it/sparql"
-MAX_RIGHE = 10_000
 UA = "quorum/0.1 (progetto di ricerca text-to-SPARQL su open data Camera)"
 
 PREFISSI = """PREFIX ocd: <http://dati.camera.it/ocd/>

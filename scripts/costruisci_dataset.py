@@ -10,6 +10,7 @@
   in tre file, uno per livello (D32).
 - valid_esecuzione: le domande base della validazione nello stesso formato dei test, per
   scegliere il checkpoint con l'accuratezza in esecuzione (e non con il test).
+- data/dataset/gold_endpoint.jsonl: le risposte dell'endpoint alle query gold dei test, prese dalla cache.
 """
 import hashlib
 import json
@@ -19,9 +20,11 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from quorum.cache import _chiave, _percorso  # noqa: E402
 from quorum.prompt import compatta, messaggi  # noqa: E402
 from quorum.riformula import ancore, conserva, norm  # noqa: E402
 from quorum.sparql import B, D, G, X, Y  # noqa: E402
+from quorum.valuta import GOLD_ENDPOINT  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORG = os.path.join(RADICE, "data", "dataset")
@@ -43,6 +46,20 @@ def leggi(nome):
         except ValueError:
             pass
     return out
+
+
+def salva_gold_endpoint(domande):
+    """Le risposte dell'endpoint vanno in git: servono a controllare la copia locale (gold_verificata)."""
+    voci = {}
+    for x in domande:
+        k = _chiave(x["sparql"])
+        if not os.path.exists(_percorso(k)):
+            return print(f"{D}gold_endpoint.jsonl resta com'è: non tutte le query gold sono in cache{X}")
+        with open(_percorso(k), encoding="utf-8") as f:
+            d = json.load(f)
+        voci[k] = dict(chiave=k, template=x["template"], eseguita=d["eseguita"], righe=d["righe"])
+    with open(GOLD_ENDPOINT, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(voci[k], ensure_ascii=False) + "\n" for k in sorted(voci))
 
 
 def main():
@@ -86,11 +103,13 @@ def main():
         with open(os.path.join(MLX, f"{nome}.jsonl"), "w", encoding="utf-8") as f:
             for x in uscite[nome]:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    for nome in ("test_template", "test_valori", "test_formulazione", "valid_esecuzione"):
+    test = ("test_template", "test_valori", "test_formulazione", "valid_esecuzione")
+    for nome in test:
         with open(os.path.join(TEST, f"{nome}.jsonl"), "w", encoding="utf-8") as f:
             for x in uscite[nome]:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
 
+    salva_gold_endpoint([x for nome in test for x in uscite[nome]])
     print(f"{B}Riformulazioni{X} (filtro ancore):")
     for m in sorted(set(tenute) | set(scartate)):
         tot = tenute[m] + scartate[m]

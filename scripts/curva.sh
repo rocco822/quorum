@@ -2,8 +2,8 @@
 # Curva di apprendimento: accuratezza in esecuzione dei checkpoint sulla VALIDAZIONE (173 domande).
 # Serve a scegliere il checkpoint senza guardare il test.
 #
-#   caffeinate -i bash strumenti/curva.sh                  # checkpoint di default
-#   caffeinate -i bash strumenti/curva.sh 500 3250         # solo questi
+#   caffeinate -i bash scripts/curva.sh                  # checkpoint di default
+#   caffeinate -i bash scripts/curva.sh 500 3250         # solo questi
 #
 # Aspetta la fine del training (mai due 8B in memoria insieme). ~35 min a checkpoint.
 # Ogni valutazione è riprendibile: se lo interrompi, rilancialo e riparte da dove era.
@@ -17,4 +17,4 @@ for p in "${PASSI[@]}"; do
   .venv/bin/python scripts/valuta_modello.py --nome "lora_8b_ck${p}_valid" \
       --adapter adapters/lora_8b --checkpoint "$p" --livelli valid_esecuzione || exit 1
 done
-.venv/bin/python strumenti/riepilogo_eval.py
+.venv/bin/python scripts/grafici.py   # docs/grafici/curva_apprendimento.png

@@ -8,7 +8,7 @@ Italian questions → SPARQL queries over the open data of the **Italian Chamber
 A small local model, **Ministral 3 8B** fine-tuned with **LoRA** in MLX on a Mac, learns to
 write the queries from a synthetic dataset that is verified against the live endpoint.
 The metric is **execution accuracy**: the generated query must return the same results
-as the gold query.
+as the gold query. This is a proof of concept: it shows what fine-tuning teaches and what it does not.
 
 ```
 Q:  Quanti deputati ha Fratelli d'Italia?          ("How many deputies does Fratelli d'Italia have?")
@@ -84,12 +84,13 @@ From the repo root, with `source .venv/bin/activate`:
 | 2. paraphrases (Mistral API) | `python scripts/genera_dataset.py riformula` |
 | 3. mlx-lm files and test sets | `python scripts/costruisci_dataset.py` |
 | 4. LoRA training (~10 hours) | `python scripts/addestra.py --config configs/lora_8b.yaml` |
-| 5. checkpoint choice, on the validation set | `bash strumenti/curva.sh` |
+| 5. checkpoint choice, on the validation set | `bash scripts/curva.sh` |
 | 6. evaluation on the test sets | `python scripts/valuta_modello.py --nome lora_8b_test --adapter adapters/lora_8b`<br>`python scripts/valuta_modello.py --nome baseline_8b_3shot --shot 3` |
-| 7. tables and charts | `python strumenti/risultati.py && python strumenti/grafici.py` |
+| 7. tables and charts | `python scripts/risultati.py && python scripts/grafici.py` |
 
 Steps 1 and 2 resume where they stopped. `python scripts/genera_dataset.py stato` shows progress.
-Steps 5 and 6 run the queries on the local copy of the data (see below) or, with `--motore endpoint`, on dati.camera.it.
+Steps 5 and 6 run the queries on a [local copy](copia_locale/README.md) of the data, because the Chamber's endpoint is
+suspended; once it reopens, `--motore endpoint` uses it.
 
 ## Reproducing the experiment
 
@@ -98,34 +99,11 @@ Steps 5 and 6 run the queries on the local copy of the data (see below) or, with
 | what | command | time | needs |
 |---|---|---|---|
 | tables and charts | `python scripts/riproduci.py numeri` | seconds | this repo only |
-| query execution | `python scripts/riproduci.py valutazione` | ~2 minutes | local copy of the data |
-| query generation | `python scripts/riproduci.py generazione` | ~10 hours | model and adapter |
-| a sample of the generation | `python scripts/riproduci.py generazione -n 2` | minutes | model and adapter |
+| query execution | `python scripts/riproduci.py valutazione` | ~2 minutes | [local copy](copia_locale/README.md) of the data |
+| query generation | `python scripts/riproduci.py generazione` (`-n 2` for a sample) | ~10 hours | model and adapter |
 
-The repo contains the dataset, the generated queries, the outcome of every question and the results the public endpoint
-gave for the gold queries. Library versions and model revision are pinned; `data/impronte.sha256` has the hashes of
-model, adapter, dumps and local copy. Training uses a fixed seed, but we have not checked that it gives the same
-weights again.
-
-**Not published yet:** the adapter (178 MB) and the local-copy files (420 MB). Without the former you have to retrain;
-without the latter you have to rebuild the copy, or use `--motore endpoint`.
-
-### Local copy of the data
-
-The Chamber's endpoint is suspended and due to reopen by 25 January 2027. The local copy uses the same engine,
-Virtuoso, and only listens on your own machine (D35):
-
-```
-brew install virtuoso
-python strumenti/scarica_dump.py                      # RDF dumps from dati.camera.it, ~105 MB
-python strumenti/virtuoso.py prepara VOTES_FOLDER     # writes the files to load
-python strumenti/virtuoso.py avvia                    # start
-python strumenti/virtuoso.py carica                   # load 48 million triples, ~1 minute
-python strumenti/verifica_copia.py                    # gold queries: 910 of 1,023 match the endpoint
-```
-
-`VOTES_FOLDER` holds `votazioni.csv` and `voti_deputati.csv`, the individual votes that are not in the dumps. The dumps
-change over time, so today's may give a slightly different copy. `python strumenti/virtuoso.py ferma` stops it.
+The repo contains the dataset, the generated queries and the outcome of every question. Two things are too large for it:
+the adapter (step 4 rebuilds it, though the weights may not come out identical) and the copy of the data.
 
 ## Layout
 
@@ -133,15 +111,16 @@ The code, comments and docs are in Italian, like the task itself.
 
 | folder | contents |
 |---|---|
-| `quorum/` | library: SPARQL endpoint and cache, local copy, templates and placeholders, teacher models (API), prompt, evaluation |
+| `quorum/` | library: query execution (endpoint or local copy), templates and placeholders, teacher models (API), prompt, evaluation |
 | `templates/` | the 75 question templates (phrasings + gold query with placeholders) |
-| `scripts/` | the pipeline steps |
-| `strumenti/` | utilities: local copy of the data, tables and charts, error analysis, SPARQL from the terminal, model download |
+| `scripts/` | the pipeline steps, from dataset generation to tables and charts |
+| `copia_locale/` | the Chamber's data in a local Virtuoso |
+| `strumenti/` | utilities: error analysis, SPARQL from the terminal, model download |
 | `configs/` | `lora_8b.yaml` (training), `alias_gruppi.yaml` (group nicknames), `prezzi.yaml` (API prices, €) |
-| `data/` | `dataset/` (generated, with the endpoint's results), `mlx/` and `test/` (derived from `dataset/`) |
+| `data/` | `dataset/` (questions, gold queries and the endpoint's answers); step 3 derives `mlx/` and `test/` |
 | `docs/` | `RISULTATI.md` (results), `DECISIONI.md` (every design decision, numbered), `TIPI_DOMANDA.md` (question types), `DIFFICOLTA.md` (data pitfalls) |
 | `esplorazione/` | preliminary work: data schema, first LoRA smoke test, choice of teacher models |
-| `eval/` | generated queries and results of every evaluation (`*_locale`: run on the local copy) |
+| `eval/` | generated queries and results, question by question (`*_locale`: run on the local copy) |
 | `adapters/` | LoRA weights (not in git) |
 
 ## Setup

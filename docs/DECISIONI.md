@@ -165,7 +165,7 @@ già nella XVIII 164 ≤ 400 (T70, T29).
 ## Dataset
 
 **D31 — Insegnanti: 50% GLM 5.3 e 50% Mistral Large 4.** Prova su 50 domande × 5
-riformulazioni per modello (`scripts/prova_insegnanti.py`, `scripts/valuta_alla_cieca.py`):
+riformulazioni per modello (`esplorazione/08_scelta_insegnanti/prova_insegnanti.py`, `esplorazione/08_scelta_insegnanti/valuta_alla_cieca.py`):
 
 | modello | errori di senso (controllo a mano) | voto alla cieca (20 domande) | costo / 10 domande | tempo / 10 domande |
 |---|---|---|---|---|
@@ -219,13 +219,13 @@ log completo in `eval/lora_8b/training_log.txt`, grafico in `docs/grafici/loss.p
 - **Loss.** Validazione: 1,44 → 0,054 (passo 250) → 0,035 (500), poi piatta tra 0,031 e 0,037
   fino alla fine, senza risalite (nessun overfitting), con la train loss allo stesso livello.
   Sui template visti la loss si satura in ~500 passi (~2.000 esempi); se i passi successivi
-  servono lo dice l'accuratezza in esecuzione dei checkpoint (`strumenti/curva.sh`), non la loss.
+  servono lo dice l'accuratezza in esecuzione dei checkpoint (`scripts/curva.sh`), non la loss.
 - Il checkpoint si sceglie con l'accuratezza in esecuzione sulla **validazione**
   (`data/test/valid_esecuzione.jsonl`, 173 domande), mai sul test.
 
 ## Valutazione
 
-**D35 — Copia locale dei dati in Virtuoso, per la valutazione.** Nel dicembre 2026 l'endpoint della Camera è
+**D35 — Copia locale dei dati in Virtuoso, per la valutazione** (`copia_locale/`). Nel dicembre 2026 l'endpoint della Camera è
 stato sospeso per manutenzione (riapertura annunciata entro il 25 gennaio 2027), con i dataset già pronti e
 le query ancora da valutare. Gold e generate si eseguono tutte e due sulla copia, mai una qui e una là.
 - **Fonti.** I dump RDF della XIX su dati.camera.it; i voti individuali, che nei dump non ci sono, dal CSV del

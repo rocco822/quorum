@@ -40,10 +40,6 @@ def _richiesta(metodo, percorso, corpo=None, timeout=300):
         return json.loads(r.read())
 
 
-def elenca_modelli():
-    return [m["id"] for m in _richiesta("GET", "/models")["data"]]
-
-
 def spesa_totale():
     if not os.path.exists(REGISTRO):
         return 0.0
