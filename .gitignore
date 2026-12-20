@@ -24,13 +24,12 @@ data/dataset/backup/
 data/mlx/
 data/test/
 
-# collegamenti temporanei ai checkpoint per la valutazione
-eval/_checkpoint/
+# collegamenti ai checkpoint e prove di scripts/riproduci.py
+eval/_*/
 
 # dump RDF della Camera e copia locale (si rifanno con strumenti/scarica_dump.py)
 data/dump/
 data/copia_locale/
 data/virtuoso/
 data/copia_locale.nuova/
-data/adesioni_xix.csv
 data/copia_locale_verifica*.jsonl

@@ -114,6 +114,7 @@ Quando arriva il RAG si rifà il training e si confrontano le due versioni.
    Le domande "gruppo in un anno" si rispondono con i totali (punto 2) o non si generano.
 
 **D22 — Niente copia locale del database: usiamo l'endpoint pubblico, con garbo.**
+*Superata da D35 per la valutazione; resta valida per la generazione del dataset.*
 Valutata e scartata una copia locale della XIX in un triple store (Oxigraph):
 aumenta la complessità e sposta il focus del progetto dal modello all'infrastruttura,
 e per la demo il limite dell'endpoint pubblico resterebbe comunque.
@@ -221,6 +222,30 @@ log completo in `eval/lora_8b/training_log.txt`, grafico in `docs/grafici/loss.p
   servono lo dice l'accuratezza in esecuzione dei checkpoint (`strumenti/curva.sh`), non la loss.
 - Il checkpoint si sceglie con l'accuratezza in esecuzione sulla **validazione**
   (`data/test/valid_esecuzione.jsonl`, 173 domande), mai sul test.
+
+## Valutazione
+
+**D35 — Copia locale dei dati in Virtuoso, per la valutazione.** Nel dicembre 2026 l'endpoint della Camera è
+stato sospeso per manutenzione (riapertura annunciata entro il 25 gennaio 2027), con i dataset già pronti e
+le query ancora da valutare. Gold e generate si eseguono tutte e due sulla copia, mai una qui e una là.
+- **Fonti.** I dump RDF della XIX su dati.camera.it; i voti individuali, che nei dump non ci sono, dal CSV del
+  progetto votazioniGraph; le adesioni ai gruppi, che nei dump sono citate ma non descritte, ricostruite in
+  `data/adesioni_xix.csv` dai risultati di T26 e dai voti.
+- **Motore.** Virtuoso, lo stesso dell'endpoint. Provato prima Oxigraph: su 1.023 query gold distinte 160
+  andavano in timeout e altre davano risultati diversi per differenze tra i motori (divisione tra interi, ambito dei FILTER).
+- **Controllo.** Ogni query gold è confrontata con il risultato che aveva dato l'endpoint: 955 domande su 1.042
+  sono verificate, e solo quelle entrano nei risultati. Le altre 87 dipendono quasi tutte da dati che mancano (deputati
+  delle legislature precedenti, motivo dell'assenza, relatori delle leggi) o registrati in modo diverso.
+- **Difetto di Virtuoso 7.2.17.** `SELECT (STR(?d) AS ?g) ... GROUP BY ?d`, con `STR(?d)` anche in un FILTER, dà
+  lo stesso valore a tutti i gruppi. `quorum/locale.py` riscrive l'espressione con `MIN(...)`, che non cambia il
+  significato. Ogni tanto (poche query su mille) una fallisce per un timeout casuale: viene ritentata.
+- **T75, dove sbaglia l'endpoint.** In `COUNT(DISTINCT ?x)` conta anche il valore vuoto: 1 presenza in più a chi ha
+  almeno un'assenza. La copia coincide con i voti nel CSV su tutte le 741 righe, quindi T75 vale come verificata.
+
+**D36 — Nei risultati contano solo le gold verificate e non vuote.** Se la gold non ha righe (o ha solo zeri), una
+query sbagliata che non trova niente risulta esatta. Contando anche quei casi, sui template mai visti il modello
+senza fine-tuning avrebbe il 17,6% e il LoRA l'8,8%; senza, 0% e 3,9%. Il conteggio completo resta in
+`docs/RISULTATI.md`.
 
 ## Estensioni future
 

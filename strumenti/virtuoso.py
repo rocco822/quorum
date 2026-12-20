@@ -8,6 +8,7 @@
 
 Serve `brew install virtuoso`. Prima vanno fatti scarica_dump.py e adesioni.py: i dati e i loro
 limiti sono quelli descritti in copia_locale.py. Il server ascolta solo su 127.0.0.1.
+Chi ha già i file .nt.gz (elenco in data/impronte.sha256) li mette in data/virtuoso/carico/ e salta "prepara".
 """
 import glob
 import gzip
@@ -87,8 +88,11 @@ def prepara(cartella):
     os.makedirs(CARICO)
     t0 = time.time()
 
+    def apri(nome):   # mtime=0: a parità di dati il file è identico byte per byte (data/impronte.sha256)
+        return gzip.GzipFile(os.path.join(CARICO, nome + ".nt.gz"), "wb", 1, mtime=0)
+
     def scrivi(nome, blocchi):
-        with gzip.open(os.path.join(CARICO, nome + ".nt.gz"), "wb", compresslevel=1) as g:
+        with apri(nome) as g:
             for b in blocchi:
                 g.write(b)
 
@@ -105,7 +109,7 @@ def prepara(cartella):
     nt = lambda quads: (f"{q.subject} {q.predicate} {q.object} .\n".encode("utf-8") for q in quads)  # noqa: E731
     scrivi("votazioni_mancanti", nt(cl.triple_votazioni(cartella, presenti)))
     scrivi("adesioni", nt(cl.triple_adesioni()))
-    file = [gzip.open(os.path.join(CARICO, f"voti_{i}.nt.gz"), "wb", compresslevel=1) for i in range(8)]
+    file = [apri(f"voti_{i}") for i in range(8)]
     for i, b in enumerate(cl.triple_voti(os.path.join(cartella, "voti_deputati.csv"))):
         file[i // 50 % 8].write(b)
     for f in file:

@@ -4,12 +4,14 @@
 
 1. loss.png                 train loss e val loss durante il training (dai log)
 2. curva_apprendimento.png  accuratezza in esecuzione sulla validazione per checkpoint (eval/lora_8b_ck*_valid)
-3. livelli.png              accuratezza per livello di test: baseline vs LoRA (eval/*/riepilogo.json)
+3. livelli.png, levels.png  accuratezza sui tre livelli di test: LoRA e baseline (in italiano e in inglese),
+                            sulle stesse domande delle tabelle di strumenti/risultati.py
 """
 import glob
 import json
 import os
 import re
+import sys
 
 import matplotlib
 
@@ -17,10 +19,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import risultati  # noqa: E402
+
 USCITA = os.path.join(RADICE, "docs", "grafici")
 
 # palette di riferimento (validata per daltonismo): ordine fisso delle serie
-BLU, ARANCIO, ACQUA = "#257de0", "#f47230", "#00b894"
+BLU, ARANCIO = "#257de0", "#f47230"
 INK, INK2, GRIGLIA, ASSE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 plt.rcParams.update({
     "font.size": 10, "axes.edgecolor": ASSE, "axes.labelcolor": INK2, "xtick.color": INK2,
@@ -90,49 +95,51 @@ def grafico_curva(rie):
     ax.plot(passi, [v["esatte"] * 100 for _, v in punti], color=BLU, linewidth=2, marker="o", markersize=6,
             markeredgecolor="white", markeredgewidth=1.5)
     for p, v in punti:
-        ax.annotate(f"{v['esatte']:.0%}", (p, v["esatte"] * 100), textcoords="offset points", xytext=(0, -15),
-                    ha="center", color=INK, fontsize=9)
-    ax.set_ylim(0, 100)
+        ax.annotate(f"{v['esatte']:.0%}", (p, v["esatte"] * 100), textcoords="offset points",
+                    xytext=(0, -15) if p == passi[-1] else (6, -12), ha="center" if p == passi[-1] else "left",
+                    color=INK, fontsize=9)
+    ax.set_ylim(0, 104)
+    ax.set_yticks(range(0, 101, 20))
     ax.set_xlabel("checkpoint (passo di training; 1 epoca ≈ 3.070 passi)")
     ax.set_ylabel("% risultato identico al gold")
     ax.set_title(f"Accuratezza in esecuzione sulla validazione ({punti[0][1]['n']} domande)", loc="left")
     return salva(fig, "curva_apprendimento.png")
 
 
-def grafico_livelli(rie):
-    livelli = ["test_template", "test_valori", "test_formulazione"]
-    etichette = {"test_template": "template\nmai visti", "test_valori": "valori\nmai visti",
-                 "test_formulazione": "formulazioni\nnuove"}
-    candidati = [("baseline_8b_0shot", "8B senza fine-tuning (0-shot)", ACQUA),
-                 ("baseline_8b_3shot", "8B senza fine-tuning (3-shot)", ARANCIO)]
-    candidati += [(n, "8B + LoRA" + (f" (passo {r['checkpoint']})" if r.get("checkpoint") else ""), BLU)
-                  for n, r in sorted(rie.items()) if n.startswith("lora_8b") and "test_template" in r["risultati"]][:1]
-    serie = [(lab, col, rie[n]["risultati"]) for n, lab, col in candidati if n in rie
-             and any(l in rie[n]["risultati"] for l in livelli)]
-    if not serie:
-        return None
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    larghezza = 0.8 / len(serie)
-    for i, (lab, col, ris) in enumerate(serie):
-        xs = [j + (i - (len(serie) - 1) / 2) * larghezza for j in range(len(livelli))]
-        ys = [ris[l]["esatte"] * 100 if l in ris else 0 for l in livelli]
-        barre = ax.bar(xs, ys, width=larghezza - 0.03, color=col, label=lab, edgecolor="white", linewidth=1)
-        for b, y in zip(barre, ys):
-            ax.annotate(f"{y:.0f}%", (b.get_x() + b.get_width() / 2, y), textcoords="offset points",
-                        xytext=(0, 3), ha="center", color=INK, fontsize=9)
-    ax.set_xticks(range(len(livelli)), [etichette[l] for l in livelli])
-    ax.set_ylim(0, 105)
-    ax.set_ylabel("% risultato identico al gold")
-    ax.set_title("Accuratezza in esecuzione sui tre livelli di test", loc="left")
-    ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), ncol=len(serie))
-    return salva(fig, "livelli.png")
+def grafico_livelli(lingua):
+    t = {"it": dict(file="livelli.png", titolo="Il LoRA risponde sui tipi di domanda che ha visto, non su quelli nuovi",
+                    x="% di domande con lo stesso risultato della query gold", lora="8B + LoRA", base="8B senza fine-tuning, 3 esempi",
+                    livelli=["tipi di domanda\nmai visti", "deputati e\nprovvedimenti mai visti", "domande nuove\nsu tipi noti"]),
+         "en": dict(file="levels.png", titolo="LoRA answers the question types it has seen, not new ones",
+                    x="% of questions with the same result as the gold query", lora="8B + LoRA", base="8B without fine-tuning, 3-shot",
+                    livelli=["unseen\nquestion types", "unseen deputies\nand bills", "new questions of\nknown types"])}[lingua]
+    fig, ax = plt.subplots(figsize=(8, 3.9))
+    quante = []
+    for nome, etichetta, colore, sposta in ((risultati.LORA, t["lora"], BLU, -0.17), (risultati.BASE, t["base"], ARANCIO, 0.17)):
+        righe = [risultati.affidabili(nome, l) for l in risultati.LIVELLI]
+        quante = [len(r) for r in righe]
+        valori = [100 * sum(x["esatto"] for x in r) / len(r) for r in righe]
+        ys = [i + sposta for i in range(len(valori))]
+        ax.barh(ys, valori, height=0.3, color=colore, label=etichetta)
+        for y, v in zip(ys, valori):
+            ax.annotate(f"{v:.0f}%", (v, y), textcoords="offset points", xytext=(5, 0), va="center", color=INK, fontsize=10)
+    ax.set_yticks(range(len(quante)), [f"{e}\n(n = {n})" for e, n in zip(t["livelli"], quante)])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 108)
+    ax.set_xticks(range(0, 101, 20))
+    ax.set_xlabel(t["x"])
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_axisbelow(True)
+    fig.suptitle(t["titolo"], x=0.01, ha="left", fontsize=12, fontweight="bold", color=INK)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0, 0.94), ncol=2)
+    return salva(fig, t["file"], (0, 0, 1, 0.91))
 
 
-def salva(fig, nome):
+def salva(fig, nome, spazio=(0, 0, 1, 1)):
     os.makedirs(USCITA, exist_ok=True)
     p = os.path.join(USCITA, nome)
-    fig.tight_layout()
+    fig.tight_layout(rect=spazio)
     fig.savefig(p, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return p
@@ -140,7 +147,7 @@ def salva(fig, nome):
 
 if __name__ == "__main__":
     rie = riepiloghi()
-    for f in (grafico_loss, lambda: grafico_curva(rie), lambda: grafico_livelli(rie)):
+    for f in (grafico_loss, lambda: grafico_curva(rie), lambda: grafico_livelli("it"), lambda: grafico_livelli("en")):
         p = f()
         if p:
             print("scritto", os.path.relpath(p, RADICE))

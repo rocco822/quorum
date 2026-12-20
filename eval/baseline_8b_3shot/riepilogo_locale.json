@@ -1,6 +1,6 @@
 {
   "nome": "baseline_8b_3shot",
-  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "modello": "Ministral-3-8B-Instruct-2512-bf16",
   "adapter": null,
   "checkpoint": null,
   "shot": 3,

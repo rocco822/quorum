@@ -186,7 +186,8 @@ def main():
         print(f"\nQuery generate in {p_gen}. Per valutarle: stesso comando senza --solo-genera.")
         return
     rie = riepilogo(fatte)
-    json.dump(dict(nome=a.nome, modello=a.modello, adapter=a.adapter, checkpoint=a.checkpoint, shot=a.shot,
+    json.dump(dict(nome=a.nome, modello=os.path.basename(os.path.normpath(a.modello)),
+                   adapter=a.adapter and os.path.relpath(a.adapter, RADICE), checkpoint=a.checkpoint, shot=a.shot,
                    motore=a.motore, risultati=rie),
               open(os.path.join(cartella, f"riepilogo{suffisso}.json"), "w"), indent=2, ensure_ascii=False)
     if saltate:

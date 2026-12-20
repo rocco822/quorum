@@ -2,7 +2,7 @@
 #   python scripts/addestra.py --config configs/lora_8b.yaml   (non mlx_lm.lora: vedi lo script)
 # Ogni opzione si può sovrascrivere da riga di comando (es. --iters 30 per una prova).
 
-model: /Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16   # percorso assoluto: mlx-lm non espande ~
+model: ~/local/modelli/Ministral-3-8B-Instruct-2512-bf16   # ~ lo espande scripts/addestra.py
 train: true
 data: data/mlx                       # train.jsonl e valid.jsonl, formato "messages" (chat)
 adapter_path: adapters/lora_8b       # qui finiscono i pesi LoRA (pochi MB) e questa config

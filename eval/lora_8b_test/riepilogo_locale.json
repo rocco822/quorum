@@ -1,6 +1,6 @@
 {
   "nome": "lora_8b_test",
-  "modello": "/Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16",
+  "modello": "Ministral-3-8B-Instruct-2512-bf16",
   "adapter": "adapters/lora_8b",
   "checkpoint": null,
   "shot": 0,

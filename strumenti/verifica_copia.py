@@ -1,4 +1,4 @@
-"""Confronta la copia locale con l'endpoint: riesegue le query gold e le paragona alla cache.
+"""Confronta la copia locale con l'endpoint: riesegue le query gold e le paragona ai risultati salvati.
 
   python strumenti/verifica_copia.py [--per-template 3] [--secondi 15] [--processi 2] [--motore virtuoso|oxigraph]
 
@@ -14,9 +14,10 @@ import time
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RADICE)
-from quorum.cache import _chiave, _percorso  # noqa: E402
+from quorum.cache import _chiave  # noqa: E402
 from quorum.locale import Esecutore, EsecutoreVirtuoso  # noqa: E402
-from quorum.valuta import confronta  # noqa: E402
+from quorum.valuta import confronta, righe_endpoint  # noqa: E402
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -45,7 +46,7 @@ def main():
                 x = next(coda, None)
             if x is None:
                 return e.chiudi()
-            attese = json.load(open(_percorso(_chiave(x["sparql"])), encoding="utf-8"))["righe"]
+            attese = righe_endpoint(x["sparql"])
             t = time.time()
             righe, err = e.esegui(x["sparql"])
             ok, f1 = (False, 0.0) if err else confronta(attese, righe)
@@ -65,7 +66,7 @@ def main():
         if set(t[k]) != {"uguali"}:
             print(k, dict(t[k]))
     n = sum(e["uguale"] for e in esiti)
-    print(f"uguali alla cache: {n}/{len(esiti)}; template tutti uguali: {sum(set(c) == {'uguali'} for c in t.values())}/{len(t)}; {time.time() - t0:.0f} s")
+    print(f"uguali all'endpoint: {n}/{len(esiti)}; template tutti uguali: {sum(set(c) == {'uguali'} for c in t.values())}/{len(t)}; {time.time() - t0:.0f} s")
 
 
 if __name__ == "__main__":

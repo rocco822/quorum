@@ -1,9 +1,15 @@
-# Pipeline (Python 3.12, macOS con Apple Silicon per MLX)
+# Python 3.12, macOS con Apple Silicon (MLX). Versioni esatte usate per training e valutazione.
+mlx==0.32.5
 mlx-lm==0.32.2
+transformers==5.26.0
+numpy==2.5.5
 python-dotenv==1.2.4
-pyyaml
-matplotlib
+PyYAML==6.0.4
+matplotlib==3.11.2
+
+# Copia locale dei dati (strumenti/copia_locale.py e virtuoso.py)
+pyoxigraph==0.5.14
 
 # Solo per alcuni script in esplorazione/
-pandas
-SPARQLWrapper
+pandas==3.1.2
+SPARQLWrapper==2.0.0
