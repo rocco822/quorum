@@ -80,7 +80,9 @@ dei dati, perché l'endpoint della Camera è sospeso; quando riapre, `--motore e
 | generazione delle query | `python scripts/riproduci.py generazione` (`-n 2` per un campione) | ~10 ore | modello e adapter |
 
 Nella repo ci sono il dataset, le query generate e i risultati domanda per domanda. Non ci sono, perché troppo
-grandi, l'adapter (si rifà con il passo 4, ma non è detto che i pesi vengano identici) e la copia dei dati.
+grandi, i pesi dell'adapter (si rifanno con il passo 4, ma non è detto che vengano identici) e la copia dei dati.
+Per la copia servono anche due file di voti scaricati prima della sospensione: finché l'endpoint non riapre, da zero
+si possono rifare solo la prima e la terza riga.
 
 ## Struttura
 
@@ -96,7 +98,7 @@ grandi, l'adapter (si rifà con il passo 4, ma non è detto che i pesi vengano i
 | `docs/` | `RISULTATI.md`, `DECISIONI.md` (tutte le scelte, numerate), `TIPI_DOMANDA.md`, `DIFFICOLTA.md` |
 | `esplorazione/` | il lavoro preliminare: schema dei dati, prima prova LoRA, scelta degli insegnanti |
 | `eval/` | query generate e risultati, domanda per domanda (`*_locale`: eseguite sulla copia locale) |
-| `adapters/` | pesi LoRA (fuori da git) |
+| `adapters/` | [scheda](adapters/lora_8b/README.md) e impostazioni dell'adapter; i pesi sono fuori da git |
 
 ## Installazione
 
@@ -109,3 +111,8 @@ cp .env.example .env                 # e inserire MISTRAL_API_KEY (serve solo pe
 brew install aria2
 strumenti/scarica_modello.sh         # Ministral 3 8B (18 GB) in ~/local/modelli
 ```
+
+## Licenza
+
+Codice: [Apache 2.0](LICENSE). Dati in `data/`, `eval/` ed `esplorazione/*/risultati/`: della Camera dei deputati,
+[CC BY-SA 4.0](LICENSE-DATA.md).

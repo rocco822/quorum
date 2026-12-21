@@ -181,8 +181,9 @@ Il ragionamento è al minimo (`reasoning_effort=low`; su Large 4 non si può spe
 Lezione di metodo: il voto alla cieca non vede gli errori che richiedono di conoscere la
 query (es. «africano» → "legge africana" perde la parola cercata nel titolo); il controllo
 automatico delle ancore non vede la naturalezza. Servono tutti e due.
-Termini d'uso: GLM 5.3 ha una licenza aperta che non dice nulla sugli output. Su Mistral,
-prima di pubblicare il dataset, va letta la Usage Policy completa. Large 4 è in anteprima,
+Termini d'uso: GLM 5.3 ha una licenza aperta che non dice nulla sugli output. Nei termini
+commerciali di Mistral (versione del 25/9/2026, letti il 21/12/2026) gli output sono di chi li genera, e il divieto
+di usarli per addestrare modelli concorrenti riguarda solo le immagini. Large 4 è in anteprima,
 quindi Mistral può usare i nostri prompt per addestrare i suoi modelli: va bene, sono dati pubblici.
 
 **D32 — Divisione del dataset, decisa al momento della generazione** (`scripts/genera_dataset.py`):

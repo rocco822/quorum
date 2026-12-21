@@ -49,7 +49,7 @@ Spesa API registrata: 3.28 €
 
 ===== 02:17:19  tolgo le domande vecchie di T16 =====
 base: -70  scarti: -6  riformulazioni: -70
-Fatto. Copia di sicurezza in /Users/roccopanizzi/local/progetti/quorum/data/dataset/backup/20261205-021719
+Fatto. Copia di sicurezza in data/dataset/backup/20261205-021719
 
 ===== 02:17:19  rigenero T16 =====
 
@@ -135,7 +135,7 @@ Loading pretrained model
 Loading datasets
 Training
 ╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│    model           /Users/roccopanizzi/local/modelli/Ministral-3-8B-Instruct-2512-bf16                               │
+│    model           ~/local/modelli/Ministral-3-8B-Instruct-2512-bf16                                                 │
 │    type            lora · -1 layers · rank 16                                                                        │
 │    dataset         data/mlx                                                                                          │
 │    optimizer       adam · lr 1.0e-04                                                                                 │

@@ -103,7 +103,9 @@ suspended; once it reopens, `--motore endpoint` uses it.
 | query generation | `python scripts/riproduci.py generazione` (`-n 2` for a sample) | ~10 hours | model and adapter |
 
 The repo contains the dataset, the generated queries and the outcome of every question. Two things are too large for it:
-the adapter (step 4 rebuilds it, though the weights may not come out identical) and the copy of the data.
+the adapter weights (step 4 rebuilds them, though they may not come out identical) and the copy of the data. The copy also
+needs two files of votes downloaded before the suspension, so until the endpoint reopens only the first and third rows can
+be redone from scratch.
 
 ## Layout
 
@@ -121,7 +123,7 @@ The code, comments and docs are in Italian, like the task itself.
 | `docs/` | `RISULTATI.md` (results), `DECISIONI.md` (every design decision, numbered), `TIPI_DOMANDA.md` (question types), `DIFFICOLTA.md` (data pitfalls) |
 | `esplorazione/` | preliminary work: data schema, first LoRA smoke test, choice of teacher models |
 | `eval/` | generated queries and results, question by question (`*_locale`: run on the local copy) |
-| `adapters/` | LoRA weights (not in git) |
+| `adapters/` | [adapter card](adapters/lora_8b/README.md) and settings; the weights are not in git |
 
 ## Setup
 
@@ -134,3 +136,8 @@ cp .env.example .env                 # add MISTRAL_API_KEY (only needed for step
 brew install aria2
 strumenti/scarica_modello.sh         # Ministral 3 8B (18 GB) into ~/local/modelli
 ```
+
+## License
+
+Code: [Apache 2.0](LICENSE). Data in `data/`, `eval/` and `esplorazione/*/risultati/`: from the Italian Chamber of Deputies,
+[CC BY-SA 4.0](LICENSE-DATA.md).

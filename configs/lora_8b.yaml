@@ -5,7 +5,7 @@
 model: ~/local/modelli/Ministral-3-8B-Instruct-2512-bf16   # ~ lo espande scripts/addestra.py
 train: true
 data: data/mlx                       # train.jsonl e valid.jsonl, formato "messages" (chat)
-adapter_path: adapters/lora_8b       # qui finiscono i pesi LoRA (pochi MB) e questa config
+adapter_path: adapters/lora_8b       # qui finiscono i pesi LoRA (178 MB) e questa config
 seed: 0
 
 # ── Dove mettere LoRA ──────────────────────────────────────────────────────────

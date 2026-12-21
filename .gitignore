@@ -4,7 +4,10 @@
 
 # pesi e adapter (troppo grandi per git)
 adapters/*
-!adapters/.gitkeep
+!adapters/lora_8b/
+adapters/lora_8b/*
+!adapters/lora_8b/README.md
+!adapters/lora_8b/adapter_config.json
 esplorazione/**/adapter/
 *.safetensors
 
