@@ -10,7 +10,8 @@ tags: [lora, mlx, sparql, text-to-sparql, italian]
 # quorum: Ministral 3 8B LoRA, Italian questions → SPARQL
 
 LoRA adapter that turns questions in Italian into SPARQL queries over the open data of the Italian Chamber of Deputies
-([dati.camera.it](https://dati.camera.it/sparql), OCD ontology, 19th legislature). It is a proof of concept.
+([dati.camera.it](https://dati.camera.it/sparql), OCD ontology, 19th legislature). It is a proof of concept: code, dataset
+and full results are in the [quorum repo](https://github.com/rocco822/quorum).
 
 ## Results
 
@@ -28,7 +29,13 @@ query is wrong, and most of them still run without errors, so nothing warns you.
 ## Use
 
 It needs MLX, so a Mac with Apple Silicon, and the prompt used in training, which includes today's date.
-From the root of the quorum repo, with the weights in `adapters/lora_8b/`:
+From the root of the quorum repo, download the weights:
+
+```
+hf download roccopan/quorum-ministral-3-8b-lora adapters.safetensors --local-dir adapters/lora_8b
+```
+
+Then `python scripts/chiedi.py "Quanti deputati ha Fratelli d'Italia?"` writes the query and runs it. From Python:
 
 ```python
 from mlx_lm import generate, load

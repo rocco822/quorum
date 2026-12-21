@@ -41,8 +41,8 @@ FILTER(STR(?inizio_mandato) <= "20261221" && (!BOUND(?fine_mandato) || STR(?fine
 Senza domanda lo script continua a chiederne, così il modello si carica una volta sola. Per ogni query servono 10-30
 secondi.
 
-Servono il modello base ([Installazione](#installazione)), i pesi dell'adapter, che non sono in git (si rifanno con il
-[passo 4](#pipeline)), e la [copia locale](copia_locale/README.md) dei dati, da avviare con
+Servono il modello base e i [pesi dell'adapter](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora)
+([Installazione](#installazione)), e la [copia locale](copia_locale/README.md) dei dati, da avviare con
 `python copia_locale/virtuoso.py avvia`. Senza la copia si vede comunque la query, ma non il risultato.
 
 ## Risultati
@@ -114,10 +114,10 @@ dei dati, perché l'endpoint della Camera è sospeso; quando riapre, `--motore e
 | esecuzione delle query | `python scripts/riproduci.py valutazione` | ~2 minuti | [copia locale](copia_locale/README.md) dei dati |
 | generazione delle query | `python scripts/riproduci.py generazione` (`-n 2` per un campione) | ~10 ore | modello e adapter |
 
-Nella repo ci sono il dataset, le query generate e i risultati domanda per domanda. Non ci sono, perché troppo
-grandi, i pesi dell'adapter (si rifanno con il passo 4, ma non è detto che vengano identici) e la copia dei dati.
-Per la copia servono anche due file di voti scaricati prima della sospensione: finché l'endpoint non riapre, da zero
-si possono rifare solo la prima e la terza riga.
+Nella repo ci sono il dataset, le query generate e i risultati domanda per domanda. I pesi dell'adapter sono su
+[Hugging Face](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora) (il passo 4 li riaddestra, ma non è detto che
+vengano identici). La copia dei dati è troppo grande per la repo, e per farla servono anche due file di voti scaricati
+prima della sospensione: finché l'endpoint non riapre, da zero si possono rifare solo la prima e la terza riga.
 
 ## Struttura
 
@@ -133,7 +133,7 @@ si possono rifare solo la prima e la terza riga.
 | `docs/` | `RISULTATI.md`, `DECISIONI.md` (tutte le scelte, numerate), `TIPI_DOMANDA.md`, `DIFFICOLTA.md` |
 | `esplorazione/` | il lavoro preliminare: schema dei dati, prima prova LoRA, scelta degli insegnanti |
 | `eval/` | query generate e risultati, domanda per domanda (`*_locale`: eseguite sulla copia locale) |
-| `adapters/` | [scheda](adapters/lora_8b/README.md) e impostazioni dell'adapter; i pesi sono fuori da git |
+| `adapters/` | [scheda](adapters/lora_8b/README.md) e impostazioni dell'adapter; i pesi sono su [Hugging Face](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora) |
 
 ## Installazione
 
@@ -145,6 +145,7 @@ pip install -r requirements.txt
 cp .env.example .env                 # e inserire MISTRAL_API_KEY (serve solo per il passo 2)
 brew install aria2
 strumenti/scarica_modello.sh         # Ministral 3 8B (18 GB) in ~/local/modelli
+hf download roccopan/quorum-ministral-3-8b-lora adapters.safetensors --local-dir adapters/lora_8b
 ```
 
 ## Licenza

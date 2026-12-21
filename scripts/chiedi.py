@@ -75,7 +75,8 @@ def main():
     if not os.path.isdir(MODELLO):
         sys.exit(f"manca il modello base in {MODELLO}: strumenti/scarica_modello.sh")
     if not os.path.exists(os.path.join(ADAPTER, "adapters.safetensors")):
-        sys.exit("mancano i pesi dell'adapter in adapters/lora_8b/: non sono in git, si rifanno con scripts/addestra.py")
+        sys.exit("mancano i pesi dell'adapter. Per scaricarli:\n   hf download roccopan/quorum-ministral-3-8b-lora "
+                 "adapters.safetensors --local-dir adapters/lora_8b")
 
     print(f"{Y}Attenzione: il modello è affidabile solo sui 65 tipi di domanda visti in training.{X}")
     from mlx_lm import generate, load  # import qui: lento

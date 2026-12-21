@@ -42,8 +42,8 @@ FILTER(STR(?inizio_mandato) <= "20261221" && (!BOUND(?fine_mandato) || STR(?fine
 The first line warns that the model is only reliable on the 65 question types seen in training. Without a question, the
 script keeps asking for one, so the model loads only once. A query takes 10–30 seconds.
 
-It needs the base model ([Setup](#setup)), the adapter weights, which are not in git ([step 4](#pipeline) rebuilds
-them), and the [local copy](copia_locale/README.md) of the data, started with `python copia_locale/virtuoso.py avvia`.
+It needs the base model and the [adapter weights](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora)
+([Setup](#setup)), and the [local copy](copia_locale/README.md) of the data, started with `python copia_locale/virtuoso.py avvia`.
 Without the copy you still see the query, but not the result.
 
 ## Results
@@ -133,10 +133,10 @@ suspended; once it reopens, `--motore endpoint` uses it.
 | query execution | `python scripts/riproduci.py valutazione` | ~2 minutes | [local copy](copia_locale/README.md) of the data |
 | query generation | `python scripts/riproduci.py generazione` (`-n 2` for a sample) | ~10 hours | model and adapter |
 
-The repo contains the dataset, the generated queries and the outcome of every question. Two things are too large for it:
-the adapter weights (step 4 rebuilds them, though they may not come out identical) and the copy of the data. The copy also
-needs two files of votes downloaded before the suspension, so until the endpoint reopens only the first and third rows can
-be redone from scratch.
+The repo contains the dataset, the generated queries and the outcome of every question. The adapter weights are on
+[Hugging Face](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora) (step 4 trains them again, though they may
+not come out identical). The copy of the data is too large to include, and it also needs two files of votes downloaded
+before the suspension, so until the endpoint reopens only the first and third rows can be redone from scratch.
 
 ## Layout
 
@@ -154,7 +154,7 @@ The code, comments and docs are in Italian, like the task itself.
 | `docs/` | `RISULTATI.md` (results), `DECISIONI.md` (every design decision, numbered), `TIPI_DOMANDA.md` (question types), `DIFFICOLTA.md` (data pitfalls) |
 | `esplorazione/` | preliminary work: data schema, first LoRA smoke test, choice of teacher models |
 | `eval/` | generated queries and results, question by question (`*_locale`: run on the local copy) |
-| `adapters/` | [adapter card](adapters/lora_8b/README.md) and settings; the weights are not in git |
+| `adapters/` | [adapter card](adapters/lora_8b/README.md) and settings; the weights are on [Hugging Face](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora) |
 
 ## Setup
 
@@ -166,6 +166,7 @@ pip install -r requirements.txt
 cp .env.example .env                 # add MISTRAL_API_KEY (only needed for step 2)
 brew install aria2
 strumenti/scarica_modello.sh         # Ministral 3 8B (18 GB) into ~/local/modelli
+hf download roccopan/quorum-ministral-3-8b-lora adapters.safetensors --local-dir adapters/lora_8b
 ```
 
 ## License
