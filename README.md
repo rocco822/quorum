@@ -10,10 +10,41 @@ write the queries from a synthetic dataset that is verified against the live end
 The metric is **execution accuracy**: the generated query must return the same results
 as the gold query. This is a proof of concept: it shows what fine-tuning teaches and what it does not.
 
+## Try it
+
+`scripts/chiedi.py` takes a question in Italian, writes the query, runs it and prints the result. A real run, asking
+"How many deputies does Fratelli d'Italia have?":
+
 ```
-Q:  Quanti deputati ha Fratelli d'Italia?          ("How many deputies does Fratelli d'Italia have?")
-A:  SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE { ?dep a ocd:deputato ; ocd:aderisce ?ad ... }
+$ python scripts/chiedi.py "Quanti deputati ha Fratelli d'Italia?"
+Attenzione: il modello è affidabile solo sui 65 tipi di domanda visti in training.
+
+SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+?dep a ocd:deputato ;
+ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+ocd:aderisce ?ad ;
+ocd:rif_mandatoCamera ?m .
+?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?inizio .
+?g <http://purl.org/dc/terms/alternative> "FDI" .
+?m ocd:startDate ?inizio_mandato .
+OPTIONAL { ?ad ocd:endDate ?fine }
+OPTIONAL { ?m ocd:endDate ?fine_mandato }
+FILTER(STR(?inizio) <= "20261221" && (!BOUND(?fine) || STR(?fine) > "20261221"))
+FILTER(STR(?inizio_mandato) <= "20261221" && (!BOUND(?fine_mandato) || STR(?fine_mandato) > "20261221"))
+}
+(generata in 20.8 s)
+
+   deputati
+   ────────
+   116
 ```
+
+The first line warns that the model is only reliable on the 65 question types seen in training. Without a question, the
+script keeps asking for one, so the model loads only once. A query takes 10–30 seconds.
+
+It needs the base model ([Setup](#setup)), the adapter weights, which are not in git ([step 4](#pipeline) rebuilds
+them), and the [local copy](copia_locale/README.md) of the data, started with `python copia_locale/virtuoso.py avvia`.
+Without the copy you still see the query, but not the result.
 
 ## Results
 

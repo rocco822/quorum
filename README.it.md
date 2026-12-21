@@ -10,6 +10,41 @@ impara a scrivere le query a partire da un dataset sintetico verificato sull'end
 La misura è l'**accuratezza in esecuzione**: la query generata deve restituire gli stessi
 risultati della query gold. È un proof of concept: mostra cosa il fine-tuning insegna e cosa no.
 
+## Provalo
+
+`scripts/chiedi.py` prende una domanda in italiano, scrive la query, la esegue e stampa il risultato. Un'esecuzione vera:
+
+```
+$ python scripts/chiedi.py "Quanti deputati ha Fratelli d'Italia?"
+Attenzione: il modello è affidabile solo sui 65 tipi di domanda visti in training.
+
+SELECT (COUNT(DISTINCT ?dep) AS ?deputati) WHERE {
+?dep a ocd:deputato ;
+ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> ;
+ocd:aderisce ?ad ;
+ocd:rif_mandatoCamera ?m .
+?ad ocd:rif_gruppoParlamentare ?g ; ocd:startDate ?inizio .
+?g <http://purl.org/dc/terms/alternative> "FDI" .
+?m ocd:startDate ?inizio_mandato .
+OPTIONAL { ?ad ocd:endDate ?fine }
+OPTIONAL { ?m ocd:endDate ?fine_mandato }
+FILTER(STR(?inizio) <= "20261221" && (!BOUND(?fine) || STR(?fine) > "20261221"))
+FILTER(STR(?inizio_mandato) <= "20261221" && (!BOUND(?fine_mandato) || STR(?fine_mandato) > "20261221"))
+}
+(generata in 20.8 s)
+
+   deputati
+   ────────
+   116
+```
+
+Senza domanda lo script continua a chiederne, così il modello si carica una volta sola. Per ogni query servono 10-30
+secondi.
+
+Servono il modello base ([Installazione](#installazione)), i pesi dell'adapter, che non sono in git (si rifanno con il
+[passo 4](#pipeline)), e la [copia locale](copia_locale/README.md) dei dati, da avviare con
+`python copia_locale/virtuoso.py avvia`. Senza la copia si vede comunque la query, ma non il risultato.
+
 ## Risultati
 
 ![Accuratezza sui tre livelli di test: LoRA e modello senza fine-tuning](docs/grafici/livelli.png)

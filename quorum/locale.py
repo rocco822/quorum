@@ -69,6 +69,7 @@ class EsecutoreVirtuoso:
 
     def __init__(self, secondi=60, tentativi=3):
         self.secondi, self.tentativi = secondi, tentativi
+        self.colonne = []   # nomi delle colonne dell'ultimo risultato
 
     def acceso(self):
         return self.esegui("SELECT ?s WHERE { ?s a ocd:legislatura } LIMIT 1")[1] is None
@@ -91,7 +92,8 @@ class EsecutoreVirtuoso:
                 testo = r.read().decode("utf-8")
                 if not testo.startswith('"'):   # manca l'intestazione: non è un risultato, nemmeno vuoto
                     return None, "risposta inattesa: " + testo[:200]
-                return list(csv.reader(io.StringIO(testo)))[1:], None
+                self.colonne, *righe = csv.reader(io.StringIO(testo))
+                return righe, None
         except urllib.error.HTTPError as e:
             return None, f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}"
         except (TimeoutError, OSError) as e:
