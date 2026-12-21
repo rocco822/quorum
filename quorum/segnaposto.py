@@ -187,7 +187,7 @@ def _carica_deputati():
 def deputato(rng, oggi=None, solo_nome_completo=False, senza_apostrofo=False):
     """Un deputato della XIX. Campi: testo, filtro (condizione SPARQL su ?nome e ?cognome), uri.
 
-    Se nella domanda c'è solo il cognome, il filtro usa solo il cognome (e lo scegliamo solo
+    Se nella domanda c'è solo il cognome, il filtro usa solo il cognome (e si sceglie solo
     se il cognome è unico nella legislatura): il modello non deve indovinare il nome.
     Convenzione: nella query gold le variabili si chiamano ?nome e ?cognome.
     """
@@ -219,7 +219,7 @@ def oggi_valori(oggi):
 def genere(rng, oggi=None):
     """Donne o uomini. Campi: valore (per foaf:gender), quanti (accordo), nome (con varianti).
 
-    Idea di Rocco (T08): un segnaposto invece di due template separati.
+    Un segnaposto invece di due template separati (T08).
     """
     if rng.random() < 0.5:
         return dict(valore="female", quanti="Quante",
@@ -311,7 +311,7 @@ def ruolo_gruppo(rng, oggi=None):
 
 
 # ─────────────────────────────────── provvedimento ───────────────────────────────────
-# Ricerca "ingenua" per parola chiave nel titolo (D12, D20): scegliamo una parola che
+# Ricerca "ingenua" per parola chiave nel titolo (D12, D20): si sceglie una parola che
 # compare nel titolo di UN SOLO atto della XIX, così la query gold trova esattamente quello.
 
 _ATTI = None

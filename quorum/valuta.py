@@ -17,7 +17,7 @@ GOLD_ENDPOINT = os.path.join(RADICE, "data", "dataset", "gold_endpoint.jsonl")  
 
 
 def pulisci(testo):
-    """Estrae la query: se c'è un blocco ``` prende il primo; toglie righe PREFIX (le aggiungiamo noi)."""
+    """Estrae la query: se c'è un blocco ``` prende il primo; toglie righe PREFIX (si aggiungono dopo)."""
     blocco = re.search(r"```[a-zA-Z]*\s*\n(.*?)```", testo, re.S)
     testo = blocco.group(1) if blocco else re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", testo.strip())
     testo = "\n".join(r for r in testo.splitlines() if not r.strip().upper().startswith("PREFIX "))

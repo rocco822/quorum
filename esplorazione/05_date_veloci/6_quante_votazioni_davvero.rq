@@ -1,4 +1,4 @@
-# Il tour conta 42.028 votazioni nella XIX, il download di votazioniGraph ne ha 20.981. Chi ha ragione?
+# Il tour conta 42.028 votazioni nella XIX, un download separato ne ha 20.981. Chi ha ragione?
 # Raggruppo gli URI per "forma" (le prime lettere dell'identificativo dopo votazione.rdf/).
 SELECT ?forma (COUNT(DISTINCT ?v) AS ?n) (SAMPLE(?v) AS ?esempio) WHERE {
   ?v a ocd:votazione ; ocd:rif_leg <http://dati.camera.it/ocd/legislatura.rdf/repubblica_19> .

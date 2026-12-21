@@ -1,18 +1,18 @@
-# Tipi di domanda — bozza da rivedere
+# Tipi di domanda
 
-Ogni tipo diventerà un **template**: una query gold scritta a mano con dei segnaposto
-`{così}`, riempiti con valori veri presi dal database, e domande riformulate
-dall'insegnante (D6). Ambito: Camera, XIX legislatura (D11).
+Ogni tipo è un **template** (`templates/Txx.yaml`): una query gold con dei segnaposto `{così}`, riempiti
+con valori veri presi dal database, e domande riformulate dagli insegnanti (D6, D31).
+Ambito: Camera, XIX legislatura (D11).
 
 Legenda colonne
-- **Dati**: ✅ percorso nei dati già verificato · 🔍 da verificare prima di scrivere la gold
+- **Dati**: ✅ percorso nei dati verificato (`esplorazione/06_verifiche_tipi/`)
 - **Rif.**: difficoltà (`F`/`P`/`T` in DIFFICOLTA.md) e decisioni (`D` in DECISIONI.md) coinvolte
 - **⏱**: ammette varianti relative al tempo ("quest'anno", "il mese scorso", D8)
 - **🧪**: template di **solo test** (livello 3 di D7: mai visto in training, composto da pezzi visti)
 
-Avanzamento template (`templates/`): **livello 1 completo (20/20)**, **livello 2 completo (22/22)**, **livello 3 completo (19/19)**, **livello 4 completo (12/12)**, **livello 5 completo (1/1)**. T76 spostato tra le estensioni future (richiede il voto prevalente del gruppo su ogni votazione: troppo pesante per l'endpoint); aggiunto T82 al livello 1 (21).
-
-Totale: **75 tipi attivi** + 6 in "Estensioni future" + **10 casi NON_RISPONDIBILE**. Template di solo test: 11.
+In tutto **75 tipi**: 21 di livello 1, 22 di livello 2, 19 di livello 3, 12 di livello 4 e 1 di livello 5.
+65 sono usati in training e 10 solo nel test. Altri 7 sono in "Estensioni future". I 10 casi
+`NON_RISPONDIBILE` in fondo sono previsti, ma non ancora nel dataset.
 
 ---
 
@@ -120,20 +120,21 @@ Totale: **75 tipi attivi** + 6 in "Estensioni future" + **10 casi NON_RISPONDIBI
 
 Tolti dal dataset per ora: richiedono di scorrere i voti di tutti i deputati o di
 tutti i gruppi su periodi lunghi, e sull'endpoint pubblico vanno in timeout o vengono
-bloccati dal firewall. Si riprendono quando avremo un accesso più stabile ai dati
-(es. una copia propria del database).
+bloccati dal firewall. Si potranno riprendere con un accesso più stabile ai dati.
 
 | ID | Schema della domanda | Esempio | Interpretazione / dati | Dati | Rif. | ⏱ | 🧪 |
 |---|---|---|---|---|---|---|---|
 | T30 | Quali sono i {N} deputati più assenti {periodo}? | | tutti i deputati × periodo: **pesante**, solo periodi brevi | ✅ | P5 P6 | ⏱ | |
 | T31 | Quale gruppo vota più spesso contro {periodo}? | | numero **e** percentuale, ordine per percentuale (D15); pesante | ✅ | T3 P5 | ⏱ | |
 | T33 | Quanto è compatto il gruppo {gruppo} nei voti finali {periodo}? | | % di voti uguali alla maggioranza del gruppo; pesante | ✅ | P5 | ⏱ | |
-| T78 | Su quante votazioni {gruppo A} e {gruppo B} hanno votato allo stesso modo {periodo}? | "Quanto spesso PD e M5S votano insieme?" | posizione prevalente di ciascun gruppo per votazione; pesante (è un arco del tuo grafo Gephi) | ✅ | P5 | ⏱ | |
+| T78 | Su quante votazioni {gruppo A} e {gruppo B} hanno votato allo stesso modo {periodo}? | "Quanto spesso PD e M5S votano insieme?" | posizione prevalente di ciascun gruppo per votazione; pesante | ✅ | P5 | ⏱ | |
 | T79 | Quale deputato vota più spesso come {deputato}? | | somiglianza tra deputati; si parte dal deputato; pesante | ✅ | P5 | ⏱ | 🧪 |
 | T80 | Quali deputati non hanno mai votato contro il proprio gruppo {periodo}? | | tutti i deputati × dissenso; molto pesante, periodi brevi | ✅ | P5 P6 | ⏱ | |
 | T76 | Quanti voti in dissenso dal proprio gruppo ha espresso {deputato} {periodo}? | | voto del deputato ≠ voto prevalente del gruppo, si parte dal deputato | ✅ | P5 | ⏱ | |
 
 ## Domande a cui rispondere `NON_RISPONDIBILE` (D9)
+
+Previste ma non ancora nel dataset: oggi il modello scrive una query anche per queste.
 
 | ID | Caso | Esempio | Motivo da dare |
 |---|---|---|---|
@@ -150,11 +151,11 @@ bloccati dal firewall. Si riprendono quando avremo un accesso più stabile ai da
 
 ---
 
-## Decisioni della revisione (4 dicembre)
+## Decisioni della revisione (4 dicembre 2026)
 
 1. **Legislature passate**: fuori ambito, salvo domande facili sull'anagrafica
    (T07, T29, T70, T77). Le votazioni di altre legislature → `NON_RISPONDIBILE` (N10). → D23
-2. **Template di solo test**: gli 11 marcati 🧪. → D24
+2. **Template di solo test**: i 10 marcati 🧪 nei livelli 1-5. → D24
 3. **"La votazione su X"** = voto finale dell'atto X, salvo che la domanda dica altro. → D25
 4. **Tipi pesanti**: spostati in "Estensioni future". → D26
-5. **Dati 🔍**: tutti e 18 verificati (`esplorazione/06_verifiche_tipi/risultati/`). Nessun tipo da togliere.
+5. **Percorsi nei dati da verificare**: tutti e 18 verificati (`esplorazione/06_verifiche_tipi/risultati/`). Nessun tipo da togliere.

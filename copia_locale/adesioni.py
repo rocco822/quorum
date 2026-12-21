@@ -1,7 +1,7 @@
 """Ricostruisce le adesioni dei deputati ai gruppi (XIX), che nei dump sono citate ma non descritte.
 
 Fonti, in ordine: i cambi di gruppo con date esatte già in cache (dall'endpoint, query del
-template T26); per gli altri il gruppo con cui hanno votato (voti_deputati.csv di votazioniGraph).
+template T26); per gli altri il gruppo con cui hanno votato (voti_deputati.csv in CARTELLA_VOTI).
 Inizio = insediamento del gruppo o inizio del mandato; fine = fine del mandato, se è finito.
 I cambi successivi all'ultima query in cache hanno come data il primo voto col nuovo gruppo.
 

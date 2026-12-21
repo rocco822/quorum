@@ -1,6 +1,5 @@
 # Prezzi in euro per milione di token (input, output), per prefisso del nome del modello.
-# Calibrati sulla spesa vera vista nella console Mistral (0,62 € al 4/12/2026, contro ~0,7 € stimati):
-# la stima resta un po' prudente. Large 4 è al prezzo scontato dell'anteprima: se lo sconto
+# Calibrati sulla spesa vera a dicembre 2026: la stima resta un po' prudente. Large 4 è al prezzo scontato dell'anteprima: se lo sconto
 # finisce, raddoppia (1,40 / 4,20).
 mistral-small: {input: 0.15, output: 0.60}
 mistral-large: {input: 0.70, output: 2.10}

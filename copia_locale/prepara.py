@@ -4,7 +4,7 @@
 
 Fonti: i dump di scarica_dump.py; votazioni.csv e voti_deputati.csv in CARTELLA_VOTI; data/adesioni_xix.csv.
 Dai dump mancano i voti individuali, 176 votazioni di novembre 2024 e la descrizione delle adesioni ai gruppi:
-i primi due vengono dai CSV, le adesioni da adesioni.py. I loro IRI sono costruiti da noi. Resta fuori il
+i primi due vengono dai CSV, le adesioni da adesioni.py. I loro IRI sono costruiti qui. Resta fuori il
 motivo di chi non ha votato (dc:description). I nodi anonimi dei dump, che non sono descritti da nessuna
 parte, diventano <nodeID://...> come li stampa Virtuoso.
 """

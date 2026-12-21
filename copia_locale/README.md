@@ -17,7 +17,7 @@ python copia_locale/virtuoso.py ferma
 Dopo il caricamento `data/virtuoso/carico/` si può cancellare; a regime la copia occupa circa 1,5 GB.
 
 - **`CARTELLA_VOTI`** contiene `votazioni.csv` e `voti_deputati.csv`, scaricati dall'endpoint prima della
-  sospensione (progetto votazioniGraph). Nei dump i voti individuali non ci sono, e i due file non sono nella repo.
+  sospensione. Nei dump i voti individuali non ci sono, e i due file non sono nella repo.
 - **`data/adesioni_xix.csv`** è l'appartenenza dei deputati ai gruppi, che nei dump è citata ma non descritta.
   L'ha ricostruita `adesioni.py`; è già in git.
 - **I dump cambiano nel tempo:** quelli di oggi possono dare una copia un po' diversa da quella dei risultati.

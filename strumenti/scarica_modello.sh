@@ -2,7 +2,7 @@
 # Scarica un modello da Hugging Face con aria2 (16 connessioni per file).
 # Uso: strumenti/scarica_modello.sh                                  # il modello del progetto, revisione fissata
 #      strumenti/scarica_modello.sh REPO [cartella_destinazione]      # un altro (REVISIONE=... per fissarla)
-# Riprende da dove si era fermato se lo rilanci.
+# Se si interrompe, lo stesso comando riprende da dove era.
 set -euo pipefail
 export PATH=/opt/homebrew/bin:$PATH
 

@@ -17,7 +17,7 @@ funzioni. Non fa parte della pipeline finale, ma resta come documentazione.
 I comandi vanno lanciati dalla radice della repo, con l'ambiente attivo
 (`source .venv/bin/activate`).
 
-## Cosa abbiamo imparato
+## Cosa è emerso
 
 **Dati (dati.camera.it, Virtuoso)**
 - Le votazioni sono solo della Camera; il Senato è su un altro endpoint.
@@ -37,10 +37,10 @@ I comandi vanno lanciati dalla radice della repo, con l'ambiente attivo
 - `scale` in MLX è α/r: con `scale=10` (α=160) la loss esplode; con `scale=32/r` scende liscia.
 - Picco di memoria ~13 GB; ~180 token/s in training.
 - Il tokenizer va caricato con `fix_mistral_regex=True`.
+- Con 16 esempi il modello impara la *forma* delle query ma non i *contenuti*
+  (sigle dei gruppi, formati delle date, valori di `dc:type`): servono al dataset vero.
 
 **Insegnanti (riformulazioni)**
 - Small 4 sbaglia il 4% delle riformulazioni: soprattutto "lo scorso anno" → "2023", un fatto inventato.
 - Large 4 e GLM 5.3: zero errori di senso, stesso voto alla cieca; GLM costa un quarto ed è 8 volte più veloce.
 - Il voto alla cieca e il controllo automatico vedono errori diversi: servono entrambi.
-- Con 16 esempi il modello impara la *forma* delle query ma non i *contenuti*
-  (sigle dei gruppi, formati delle date, valori di `dc:type`): servono al dataset vero.

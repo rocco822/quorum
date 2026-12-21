@@ -80,7 +80,7 @@ def genera(model, tok, domanda, max_tokens=400):
 
 
 def confronta(query_generata, query_gold):
-    """Esegue entrambe e confronta i risultati come insiemi (la nostra metrica)."""
+    """Esegue entrambe e confronta i risultati come insiemi (la metrica del progetto)."""
     try:
         _, attese = esegui(query_gold)
     except (ErroreSparql, Troncato) as e:
@@ -156,7 +156,7 @@ def main():
     n_train = sum(v.size for _, v in tree_flatten(model.trainable_parameters()))
     print(f"   parametri totali:      {n_tot:>14,}")
     print(f"   parametri addestrabili:{n_train:>14,}  ({100 * n_train / n_tot:.2f}%)")
-    print(f"   {D}cioè le matrici A e B: per ogni matrice d×k ne aggiungiamo r·(d+k){X}")
+    print(f"   {D}cioè le matrici A e B: per ogni matrice d×k se ne aggiungono r·(d+k){X}")
 
     # 5 ─ training
     titolo(5, f"Training: {len(train_idx)} esempi, {a.iters} passi, batch {a.batch}, lr {a.lr}")

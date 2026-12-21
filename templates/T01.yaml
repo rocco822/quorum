@@ -6,7 +6,7 @@ solo_test: false
 segnaposto:
   periodo: {tipo: periodo}
 
-# Forme di base: l'insegnante (Mistral Small 4) le riformulerà in tanti modi.
+# Forme di base: gli insegnanti (GLM 5.3 e Mistral Large 4, D31) le riformulano in tanti modi.
 domande:
   - Quante votazioni ci sono state [[periodo.testo]]?
   - Quante votazioni si sono tenute alla Camera [[periodo.testo]]?

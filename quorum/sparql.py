@@ -1,6 +1,6 @@
 """Client per l'endpoint SPARQL della Camera (Virtuoso) + stampa a tabella.
 
-Riprende le convenzioni di votazioniGraph/scarica_votazioni.py:
+Come si comporta l'endpoint:
 - parametro format=text/csv e default-graph-uri vuoto
 - limite di 10.000 righe per risposta
 - header X-SQL-State = risultato troncato per timeout

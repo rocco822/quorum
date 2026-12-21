@@ -1,7 +1,7 @@
 """Client per i modelli "insegnanti" sull'API di Mistral, con registro delle spese e limite.
 
 Ogni chiamata registra token e costo stimato in data/spese.jsonl. Se la spesa totale
-supera il limite (default 12 €, sotto i 12,75 € di credito) le chiamate successive falliscono.
+supera il limite (12 €, o QUORUM_LIMITE_SPESA) le chiamate successive falliscono.
 La chiave API si legge da .env (MISTRAL_API_KEY) e non viene mai stampata.
 """
 import json
@@ -95,7 +95,7 @@ def chiedi(modello, messaggi, json_mode=True, temperatura=0.8, scopo="", tentati
 
 
 def testo_risposta(contenuto):
-    """I modelli che ragionano restituiscono una lista di blocchi: teniamo solo il testo finale."""
+    """I modelli che ragionano restituiscono una lista di blocchi: si tiene solo il testo finale."""
     if isinstance(contenuto, str):
         return contenuto
     return "".join(b.get("text", "") for b in contenuto if b.get("type") == "text")

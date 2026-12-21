@@ -2,7 +2,7 @@
 
     python scripts/valuta_modello.py --nome baseline_8b_0shot
     python scripts/valuta_modello.py --nome baseline_8b_3shot --shot 3
-    python scripts/valuta_modello.py --nome lora_8b --adapter adapters/8b      # dopo il training
+    python scripts/valuta_modello.py --nome lora_8b --adapter adapters/lora_8b
     python scripts/valuta_modello.py --nome prova -n 10 --livelli test_valori  # prova veloce
     python scripts/valuta_modello.py --nome ck500_valid --adapter adapters/lora_8b --checkpoint 500 --livelli valid_esecuzione
 
@@ -47,7 +47,7 @@ def esempi_fewshot(k, seed=0):
 
 
 def cartella_checkpoint(adapter, passo):
-    """mlx-lm vuole una cartella con adapter_config.json + adapters.safetensors: la prepariamo
+    """mlx-lm vuole una cartella con adapter_config.json + adapters.safetensors: si prepara
     con un collegamento al checkpoint NNNNNNN_adapters.safetensors (niente copie da 180 MB)."""
     if not adapter:
         sys.exit("--checkpoint richiede --adapter (es. adapters/lora_8b)")

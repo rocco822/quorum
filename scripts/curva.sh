@@ -6,7 +6,7 @@
 #   caffeinate -i bash scripts/curva.sh 500 3250         # solo questi
 #
 # Aspetta la fine del training (mai due 8B in memoria insieme). ~35 min a checkpoint.
-# Ogni valutazione è riprendibile: se lo interrompi, rilancialo e riparte da dove era.
+# Ogni valutazione è riprendibile: con lo stesso comando riparte da dove era.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PASSI=("$@")

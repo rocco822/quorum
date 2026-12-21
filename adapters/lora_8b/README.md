@@ -24,7 +24,8 @@ Execution accuracy: the generated query must return the same results as the gold
 | new questions of known types | 98.9% (274/277) | 1.4% (4/277) |
 
 **It only works on the 65 question types it was trained on.** On other types almost every
-query is wrong, and most of them still run without errors, so nothing warns you.
+query is wrong, and most of them still run without errors, so nothing warns you. It was not
+trained to refuse either: asked 7 questions that the data cannot answer, it wrote a query every time.
 
 ## Use
 
@@ -52,7 +53,7 @@ The query leaves out the prefixes `ocd`, `dc`, `foaf`, `rdf`, `rdfs` and `xsd`; 
 
 ## Training
 
-12,281 synthetic examples: gold queries from hand-written templates, all run on the public endpoint, with questions
+12,281 synthetic examples: gold queries from fixed templates, all run on the public endpoint, with questions
 rephrased by GLM 5.3 and Mistral Large 4. Rank 16 on all 34 layers, scale 2.0, Adam with learning rate 1e-4 and
 cosine decay, batch size 4, 3,250 steps (about one epoch, about 10 hours on a Mac with 48 GB). Loss on the query only.
 

@@ -1,8 +1,7 @@
 # Decisioni di progetto
 
-Registro delle scelte fatte, con il motivo. Ogni voce: **cosa** abbiamo deciso,
-**perché**, e cosa abbiamo scartato. Serve a non perdere traccia e diventerà la
-sezione "Metodo" del README.
+Registro delle scelte fatte, con il motivo. Ogni voce: **cosa** è stato deciso,
+**perché**, e cosa è stato scartato. Le voci superate restano, con il rimando a quella nuova.
 
 ---
 
@@ -10,7 +9,7 @@ sezione "Metodo" del README.
 
 **D1 — Famiglia di modelli: Ministral 3 (dic. 2025), Instruct, bf16.**
 Apache 2.0, conversione MLX disponibile, architettura supportata da `mlx_lm`.
-Instruct (non Base, non Reasoning): vogliamo una query, non un ragionamento lungo.
+Instruct (non Base, non Reasoning): serve una query, non un ragionamento lungo.
 Scartati: Mistral Small 4 (119B MoE, ~60 GB anche in 4 bit, non entra in 48 GB).
 
 **D2 — 3B per le prove, 8B come modello principale, 14B solo come piano B.**
@@ -18,7 +17,7 @@ Il 3B fa girare un esperimento in pochi minuti; l'8B è il compromesso qualità/
 
 **D3 — Training in bf16, non in 4 bit.**
 Con 48 GB non serve comprimere il modello base; il 4 bit (QLoRA) peggiora un po'
-la qualità. Il 4 bit lo useremo eventualmente alla fine, per distribuire la demo,
+la qualità. Il 4 bit può servire alla fine, per distribuire la demo,
 misurando quanto si perde.
 
 **D4 — LoRA su tutti gli strati lineari (attenzione + MLP), `scale = 32/r`.**
@@ -31,27 +30,28 @@ I file del tokenizer di Mistral hanno una regex errata che spezza male il testo.
 
 ## Dataset
 
-**D6 — Generazione ibrida: query da template scritti a mano, domande riformulate
-dal modello insegnante (Mistral Small 4 via API).**
-Le query sono corrette per costruzione (le scriviamo noi, riempite con valori veri
-del database); l'insegnante varia solo l'italiano. Scartato per ora: far scrivere le
-query all'insegnante (Self-Instruct puro), perché una query può eseguirsi e dare il
+**D6 — Generazione ibrida: query da template fissi, domande riformulate da un
+modello insegnante** (all'inizio Mistral Small 4; poi GLM 5.3 e Mistral Large 4, D31).
+Le query vengono dai template, controllati (D30) e riempiti con valori veri del database;
+l'insegnante varia solo l'italiano. Scartato per ora: far scrivere le query all'insegnante (Self-Instruct puro), perché una query può eseguirsi e dare il
 risultato sbagliato senza che un filtro se ne accorga. Possibile esperimento futuro.
 
 **D7 — Tre livelli di test, misurati separatamente.**
 1. stessi template, valori nuovi;
 2. stessi template, domande riformulate diversamente;
 3. template mai visti in training (generalizzazione vera, stile Spider).
-In più: un test "umano" con le domande scritte da Rocco.
+In più è previsto un test "umano", con domande scritte da persone: non ancora fatto.
 
 **D8 — Domande relative al tempo: sì, con la data nel prompt.**
-Il prompt di sistema contiene sempre "Data di oggi: AAAA-MM-GG". In training la data
+Il prompt di sistema contiene sempre la data ("Oggi è il 4 dicembre 2026"). In training la data
 varia casualmente da esempio a esempio, così il modello impara a leggerla invece di
 memorizzarne una. "L'ultima votazione" non richiede la data (ORDER BY DESC LIMIT 1).
 
 **D9 — Domande impossibili: il modello lo dice, con un formato fisso.**
 `NON_RISPONDIBILE: <motivo>` (es. dati del Senato, informazioni che non esistono).
 Il formato fisso permette di misurare rifiuti giusti e rifiuti sbagliati.
+*Non ancora realizzata: il prompt lo chiede, ma nel dataset non ci sono esempi e il modello non
+l'ha imparato. Su 7 domande impossibili ha sempre scritto una query.*
 
 **D10 — Dizionario degli alias** per gruppi e partiti ("PD", "Partito Democratico",
 "dem" → `PD-IDP`), usato dall'insegnante nelle riformulazioni.
@@ -113,7 +113,7 @@ Quando arriva il RAG si rifà il training e si confrontano le due versioni.
 4. limite pratico: gruppo × mese sì (7 s), gruppo × anno no (bloccato dal firewall).
    Le domande "gruppo in un anno" si rispondono con i totali (punto 2) o non si generano.
 
-**D22 — Niente copia locale del database: usiamo l'endpoint pubblico, con garbo.**
+**D22 — Niente copia locale del database: si usa l'endpoint pubblico, con garbo.**
 *Superata da D35 per la valutazione; resta valida per la generazione del dataset.*
 Valutata e scartata una copia locale della XIX in un triple store (Oxigraph):
 aumenta la complessità e sposta il focus del progetto dal modello all'infrastruttura,
@@ -121,22 +121,22 @@ e per la demo il limite dell'endpoint pubblico resterebbe comunque.
 Al suo posto:
 - cache su file dei risultati (ogni query si esegue una volta sola);
 - pausa tra le richieste e generazione in sessioni brevi;
-- i template "gruppo × periodo lungo" si generano solo fino al periodo che il server
-  regge (da misurare con calma: trimestre?); oltre, è un limite dichiarato nel README.
+- i template "gruppo × periodo" si generano solo su un mese (T64): un anno intero viene
+  bloccato dal firewall.
 Conseguenza: la valutazione esegue gold e generata nello stesso momento (D18 resta valida).
 
 **D23 — Legislature passate fuori ambito**, salvo le domande facili sull'anagrafica
 (in quali legislature è stato deputato X, chi era già deputato, quante donne nella
 legislatura N). Le votazioni di altre legislature → `NON_RISPONDIBILE`.
 
-**D24 — 11 template di solo test** (livello 3 di D7), marcati 🧪 in TIPI_DOMANDA.md,
-ciascuno composto da pezzi visti in training.
+**D24 — 10 template di solo test** (livello 3 di D7), marcati 🧪 in TIPI_DOMANDA.md,
+ciascuno composto da pezzi visti in training. L'undicesimo previsto, T79, è tra le estensioni future (D26).
 
 **D25 — "La votazione su X" = il voto finale dell'atto X**, salvo che la domanda
 indichi altro (emendamento, articolo, fiducia).
 
 **D26 — I tipi pesanti (T30, T31, T33, T78, T79, T80) sono rimandati** a quando
-avremo un accesso più stabile ai dati: sezione "Estensioni future" di TIPI_DOMANDA.md.
+ci sarà un accesso più stabile ai dati: sezione "Estensioni future" di TIPI_DOMANDA.md.
 
 ## Scrittura dei template
 
@@ -175,7 +175,7 @@ riformulazioni per modello (`esplorazione/08_scelta_insegnanti/prova_insegnanti.
 
 Small 4 escluso: trasforma i riferimenti relativi ("lo scorso anno") in anni precisi,
 cioè un fatto inventato, e perde parole chiave e numeri. Large 4 e GLM sono pari, anche
-nel confronto domanda per domanda (9 vittorie a testa, 2 pareggi): li usiamo entrambi,
+nel confronto domanda per domanda (9 vittorie a testa, 2 pareggi): si usano entrambi,
 per avere due stili diversi e più varietà. Assegnazione: id pari a GLM, id dispari a Large 4.
 Il ragionamento è al minimo (`reasoning_effort=low`; su Large 4 non si può spegnere).
 Lezione di metodo: il voto alla cieca non vede gli errori che richiedono di conoscere la
@@ -184,7 +184,7 @@ automatico delle ancore non vede la naturalezza. Servono tutti e due.
 Termini d'uso: GLM 5.3 ha una licenza aperta che non dice nulla sugli output. Nei termini
 commerciali di Mistral (versione del 25/9/2026, letti il 21/12/2026) gli output sono di chi li genera, e il divieto
 di usarli per addestrare modelli concorrenti riguarda solo le immagini. Large 4 è in anteprima,
-quindi Mistral può usare i nostri prompt per addestrare i suoi modelli: va bene, sono dati pubblici.
+quindi Mistral può usare i prompt per addestrare i suoi modelli: va bene, sono dati pubblici.
 
 **D32 — Divisione del dataset, decisa al momento della generazione** (`scripts/genera_dataset.py`):
 - `test_template`: i template solo test (livello 1 di valutazione: tipi di domanda mai visti);
@@ -203,7 +203,7 @@ al massimo 8 con la stessa frase (date "oggi" diverse), 3 riformulazioni per dom
 log completo in `eval/lora_8b/training_log.txt`, grafico in `docs/grafici/loss.png`).
 - LoRA su **tutti i 34 strati** e su tutti i lineari (q, k, v, o, gate, up, down), rank 16,
   α = 32 (`scale: 2`): 44,6 M parametri addestrabili, 0,525% del modello. I default di mlx-lm
-  (16 strati, `scale: 20`, lr 1e-5) sono sbagliati per noi: con `scale: 20` la loss esplodeva già sul 3B.
+  (16 strati, `scale: 20`, lr 1e-5) non vanno bene qui: con `scale: 20` la loss esplodeva già sul 3B.
 - `mask_prompt: true`: la loss conta solo i token della query (in media 186 su 311 per esempio).
 - Adam, lr 1e-4, 50 passi di warmup, poi coseno fino a 1e-5; batch 4; **3.250 passi ≈ 1,06 epoche**
   su 12.281 esempi. Circa 10,7 s a passo, ~70 token/s: **9 ore e 38 minuti** (02:19 → 11:57).
@@ -229,8 +229,8 @@ log completo in `eval/lora_8b/training_log.txt`, grafico in `docs/grafici/loss.p
 **D35 — Copia locale dei dati in Virtuoso, per la valutazione** (`copia_locale/`). Nel dicembre 2026 l'endpoint della Camera è
 stato sospeso per manutenzione (riapertura annunciata entro il 25 gennaio 2027), con i dataset già pronti e
 le query ancora da valutare. Gold e generate si eseguono tutte e due sulla copia, mai una qui e una là.
-- **Fonti.** I dump RDF della XIX su dati.camera.it; i voti individuali, che nei dump non ci sono, dal CSV del
-  progetto votazioniGraph; le adesioni ai gruppi, che nei dump sono citate ma non descritte, ricostruite in
+- **Fonti.** I dump RDF della XIX su dati.camera.it; i voti individuali, che nei dump non ci sono, da un CSV
+  scaricato dall'endpoint prima della sospensione; le adesioni ai gruppi, che nei dump sono citate ma non descritte, ricostruite in
   `data/adesioni_xix.csv` dai risultati di T26 e dai voti.
 - **Motore.** Virtuoso, lo stesso dell'endpoint. Provato prima Oxigraph: su 1.023 query gold distinte 160
   andavano in timeout e altre davano risultati diversi per differenze tra i motori (divisione tra interi, ambito dei FILTER).
@@ -254,7 +254,7 @@ senza fine-tuning avrebbe il 17,6% e il LoRA l'8,8%; senza, 0% e 3,9%. Il conteg
 *LLM-based SPARQL Query Generation from Natural Language over Federated Knowledge Graphs*
 (ISWC 2024, arXiv 2410.06062). Senza fine-tuning, recuperano esempi domanda/query e lo schema
 (ShEx dalle descrizioni VoID) e validano la query contro lo schema, rimandando gli errori al modello.
-Con gpt-4o funziona (34/39), con Llama 3.1 8B no (3/39): è proprio lo spazio del nostro progetto,
+Con gpt-4o funziona (34/39), con Llama 3.1 8B no (3/39): è proprio lo spazio di questo progetto,
 un modello piccolo e locale. Da provare dopo:
 1. **Baseline "8B + RAG di esempi"**: i k esempi di training più simili alla domanda (BM25 o
    embedding) al posto dei 3 fissi. Risponde a "il fine-tuning serve, o bastava recuperare gli esempi?".

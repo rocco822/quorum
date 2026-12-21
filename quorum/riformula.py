@@ -44,8 +44,8 @@ def riformula_blocco(modello, domande, k=5, temperatura=0.8, ragionamento=None, 
         return {}, grezzo
     ids = [i for i, _ in domande]
     if not set(ris) & set(ids) and len(ris) == len(ids):
-        # il modello ha rinumerato le domande (1, 2, 3…) invece di usare i nostri id:
-        # le risposte sono nello stesso ordine delle domande, quindi le riassegniamo per posizione
+        # il modello ha rinumerato le domande (1, 2, 3…) invece di usare gli id ricevuti:
+        # le risposte sono nello stesso ordine delle domande, quindi si riassegnano per posizione
         ris = {i: r for i, (_, r) in zip(ids, sorted(ris.items()))}
     return ris, grezzo
 

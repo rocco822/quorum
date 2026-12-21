@@ -38,7 +38,7 @@ def main():
               f"Campione di {CAMPIONE} istanze per classe, tra le più recenti se possibile.\n"]
 
     # 1) le query sull'elenco globale delle classi vanno in timeout:
-    #    proviamo direttamente ogni classe della lista (se non esiste, il campione è vuoto)
+    #    si prova direttamente ogni classe della lista (se non esiste, il campione è vuoto)
     presenti = set(CLASSI)
 
     # 2) proprietà per classe

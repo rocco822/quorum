@@ -5,7 +5,7 @@ complessa, e mostra a terminale cosa restituiscono. Ogni passo spiega
 un concetto del database che il modello dovrà imparare.
 
 I risultati di ogni passo vengono salvati in risultati/NN_nome.csv
-e le query in risultati/NN_nome.rq, così puoi rileggerle e modificarle.
+e le query in risultati/NN_nome.rq, da rileggere e modificare.
 
 Uso:
     python esplorazione/02_tour_xix/tour_xix.py            # tutti i passi
@@ -45,7 +45,7 @@ PASSI = [
     dict(
         nome="una_votazione",
         titolo="Com'è fatta una votazione? (l'ultima votazione finale approvata)",
-        spiega="""Prendiamo una votazione e guardiamo le sue proprietà.
+        spiega="""Una votazione e le sue proprietà.
         INSIDIA: dc:date è una STRINGA "AAAAMMGG", non una data vera.
         Per ordinare va bene (l'ordine alfabetico coincide con quello cronologico),
         ma per filtrare per anno serve STRSTARTS(?data, "2025").
@@ -93,7 +93,7 @@ SELECT * WHERE {{
         spiega="""Ogni voto individuale è una risorsa ocd:voto che collega
         deputato (ocd:rif_deputato) e votazione (ocd:rif_votazione), con il
         tipo di voto in dc:type e la sigla del gruppo in ocd:siglaGruppo.
-        Qui contiamo i voti per gruppo e tipo nell'ultima votazione finale:
+        Qui si contano i voti per gruppo e tipo nell'ultima votazione finale:
         è la base di domande come "come ha votato il PD sulla legge X?".""",
         query=f"""SELECT ?gruppo ?voto (COUNT(DISTINCT ?x) AS ?n) WHERE {{
   {{ SELECT ?v WHERE {{
@@ -127,7 +127,7 @@ SELECT * WHERE {{
         escono DOPPIE. E su questo server (Virtuoso) "SELECT DISTINCT ... ORDER BY"
         a volte NON toglie i doppioni: la forma affidabile è fare DISTINCT in una
         sottoquery e ordinare fuori, come qui sotto. Conseguenza per la
-        valutazione: confronteremo i risultati come INSIEMI, non riga per riga.""",
+        valutazione: i risultati si confrontano come INSIEMI, non riga per riga.""",
         query="""SELECT * WHERE {
   { SELECT DISTINCT ?legislatura ?nome ?cognome ?d WHERE {
       ?d a ocd:deputato ; foaf:surname ?cognome ; foaf:firstName ?nome ;

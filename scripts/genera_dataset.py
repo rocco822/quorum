@@ -5,7 +5,7 @@
     python scripts/genera_dataset.py riformula --segui   # e continua finché la fase base è in corso
     python scripts/genera_dataset.py stato       # conteggi, nessuna chiamata
 
-Se si interrompe (Ctrl-C, rete, firewall), rilanci lo stesso comando e riprende.
+Se si interrompe (Ctrl-C, rete, firewall), lo stesso comando riprende da dove era.
 File in data/dataset/: base.jsonl, scarti.jsonl, riformulazioni.jsonl.
 
 Divisione (D32), decisa qui una volta per tutte:

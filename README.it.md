@@ -68,7 +68,7 @@ Errori, modo di contare e limiti sono in [`docs/RISULTATI.md`](docs/RISULTATI.md
 
 ```
 templates/T*.yaml ──► domande base + query gold ──► esecuzione sull'endpoint ──► scarti
-  (75 tipi di domanda)   (valori veri dai dati)        (tengo solo quelle che funzionano)
+  (75 tipi di domanda)   (valori veri dai dati)        (restano solo quelle che funzionano)
           │
           ▼
   riformulazioni (GLM 5.3 + Mistral Large 4, 50/50) ──► filtro: conservano nomi, date, numeri?

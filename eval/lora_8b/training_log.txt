@@ -1,134 +1,3 @@
-===== 00:20:14  attendo la fine di genera_dataset.py (base e riformula) =====
-
-===== 02:17:19  completo la fase base (riprende se qualcosa è rimasto a metà) =====
-
-[4/75] T04 — Quali gruppi parlamentari ci sono  (24 già fatti)
-
-
-[13/75] T13 — Laureati e non laureati alla Camera  (24 già fatti)
-
-
-[15/75] T15 — Eletti con un sistema elettorale, per lista  (12 già fatti)
-
-
-[24/75] T24 — Com'è andata l'ultima votazione finale  (24 già fatti)
-
-
-[26/75] T26 — Quali deputati hanno cambiato gruppo  (24 già fatti)
-
-
-[28/75] T28 — Com'è composto il gruppo Misto  (24 già fatti)
-
-
-[29/75] T29 — Deputati in carica che erano già deputati nella legislatura precedente  (24 già fatti)
-
-
-[33/75] T36 — Quanti deputati in tutta la legislatura (subentri compresi)  (24 già fatti)
-
-
-[35/75] T38 — Chi ha lasciato la Camera e perché  (24 già fatti)
-
-
-[52/75] T55 — Quali deputati fanno parte del governo  (24 già fatti)
-
-
-[67/75] T70 — Quanti deputati sono alla prima legislatura  (24 già fatti)
-
-
-[75/75] T82 — Quali deputati sono subentrati durante la legislatura  (24 già fatti)
-
-
-Domande base: 4452  (scartate 29: vuoto 28, errore 1)
-  test_formulazione    329
-  test_template        374
-  test_valori          340
-  train               3409
-  template con meno di 20 domande: T15 (12)
-Riformulate: 4449/4452  glm53 2226  large4 2223
-Spesa API registrata: 3.28 €
-
-===== 02:17:19  tolgo le domande vecchie di T16 =====
-base: -70  scarti: -6  riformulazioni: -70
-Fatto. Copia di sicurezza in data/dataset/backup/20261205-021719
-
-===== 02:17:19  rigenero T16 =====
-
-[1/1] T16 — Chi ricopre una carica in una commissione  (0 già fatti)
-    1 validi    0 scartati  0 query nuove,   0.0 min    2 validi    0 scartati  0 query nuove,   0.0 min    3 validi    0 scartati  0 query nuove,   0.0 min    4 validi    0 scartati  0 query nuove,   0.0 min    5 validi    0 scartati  1 query nuove,   0.0 min    6 validi    0 scartati  1 query nuove,   0.0 min    7 validi    0 scartati  1 query nuove,   0.0 min    8 validi    0 scartati  1 query nuove,   0.0 min    9 validi    0 scartati  1 query nuove,   0.0 min   10 validi    0 scartati  1 query nuove,   0.0 min   11 validi    0 scartati  1 query nuove,   0.0 min   12 validi    0 scartati  1 query nuove,   0.0 min   13 validi    0 scartati  1 query nuove,   0.0 min   14 validi    0 scartati  2 query nuove,   0.1 min   15 validi    0 scartati  2 query nuove,   0.1 min   16 validi    0 scartati  2 query nuove,   0.1 min   17 validi    0 scartati  2 query nuove,   0.1 min   18 validi    0 scartati  2 query nuove,   0.1 min   19 validi    0 scartati  2 query nuove,   0.1 min   20 validi    0 scartati  2 query nuove,   0.1 min   21 validi    0 scartati  2 query nuove,   0.1 min   22 validi    0 scartati  2 query nuove,   0.1 min   23 validi    0 scartati  2 query nuove,   0.1 min   24 validi    0 scartati  2 query nuove,   0.1 min   25 validi    0 scartati  3 query nuove,   0.1 min   26 validi    0 scartati  3 query nuove,   0.1 min   27 validi    0 scartati  3 query nuove,   0.1 min   28 validi    0 scartati  3 query nuove,   0.1 min   29 validi    0 scartati  3 query nuove,   0.1 min   30 validi    0 scartati  3 query nuove,   0.1 min   31 validi    0 scartati  3 query nuove,   0.1 min   32 validi    0 scartati  3 query nuove,   0.1 min   33 validi    0 scartati  3 query nuove,   0.1 min   34 validi    0 scartati  3 query nuove,   0.1 min   35 validi    0 scartati  3 query nuove,   0.1 min   36 validi    0 scartati  3 query nuove,   0.1 min   37 validi    0 scartati  3 query nuove,   0.1 min   38 validi    0 scartati  3 query nuove,   0.1 min   39 validi    0 scartati  3 query nuove,   0.1 min   40 validi    0 scartati  3 query nuove,   0.1 min   41 validi    0 scartati  3 query nuove,   0.1 min   42 validi    0 scartati  3 query nuove,   0.1 min   43 validi    0 scartati  3 query nuove,   0.1 min   44 validi    0 scartati  3 query nuove,   0.1 min   45 validi    0 scartati  3 query nuove,   0.1 min   46 validi    0 scartati  3 query nuove,   0.1 min   47 validi    0 scartati  3 query nuove,   0.1 min   48 validi    0 scartati  3 query nuove,   0.1 min   49 validi    0 scartati  3 query nuove,   0.1 min   50 validi    0 scartati  3 query nuove,   0.1 min   51 validi    0 scartati  3 query nuove,   0.1 min   52 validi    0 scartati  3 query nuove,   0.1 min   53 validi    0 scartati  3 query nuove,   0.1 min   54 validi    0 scartati  3 query nuove,   0.1 min   55 validi    0 scartati  3 query nuove,   0.1 min   56 validi    0 scartati  3 query nuove,   0.1 min   57 validi    0 scartati  3 query nuove,   0.1 min   58 validi    0 scartati  3 query nuove,   0.1 min   59 validi    0 scartati  3 query nuove,   0.1 min   60 validi    0 scartati  3 query nuove,   0.1 min   61 validi    0 scartati  3 query nuove,   0.1 min   62 validi    0 scartati  3 query nuove,   0.1 min   63 validi    0 scartati  3 query nuove,   0.1 min   64 validi    0 scartati  3 query nuove,   0.1 min   65 validi    0 scartati  3 query nuove,   0.1 min   66 validi    0 scartati  3 query nuove,   0.1 min   67 validi    0 scartati  4 query nuove,   0.1 min   68 validi    0 scartati  4 query nuove,   0.1 min   69 validi    0 scartati  4 query nuove,   0.1 min   70 validi    0 scartati  4 query nuove,   0.1 min
-
-Domande base: 4452  (scartate 23: vuoto 22, errore 1)
-  test_formulazione    328
-  test_template        374
-  test_valori          340
-  train               3410
-  template con meno di 20 domande: T15 (12)
-Riformulate: 4379/4452  glm53 2191  large4 2188
-Spesa API registrata: 3.28 €
-
-===== 02:17:26  riformulo tutto quello che manca =====
-
-glm53 (zai-glm-5-3): 35 domande, 4 blocchi
-    1/4  10/10 ok    2.2 s  0.0036 €  totale 3.28 €
-    2/4  10/10 ok    2.5 s  0.0036 €  totale 3.29 €
-    3/4  10/10 ok    2.6 s  0.0036 €  totale 3.29 €
-    4/4  5/5 ok    1.6 s  0.0023 €  totale 3.29 €
-
-large4 (mistral-large-4): 38 domande, 4 blocchi
-    1/4  10/10 ok   34.1 s  0.0124 €  totale 3.31 €
-    2/4  10/10 ok   35.4 s  0.0137 €  totale 3.32 €
-    3/4  10/10 ok   26.2 s  0.0091 €  totale 3.33 €
-    4/4  8/8 ok   23.7 s  0.0084 €  totale 3.34 €
-
-Domande base: 4452  (scartate 23: vuoto 22, errore 1)
-  test_formulazione    328
-  test_template        374
-  test_valori          340
-  train               3410
-  template con meno di 20 domande: T15 (12)
-Riformulate: 4452/4452  glm53 2226  large4 2226
-Spesa API registrata: 3.34 €
-
-===== 02:19:34  secondo giro per i blocchi falliti =====
-
-glm53 (zai-glm-5-3): 0 domande, 0 blocchi
-
-large4 (mistral-large-4): 0 domande, 0 blocchi
-
-Domande base: 4452  (scartate 23: vuoto 22, errore 1)
-  test_formulazione    328
-  test_template        374
-  test_valori          340
-  train               3410
-  template con meno di 20 domande: T15 (12)
-Riformulate: 4452/4452  glm53 2226  large4 2226
-Spesa API registrata: 3.34 €
-
-===== 02:19:34  stato finale del dataset =====
-
-Domande base: 4452  (scartate 23: vuoto 22, errore 1)
-  test_formulazione    328
-  test_template        374
-  test_valori          340
-  train               3410
-  template con meno di 20 domande: T15 (12)
-Riformulate: 4452/4452  glm53 2226  large4 2226
-Spesa API registrata: 3.34 €
-
-===== 02:19:34  costruisco train, valid e test =====
-Riformulazioni (filtro ancore):
-  glm53    tenute  6260  scartate  315 (4.8%)
-  large4   tenute  6225  scartate  345 (5.3%)
-
-File
-  data/mlx/train.jsonl   12281 esempi
-  data/mlx/valid.jsonl     651 esempi
-  data/test/test_template.jsonl     374 esempi
-  data/test/test_valori.jsonl     340 esempi
-  data/test/test_formulazione.jsonl     328 esempi
-
-Stima: ~3.6 M token per epoca di training (≈ 3,2 caratteri per token)
-Fatto.
-
 ===== 02:19:37  training LoRA 8B (1 epoca, 3.250 passi) =====
 Loading configuration file configs/lora_8b.yaml
 Loading pretrained model
@@ -498,4 +367,4 @@ Trainable parameters: 0.525% (44.564M/8489.554M)
   save  0003250_adapters.safetensors
 train ██████████████████████████████ 100% · 3,250/3,250
 
-===== 11:57:47  TUTTO FATTO =====
+===== 11:57:47  fine =====

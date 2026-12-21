@@ -43,8 +43,8 @@ The first line warns that the model is only reliable on the 65 question types se
 script keeps asking for one, so the model loads only once. A query takes 10–30 seconds.
 
 It needs the base model and the [adapter weights](https://huggingface.co/roccopan/quorum-ministral-3-8b-lora)
-([Setup](#setup)), and the [local copy](copia_locale/README.md) of the data, started with `python copia_locale/virtuoso.py avvia`.
-Without the copy you still see the query, but not the result.
+([Setup](#setup)), and the [local copy](copia_locale/README.md) of the data, started with
+`python copia_locale/virtuoso.py avvia`. Without the copy you still see the query, but not the result.
 
 ## Results
 
@@ -80,7 +80,7 @@ templates/T*.yaml ──► seed questions + gold queries ──► run on the e
   train / valid (mlx-lm)  +  three-level test set ──► LoRA on Ministral 8B ──► evaluation
 ```
 
-- **Templates, not free generation.** Each of the 75 question types is a hand-written
+- **Templates, not free generation.** Each of the 75 question types is a fixed
   template: a few Italian phrasings plus a gold SPARQL query with placeholders (deputy,
   parliamentary group, bill, time period…). Placeholders are filled with real values pulled
   from the data, and every gold query is executed on the endpoint: queries that fail or

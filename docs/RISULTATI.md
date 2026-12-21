@@ -100,7 +100,9 @@ solo tipi di domanda visti in training: il suo 99% non dice niente sulla general
 ## Limiti
 
 - Le domande di test nascono dagli stessi template e dagli stessi insegnanti del training: 97–99% misura
-  domande sintetiche, non quelle di utenti veri. Il test scritto a mano previsto in D7 non è ancora stato fatto.
+  domande sintetiche, non quelle di utenti veri. Il test con domande scritte da persone (D7) non è ancora stato fatto.
+- Il modello non sa dire che una domanda non ha risposta (D9): su 7 domande impossibili, come "Quanto guadagna un
+  deputato?", ha sempre scritto una query.
 - Le 279 domande sui tipi mai visti vengono da 9 tipi soltanto: il 3,9% dice "quasi zero", non è una stima precisa.
 - Il confronto è con 3 esempi fissi nel prompt. Un modello senza fine-tuning che riceve gli esempi più simili
   alla domanda (D34) potrebbe andare molto meglio, ed è il prossimo confronto da fare.
